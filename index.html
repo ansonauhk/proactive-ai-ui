@@ -271,6 +271,20 @@ textarea.textinput{resize:none;min-height:74px;line-height:1.5}
 .buildsteps div.done i{background:var(--green-soft);color:var(--green)}
 .spacebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .spacebar button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
+.searchrow{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--line2);font:inherit;background:none}
+.searchrow b{display:block;font-size:15px}.searchrow span{color:var(--muted);font-size:13px}
+.docpreview{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;font-size:14.5px;line-height:1.65;color:#3d3f38;white-space:pre-line;max-height:46vh;overflow:auto}
+.sidebanner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--violet-soft);border-radius:18px;padding:12px 15px;font-size:13.5px;font-weight:700}
+.sidebanner button{background:var(--white);border-radius:999px;padding:7px 12px;font-weight:750;font-size:12.5px}
+.attachpreview{max-width:78%;margin-left:auto;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:12px}
+.attachpreview img{width:100%;border-radius:14px;display:block}
+.attachpreview b{display:block;margin-top:9px;font-size:13.5px;word-break:break-all}
+.attachpreview span{color:var(--muted);font-size:12.5px}
+.connrow{cursor:pointer;width:100%;text-align:left;font:inherit;background:none}
+.showmore{cursor:pointer;width:100%;font:inherit;background:none}
+.letter{cursor:pointer;width:100%;text-align:left;font:inherit}
+.avatar{cursor:pointer}
+.dashsearch{width:100%;border:1px solid var(--line);border-radius:999px;padding:12px 17px;font:inherit;background:var(--white);margin:0 0 14px;outline:none}
 .pill.green{background:var(--green-soft);color:#2c5c33}.pill.blue{background:var(--blue-soft);color:#1d4fa1}.pill.pink{background:var(--pink-soft);color:#9c3a34}
 .timeline div{display:grid;grid-template-columns:56px 15px 1fr;gap:9px;padding:8px 0;color:#5b5d55;font-size:14px;line-height:1.55}
 .timeline time{color:var(--faint);font-variant-numeric:tabular-nums}
@@ -427,12 +441,12 @@ const ITEMS=[
   prepared:["Rebalanced rota draft","Alert-tuning proposals for 2 noisy rules","Key-person risk note for the people review"],
   timeline:[["1st","Monthly page analysis run."],["—","Concentration and noisy alerts identified."],["—","Draft rota prepared for the team lead."]]},
  {id:"inbox",group:"Inbox & calendar",icon:"📧",tile:"var(--blue-soft)",needs:true,date:"07:00",
-  title:"Outlook inbox triaged: 47 overnight, 3 need you, drafts ready",
-  body:"I read your Outlook overnight: 31 FYIs filed, 13 handled with prepared actions, 3 need your decision. Draft replies are written in your voice — to the CAB chair (conditional release), the vendor (renewal call), and Technology Risk (HKMA timeline). Nothing sends without your tap.",
-  approval:"Approve sending 3 Outlook draft replies",
-  approvalDetail:"Sends the three drafted replies from your Outlook mailbox exactly as shown. Attachments: CAB pack (Word), evidence index (Excel).",
-  prepared:["Draft reply — CAB chair: conditional approval wording for CHG-8856","Draft reply — market-data vendor: books the renewal call, reclaim list held back","Draft reply — Technology Risk: HKMA evidence timeline, 86% assembled","47 emails triaged: 31 filed, 13 actioned, 3 escalated"],
-  timeline:[["02:00","Outlook inbox scanned; threads grouped by sender and urgency."],["05:40","CAB chair’s email matched to tonight’s release evidence."],["06:30","Three draft replies written and attached to this card."]]},
+  title:"Outlook inbox triaged: 47 overnight, 1 draft needs you",
+  body:"I read your Outlook overnight: 31 FYIs filed, 15 handled with prepared actions, and 1 needs your decision — a draft reply to the CAB chair on tonight’s conditional release, written in your voice. Nothing sends without your tap.",
+  approval:"Approve sending the Outlook draft reply",
+  approvalDetail:"Sends the drafted reply to the CAB chair from your Outlook mailbox exactly as shown in Chat. Attachment: CAB pack (Word).",
+  prepared:["Draft reply — CAB chair: conditional approval wording for CHG-8856","47 emails triaged: 31 filed, 15 actioned, 1 escalated to you"],
+  timeline:[["02:00","Outlook inbox scanned; threads grouped by sender and urgency."],["05:40","CAB chair’s email matched to tonight’s release evidence."],["06:30","Draft reply written and shown in Chat for approval."]]},
  {id:"calendar",group:"Inbox & calendar",icon:"🗓️",tile:"var(--violet-soft)",needs:false,date:"Today",
   title:"Today in Outlook: CIO 1:1 at 11:30 — prep pack ready in PowerPoint",
   body:"Your calendar has 5 meetings; two clash with the release freeze and I’ve drafted reschedule notes. For the CIO 1:1 I built a 6-slide PowerPoint from this week’s Dash, Feed and Goals, plus talking points from your last three email threads with her office.",
@@ -451,9 +465,9 @@ const FEED_POSTS=[
   body:`Order-path success is 99.94% and clients saw no rejects overnight. The watch item is p99 latency on the primary FIX gateway: <b>84ms</b> against a 41ms baseline, until the CHG-8841 rollback is approved and the open bell proves it. I’ll keep the incident open and tell you the moment it moves.`,
   visual:{head:["HK FIX gateway · p99 latency","last 6 hours"],rows:[["Baseline","41ms"],["Peak after CHG-8841","212ms"],["Now (secondary gateway)","84ms"],["Client rejects","0"]]},
   why:"Written for you because you own APAC equities platform reliability and asked to be told before market open, not after."},
- {id:"f-outlook",icon:"📧",time:"1h",title:"Your Outlook inbox, handled: 47 overnight emails, only 3 need you",
-  body:`While you slept I triaged your inbox. <b>31 FYIs filed</b>, 13 turned into tracked actions, and <b>3 draft replies</b> are waiting for your approval — CAB chair, market-data vendor, Technology Risk. The one to read first is the CAB chair: she’s asking whether CHG-8856 ships tonight, and my draft gives her the conditional-approval wording with the evidence attached. Nothing has been sent.`,
-  visual:{head:["Outlook · overnight triage","47 emails"],rows:[["Filed as FYI","31"],["Turned into actions","13"],["Draft replies awaiting you","3"],["Sent without approval","0"]]},
+ {id:"f-outlook",icon:"📧",time:"1h",title:"Your Outlook inbox, handled: 47 overnight emails, only 1 needs you",
+  body:`While you slept I triaged your inbox. <b>31 FYIs filed</b>, 15 turned into tracked actions, and <b>1 draft reply</b> is waiting for your approval — to the CAB chair, who’s asking whether CHG-8856 ships tonight. My draft gives her the conditional-approval wording with the evidence attached. Nothing has been sent.`,
+  visual:{head:["Outlook · overnight triage","47 emails"],rows:[["Filed as FYI","31"],["Turned into actions","15"],["Draft reply awaiting you","1"],["Sent without approval","0"]]},
   why:"Because you connected Outlook and asked me to keep your inbox decision-only: I draft, you approve, nothing sends itself."},
  {id:"f2",icon:"🧑‍💻",time:"5h",title:"AI-written code is now 41% of merged PRs in Technology — review time is the bottleneck",
   body:`Augmented development is working: PR throughput is up 28% quarter on quarter. But median review wait grew to 9.4 hours, and two teams account for most of the queue. The fix isn’t more generation — it’s review capacity, smaller PRs, and AI pre-review with evidence attached. I can draft the proposal for the engineering council.`,
@@ -484,8 +498,16 @@ const TRACKING=[
  {id:"t2",title:"Tonight’s release window — CAB conditional approval",desc:"13 of 14 changes evidenced. CHG-8856 auto-defers if rollback evidence misses 17:00.",item:"release"},
  {id:"t3",title:"HKMA technology-risk evidence — due Friday 17:00",desc:"31 of 36 artefacts assembled. Three owners still owe items; I’m chasing them daily.",item:"audit"},
  {id:"t4",title:"Market-data vendor renewal — 45 days out",desc:"22% of licences unused (≈HK$640k/yr). Renegotiation brief ready; call not yet booked.",item:"vendor"},
- {id:"t6",title:"Outlook drafts awaiting approval — CAB chair, vendor, Technology Risk",desc:"47 overnight emails triaged. Three replies drafted in your voice; nothing sends without your tap.",item:"inbox"},
+ {id:"t6",title:"Outlook draft awaiting approval — CAB chair",desc:"47 overnight emails triaged. One reply drafted in your voice; nothing sends without your tap.",item:"inbox"},
  {id:"t5",title:"Critical CVE patch rollout — 6 payment services",desc:"PRs drafted and green. Expedited path for two services needs your approval.",item:"cve"}
+];
+const TRACKING_MORE=[
+ {id:"t7",title:"Outlook calendar clashes — 2 meetings vs release freeze",desc:"Reschedule drafts prepared; sends only after your approval."},
+ {id:"t8",title:"DORA register — 3 providers missing exit strategy",desc:"Evidence requests drafted to contract owners."},
+ {id:"t9",title:"PR review queue — median wait 9.4 hours",desc:"AI pre-review proposal drafted for engineering council."},
+ {id:"t10",title:"Licence reclaim — 340 unused seats",desc:"Desk-validated list ready before renewal."},
+ {id:"t11",title:"Follow-the-sun handover — London summary 18:00",desc:"Open incidents, tonight’s changes, tomorrow’s risks."},
+ {id:"t12",title:"Augmented-development showcase — CIO visit",desc:"Before/after examples and 10-minute narrative in preparation."}
 ];
 const GOALS=[
  {id:"g1",title:"Cut APAC incident MTTR by 30% this year",desc:"Correlation and prepared runbooks are working: median time-to-mitigate down 18% so far. Next: auto-rollback for config-class changes.",progress:58},
@@ -497,7 +519,7 @@ const LIBRARY_FILES=[
  {icon:"🖥️",tile:"var(--green-soft)",title:"Technology Dash",type:"Space",space:true},
  {icon:"🚀",tile:"var(--blue-soft)",title:"Release Command Centre",type:"Space"},
  {icon:"🛡️",tile:"var(--amber-soft)",title:"Risk & Control Evidence",type:"Space"},
- {icon:"📧",tile:"var(--blue-soft)",title:"Outlook drafts — 3 awaiting approval",type:"Outlook · CAB chair, vendor, Technology Risk"},
+ {icon:"📧",tile:"var(--blue-soft)",title:"Outlook draft — awaiting approval",type:"Outlook · to CAB chair"},
  {icon:"📊",tile:"var(--amber-soft)",title:"CIO-1on1-deck.pptx",type:"PowerPoint · OneDrive · 6 slides, ready 11:30"},
  {icon:"📕",tile:"var(--pink-soft)",title:"CAB-pack-2026-12-17.docx",type:"Word · SharePoint · generated 07:15"},
  {icon:"📄",tile:"var(--cream)",title:"INC-2026-1187-timeline.md",type:"MD · incident evidence"},
@@ -574,8 +596,16 @@ function loadSpaces(){
 function saveSpaces(){
   try{localStorage.setItem("proactiveDemoSpaces",JSON.stringify(state.spaces));}catch(e){}
 }
+function loadJSON(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||"null");return v??fallback;}catch(e){return fallback;}}
+function saveJSON(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch(e){}}
 const state={view:"chat",decided:{},doneGoals:{},loved:{},ideaState:{},libTab:"files",dashFilter:"All",audit:[],
-  spaces:loadSpaces(),spaceId:null,spaceFilter:"All"};
+  spaces:loadSpaces(),spaceId:null,spaceFilter:"All",dashQuery:"",
+  sideChats:loadJSON("proactiveDemoSideChats",null),activeSideChat:null,
+  settings:loadJSON("proactiveDemoSettings",{}),connectors:loadJSON("proactiveDemoConnectors",{}),
+  feedBrief:loadJSON("proactiveDemoFeedBrief","APAC production risk, release readiness, engineering effectiveness and regulatory deadlines"),
+  customPosts:loadJSON("proactiveDemoFeedPosts",[]),libraryExtra:loadJSON("proactiveDemoLibrary",[]),
+  showMoreTracking:false,goalProgress:{}};
+if(!state.sideChats) state.sideChats=SIDE_CHATS.map(name=>({name}));
 const pending=()=>ITEMS.filter(i=>i.approval&&!state.decided[i.id]);
 const currentSpace=()=>state.spaces.find(s=>s.id===state.spaceId);
 
@@ -607,26 +637,26 @@ function renderSidebar(){
     ${state.spaces.map(s=>`<button class="siderow ${state.view==="space"&&state.spaceId===s.id?"active":""}" data-open-space="${s.id}"><span class="emoji">${s.icon}</span>${esc(s.name)}</button>`).join("")}
     <button class="siderow" id="sideCreateSpace">${ICONS.plus}<span style="color:var(--muted)">Create a Space</span></button>
     <div class="sidehead">Side chats</div>
-    ${SIDE_CHATS.map((c,i)=>`<button class="siderow sidechat" data-sidechat="${esc(c)}">${esc(c)}${i===1?'<span class="blue-dot"></span>':""}</button>`).join("")}
+    ${state.sideChats.map((c,i)=>`<button class="siderow sidechat" data-sidechat="${esc(c.name)}">${esc(c.name)}${i===1?'<span class="blue-dot"></span>':""}</button>`).join("")}
     <div class="spacer"></div>
     <div class="sidefoot">
       <button class="gear" id="sideSettings" aria-label="Proactive settings">⚙️</button>
-      <div class="search">⌕ Search</div>
+      <button class="search" id="sideSearch">⌕ Search</button>
       <button class="compose" id="sideCompose" aria-label="New side chat">✎</button>
     </div>`;
   $$("#sidebar [data-side-view]").forEach(b=>b.onclick=()=>switchView(b.dataset.sideView));
-  $$("#sidebar [data-sidechat]").forEach(b=>b.onclick=()=>{
-    switchView("chat"); askMuse("Open the side chat: "+b.dataset.sidechat);
-  });
+  $$("#sidebar [data-sidechat]").forEach(b=>b.onclick=()=>openSideChat(b.dataset.sidechat));
+  $("#sideSearch").onclick=()=>{closeSidebar();openSearch();};
   $("#sideConnectors").onclick=()=>{closeSidebar();openConnectors();};
   $("#sideSettings").onclick=()=>{closeSidebar();openSettings();};
   $$("#sidebar [data-open-space]").forEach(b=>b.onclick=()=>openSpace(b.dataset.openSpace));
   $("#sideCreateSpace").onclick=()=>{closeSidebar();openCreateSpace();};
-  $("#sideCompose").onclick=()=>{closeSidebar();switchView("chat");toast("New side chat started — it keeps its own context, separate from the main chat.");};
+  $("#sideCompose").onclick=()=>{closeSidebar();openNewSideChat();};
 }
 function openSidebar(){renderSidebar();$("#sidebar").classList.add("open");$("#scrim").classList.add("open");$("#sidebar").setAttribute("aria-hidden","false");}
 function closeSidebar(){$("#sidebar").classList.remove("open");if(!$("#sheet").classList.contains("open"))$("#scrim").classList.remove("open");$("#sidebar").setAttribute("aria-hidden","true");}
 $("#menuBtn").onclick=openSidebar;
+$("#avatar").onclick=openAvatarStatus;
 $("#contextBtn").onclick=openSettings;
 $("#scrim").onclick=()=>{closeSidebar();closeSheet();};
 
@@ -634,7 +664,7 @@ $("#scrim").onclick=()=>{closeSidebar();closeSheet();};
 const waveHeights=[8,14,20,11,24,16,9,19,26,13,21,10,17,23,12,8,15,20,9,13];
 function renderChat(){
   $("#view-chat").innerHTML=`<div class="chat-log" id="chatLog"></div>`;
-  addMsg(`Morning. I watched production, change and risk overnight. Markets open in <b>58 minutes</b> — the HK gateway is stable on the secondary, and <b>${pending().length} decisions</b> are prepared for you. I also triaged your <b>Outlook inbox — 47 overnight, 3 draft replies</b> waiting for your approval. Everything else is handled or scheduled.`);
+  addMsg(`Morning. I watched production, change and risk overnight. Markets open in <b>58 minutes</b> — the HK gateway is stable on the secondary, and <b>${pending().length} decisions</b> are prepared for you. I also triaged your <b>Outlook inbox — 47 overnight, 1 draft reply</b> waiting for your approval. Everything else is handled or scheduled.`);
   const vn=document.createElement("div");
   vn.innerHTML=`<button class="voicenote" id="voiceNote" aria-label="Play morning brief voice note">
       <span class="play" id="voicePlay">▶</span>
@@ -648,12 +678,12 @@ function renderChat(){
   $("#chatLog").appendChild(vn);
   wireVoiceNote();
   approvalCardInChat("fix");
-  addMsg(`One more thing from Outlook: I drafted <b>3 replies</b> overnight. Here’s the first — read it, edit it if you like, and approve before anything sends. The other two are right below it.`);
+  addMsg(`One more thing from Outlook: I drafted <b>one reply</b> overnight, to the CAB chair. Read it, edit it if you like, and approve before anything sends.`);
   draftEmailsInChat();
   const opts=document.createElement("div"); opts.className="options";
   opts.innerHTML=[["Review all "+pending().length+" decisions","What needs my decision before market open?"],
     ["Summarise the incident for the CIO","Summarise the FIX gateway incident for the CIO"],
-    ["Show me the Outlook drafts","Show me the Outlook draft replies"],
+    ["Show me the Outlook draft","Show me the Outlook draft reply"],
     ["Show me the Technology Dash","__dash__"]]
     .map(o=>`<button data-q="${esc(o[1])}">${esc(o[0])}</button>`).join("");
   $("#chatLog").appendChild(opts);
@@ -719,26 +749,6 @@ Tonight’s window is ready with one exception: CHG-8856 (FX pricing) still lack
 I propose conditional approval — the change ships only if the evidence lands by 17:00, otherwise it auto-defers to Thursday. The other 13 changes are fully evidenced in the attached CAB pack.
 
 Happy to walk through it at the 16:00 CAB.
-
-Thanks,
-Anson`},
- {id:"vendor",to:"Daniel Koh — Market Data Vendor",cc:"Procurement",subject:"Re: Renewal — let’s book 30 minutes this week",
-  attachment:"Renewal-brief-summary.pdf",
-  body:`Hi Daniel,
-
-Thanks for the note on Friday’s tier deadline. Before we lock anything in, I’d like 30 minutes this week to walk through our actual entitlement usage and the options for the next term.
-
-Thursday or Friday morning HKT both work for me — please send an invite for whichever suits you.
-
-Best,
-Anson`},
- {id:"risk",to:"Mei Chan — Technology Risk",cc:"APAC Technology Risk",subject:"HKMA evidence request — timeline to Friday 17:00",
-  attachment:"HKMA-evidence-index.xlsx",
-  body:`Hi Mei,
-
-Quick update on the HKMA evidence request: 31 of 36 artefacts are assembled and indexed in the attached workbook. The remaining five have named owners and deadlines, and we expect to close by Friday 17:00.
-
-I’ll flag immediately if any item slips.
 
 Thanks,
 Anson`}
@@ -830,7 +840,7 @@ function replyFor(q){
     t:`HKMA evidence is <b>86% assembled (31/36)</b>; three owners owe artefacts by Friday 17:00 and I’m chasing them daily. Draft status update is ready — say the word and I’ll show it for approval before anything is sent.`,
     n:"Sources: evidence index (Library), owner tracker"};
   if(/outlook|email|inbox|draft repl|mail/.test(s)) return {
-    t:`Your Outlook inbox is triaged: <b>47 overnight — 31 filed, 13 actioned, 3 need you</b>. Draft replies are ready for the CAB chair (conditional release, CAB pack attached), the market-data vendor (renewal call), and Technology Risk (HKMA timeline). The full drafts are in this chat above — read, edit, then <b>Approve &amp; send</b> on each card and I’ll send exactly what you approved. Nothing has been sent yet.`,
+    t:`Your Outlook inbox is triaged: <b>47 overnight — 31 filed, 15 actioned, 1 needs you</b>. One draft reply is ready, to the CAB chair (conditional release, CAB pack attached). The full draft is in this chat above — read, edit, then <b>Approve &amp; send</b> and I’ll send exactly what you approved. Nothing has been sent yet.`,
     n:"Source: Microsoft Outlook connector · drafts only, approval-gated"};
   if(/office|word|excel|powerpoint|onedrive|sharepoint|deck|slides/.test(s)) return {
     t:`Microsoft 365 is connected. I’ve drafted today’s <b>CIO 1:1 deck in PowerPoint</b> (6 slides, in OneDrive), the CAB pack in Word, and the HKMA evidence index in Excel — all from live Dash and Goals data, all waiting in your Library for review before anything is shared.`,
@@ -887,7 +897,32 @@ $("#composer").onsubmit=e=>{
   e.preventDefault(); const v=$("#composerInput").value.trim(); if(!v)return;
   $("#composerInput").value=""; askMuse(v);
 };
-$("#attachBtn").onclick=()=>toast("Attach a file, photo or screenshot — I’ll read it, file it in the Library, and act on it.");
+$("#attachBtn").onclick=()=>{
+  let input=$("#attachInput");
+  if(!input){
+    input=document.createElement("input");
+    input.type="file"; input.id="attachInput"; input.hidden=true;
+    input.accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv";
+    document.body.appendChild(input);
+    input.onchange=()=>{
+      const file=input.files&&input.files[0]; input.value="";
+      if(!file)return;
+      switchView("chat");
+      const el=document.createElement("div"); el.className="attachpreview";
+      const size=file.size>1048576?(file.size/1048576).toFixed(1)+" MB":Math.max(1,Math.round(file.size/1024))+" KB";
+      el.innerHTML=(file.type.startsWith("image/")?`<img alt="Attached image">`:"📎")+
+        `<b>${esc(file.name)}</b><span>${esc(file.type||"file")} · ${size} · filed in Library</span>`;
+      if(file.type.startsWith("image/")) el.querySelector("img").src=URL.createObjectURL(file);
+      $("#chatLog").appendChild(el); el.scrollIntoView({behavior:"smooth",block:"end"});
+      state.libraryExtra.unshift({icon:file.type.startsWith("image/")?"🖼️":"📎",tile:"var(--cream)",
+        title:file.name,type:"Attachment · "+size+" · just now"});
+      saveJSON("proactiveDemoLibrary",state.libraryExtra); renderLibrary();
+      const done=avatarWorking("Reading your attachment…");
+      setTimeout(()=>{done();addMsg(`Got it — I’ve read <b>${esc(file.name)}</b> and filed it in your Library. In the real deployment I’d extract the actions, owners and deadlines from it and bring you only what needs a decision. Ask me to summarise it or turn it into a Space.`);},1400);
+    };
+  }
+  input.click();
+};
 
 /* ================= decisions ================= */
 function decide(id,verdict){
@@ -905,8 +940,8 @@ function decide(id,verdict){
 function renderFeed(){
   $("#view-feed").innerHTML=`
     <h2 class="pagetitle">Feed</h2>
-    <button class="brief" id="briefBtn"><span>Write my feed about APAC production risk, release readiness, engineering effectiveness and regulatory deadlines…</span><b>✎</b></button>
-    ${FEED_POSTS.map(p=>`
+    <button class="brief" id="briefBtn"><span>Write my feed about ${esc(state.feedBrief)}…</span><b>✎</b></button>
+    ${[...state.customPosts,...FEED_POSTS].map(p=>`
     <article class="post">
       <div class="picon">${p.icon}</div>
       <div>
@@ -923,20 +958,46 @@ function renderFeed(){
     </article>`).join("")}`;
   $("#briefBtn").onclick=()=>openSheetHTML(`<span class="pill">Feed brief</span>
     <h3>What I write your Feed about</h3>
-    <p>“APAC production risk, release readiness, engineering effectiveness and regulatory deadlines. Short, evidence-first, no hype. Tell me what needs a decision and what I’ve already handled.”</p>
-    <p>Edit the brief any time — in the Feed header or just by asking me in chat (“less vendor news, more cyber”). A real change starts a fresh post right away. Your reactions and discussions teach me your taste.</p>
-    <div class="btnrow"><button class="btn black" id="briefEdit">Edit in chat</button></div>`,
-    ()=>{$("#briefEdit").onclick=()=>{closeSheet();askMuse("Change my Feed brief: more cyber and regulatory, less vendor news");};});
+    <p>Short, evidence-first, no hype. Tell me what needs a decision and what I’ve already handled. Saving a new brief writes a fresh post right away.</p>
+    <label class="fieldlabel" for="briefInput">Brief</label>
+    <textarea class="textinput" id="briefInput" maxlength="220">${esc(state.feedBrief)}</textarea>
+    <div class="suggestrow">
+      <button data-brief-suggest="cyber risk, HKMA and DORA deadlines, vendor exposure">More cyber & regulatory</button>
+      <button data-brief-suggest="Outlook inbox decisions, calendar prep, draft replies">Outlook & calendar</button>
+      <button data-brief-suggest="cloud cost, licence waste, capacity savings">Cost & capacity</button>
+    </div>
+    <div class="btnrow"><button class="btn black" id="briefSave" style="flex:1">Save brief & write a post</button>
+    <button class="btn white" id="briefCancel">Cancel</button></div>`,
+    ()=>{
+      $$("#sheet [data-brief-suggest]").forEach(b=>b.onclick=()=>{$("#briefInput").value=b.dataset.briefSuggest;});
+      $("#briefCancel").onclick=closeSheet;
+      $("#briefSave").onclick=()=>{
+        const brief=$("#briefInput").value.trim(); if(!brief)return;
+        state.feedBrief=brief; saveJSON("proactiveDemoFeedBrief",brief);
+        closeSheet();
+        const done=avatarWorking("Writing your Feed…");
+        setTimeout(()=>{
+          state.customPosts.unshift({id:"custom-"+Date.now(),icon:"✍️",time:"now",
+            title:"Fresh from your new brief: "+brief,
+            body:`I re-weighted your Feed around <b>${esc(brief)}</b>. First pass: the items that need you are already prepared in the Dash, the Outlook drafts are waiting in Chat, and I’ll keep this brief until you change it. React or discuss to teach me your taste.`,
+            why:"You just changed your Feed brief to: "+brief});
+          saveJSON("proactiveDemoFeedPosts",state.customPosts);
+          renderFeed(); done("Feed updated!");
+          $("#view-feed").scrollTop=0;
+          toast("New brief saved — fresh post at the top of your Feed.");
+        },1500);
+      };
+    });
   $$("#view-feed [data-love]").forEach(b=>b.onclick=()=>{
     state.loved[b.dataset.love]=!state.loved[b.dataset.love]; renderFeed();
     if(state.loved[b.dataset.love]) toast("Noted — more like this in your Feed.");
   });
   $$("#view-feed [data-discuss]").forEach(b=>b.onclick=()=>{
-    const p=FEED_POSTS.find(x=>x.id===b.dataset.discuss);
+    const p=[...state.customPosts,...FEED_POSTS].find(x=>x.id===b.dataset.discuss);
     askMuse("About your Feed post: "+p.title);
   });
   $$("#view-feed [data-why]").forEach(b=>b.onclick=()=>{
-    const p=FEED_POSTS.find(x=>x.id===b.dataset.why);
+    const p=[...state.customPosts,...FEED_POSTS].find(x=>x.id===b.dataset.why);
     openSheetHTML(`<span class="pill">Why I created this</span><h3>${esc(p.title)}</h3><p>${esc(p.why)}</p>`);
   });
 }
@@ -967,8 +1028,16 @@ function renderIdeas(){
         renderLibrary(); done("Built it!");
         toast("“"+space.name+"” Space built — open it from your sidebar or Library.");
       }else{
+        const outputs={i2:["On-call rebalance pack","Document · rota + alert tuning"],
+          i4:["Augmented-development showcase","PowerPoint · CIO visit · 10-minute narrative"],
+          i5:["Follow-the-sun handover watch","Scheduled watch · APAC ↔ London"]};
+        const out=outputs[b.dataset.idea];
+        if(out&&!state.libraryExtra.some(x=>x.title===out[0])){
+          state.libraryExtra.unshift({icon:"💡",tile:"var(--yellow-soft)",title:out[0],type:out[1]});
+          saveJSON("proactiveDemoLibrary",state.libraryExtra); renderLibrary();
+        }
         done("Built it!");
-        toast("Built and added to your Library. I also pinned it in the sidebar.");
+        toast(out?("Built — “"+out[0]+"” is in your Library."):"Built and added to your Library.");
       }
     },3000);
   });
@@ -986,7 +1055,12 @@ function renderGoals(){
         <span class="checkbox">${state.doneGoals[t.id]?"✓":""}</span>
         <span><h4>${esc(t.title)}</h4><p>${esc(t.desc)}</p></span><span class="dots">⋮</span>
       </button>`).join("")}
-    <div class="showmore"><span>⠿</span> Show 6 more tracked items</div>
+    <button class="showmore" id="showMoreTracking"><span>⠿</span> ${state.showMoreTracking?"Show fewer tracked items":"Show 6 more tracked items"}</button>
+    ${state.showMoreTracking?TRACKING_MORE.map(t=>`
+      <button class="goalrow ${state.doneGoals[t.id]?"done":""}" data-trackmore="${t.id}">
+        <span class="checkbox">${state.doneGoals[t.id]?"✓":""}</span>
+        <span><h4>${esc(t.title)}</h4><p>${esc(t.desc)}</p></span><span class="dots">⋮</span>
+      </button>`).join(""):""}
     <div style="border-top:1px solid var(--line2);margin-top:10px"></div>
     <div class="goalgroup"><span class="gdot" style="background:var(--blue-soft)"><i style="background:var(--blue)"></i></span><span style="color:var(--blue)">Goals</span></div>
     ${GOALS.map(g=>`
@@ -995,11 +1069,16 @@ function renderGoals(){
         <span><h4>${esc(g.title)}</h4><p>${esc(g.desc)}</p>
         <span class="progress" style="display:block"><i style="width:${g.progress}%"></i></span></span><span class="dots">⋮</span>
       </button>`).join("")}
-    <div class="letter"><span class="k">Goal briefing · this week</span>
+    <button class="letter" id="goalBriefing"><span class="k">Goal briefing · this week</span>
       <h4>Reliability is improving; review capacity is now the constraint</h4>
-      <p>Time-to-mitigate is down 18%, rollback evidence is nearly universal, and the remaining risk sits in two places: PR review queues and on-call concentration. Both have prepared fixes waiting on you.</p></div>
+      <p>Time-to-mitigate is down 18%, rollback evidence is nearly universal, and the remaining risk sits in two places: PR review queues and on-call concentration. Both have prepared fixes waiting on you.</p></button>
     ${state.audit.length?`<div class="sectionhead">Audit trail · this session</div>`+
       state.audit.map(a=>`<div class="connrow"><span class="ctile" style="background:var(--green-soft)">✓</span><div><b style="font-size:14.5px">${esc(a.text)}</b><span>${a.time} · logged with evidence snapshot</span></div></div>`).join(""):""}`;
+  const sm=$("#showMoreTracking"); if(sm) sm.onclick=()=>{state.showMoreTracking=!state.showMoreTracking;renderGoals();};
+  $$("#view-goals [data-trackmore]").forEach(b=>b.onclick=()=>{
+    state.doneGoals[b.dataset.trackmore]=!state.doneGoals[b.dataset.trackmore]; renderGoals();
+  });
+  const gb=$("#goalBriefing"); if(gb) gb.onclick=openGoalBriefing;
   $$("#view-goals [data-track]").forEach(b=>b.onclick=e=>{
     const t=TRACKING.find(x=>x.id===b.dataset.track);
     if(e.target.classList.contains("checkbox")){
@@ -1010,7 +1089,7 @@ function renderGoals(){
   $$("#view-goals [data-goal]").forEach(b=>b.onclick=e=>{
     if(e.target.classList.contains("checkbox")){
       state.doneGoals[b.dataset.goal]=!state.doneGoals[b.dataset.goal]; renderGoals();
-    }else toast("Goal detail: plan, progress entries, subgoals and briefings live here. I update it as work lands.");
+    }else openGoalDetail(b.dataset.goal);
   });
 }
 
@@ -1032,7 +1111,7 @@ function renderLibrary(){
         <span class="libicon" style="background:var(--violet-soft)">${s.icon}</span>
         <span><h4>${esc(s.name)}</h4><p>Space · created ${esc(s.created)}</p></span><span class="dots">⋮</span>
       </button>`).join("")}
-      ${LIBRARY_FILES.map(f=>`
+      ${[...state.libraryExtra,...LIBRARY_FILES].map(f=>`
       <button class="librow" data-file="${esc(f.title)}" ${f.space?'data-space="1"':""}>
         <span class="libicon" style="background:${f.tile}">${f.icon}</span>
         <span><h4>${esc(f.title)}</h4><p>${esc(f.type)}</p></span><span class="dots">⋮</span>
@@ -1048,7 +1127,12 @@ function renderLibrary(){
   $$("#view-library [data-open-space]").forEach(b=>b.onclick=()=>openSpace(b.dataset.openSpace));
   $$("#view-library [data-file]").forEach(b=>b.onclick=()=>{
     if(b.dataset.space) switchView("dash");
-    else toast("“"+b.dataset.file+"” — opens here in the real app. Ask me in chat to edit, share or summarise it.");
+    else if(b.dataset.file==="Release Command Centre"||b.dataset.file==="Risk & Control Evidence"){
+      let sp=state.spaces.find(x=>x.name===b.dataset.file);
+      if(!sp){sp=createSpace(b.dataset.file,b.dataset.file.startsWith("Release")?"release":"cyber","Seeded Space from your Library.");renderLibrary();}
+      openSpace(sp.id);
+    }
+    else openLibraryItem(b.dataset.file);
   });
 }
 
@@ -1059,6 +1143,8 @@ function renderDash(){
   let items=ITEMS;
   if(state.dashFilter==="Needs you") items=ITEMS.filter(i=>i.approval&&!state.decided[i.id]);
   if(state.dashFilter==="Watching") items=ITEMS.filter(i=>!(i.approval&&!state.decided[i.id]));
+  if(state.dashQuery){const q=state.dashQuery.toLowerCase();
+    items=items.filter(i=>(i.title+" "+i.body+" "+i.group).toLowerCase().includes(q));}
   const today=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   $("#view-dash").innerHTML=`<div class="dash">
     <div class="date">${today}</div>
@@ -1079,7 +1165,10 @@ function renderDash(){
       ${[["All",ITEMS.length,""],["Needs you",needs.length,"yellow"],["Watching",ITEMS.length-needs.length,""]].map(c=>
         `<button class="chip ${state.dashFilter===c[0]?"active":""}" data-dashfilter="${c[0]}">${c[0]}<span class="count ${c[2]}">${c[1]}</span></button>`).join("")}
       <button class="chip" id="dashSearch" aria-label="Search">⌕</button>
+      <button class="chip" id="dashRefresh">↻ Refresh</button>
     </div>
+    ${state.dashQuery!==null&&state.dashSearchOpen?`<input class="dashsearch" id="dashSearchInput" placeholder="Search incidents, changes, evidence, owners…" value="${esc(state.dashQuery)}">`:""}
+    ${state.dashQuery&&!items.length?`<p class="tracksub">Nothing matches “${esc(state.dashQuery)}”. Clear the search to see everything.</p>`:""}
     ${groups.map(g=>{
       const gi=items.filter(i=>i.group===g); if(!gi.length) return "";
       const first=gi[0];
@@ -1097,7 +1186,18 @@ function renderDash(){
   const rb=$("#reviewBtn"); if(rb) rb.onclick=()=>openItem(pending()[0].id);
   $$("#view-dash [data-dashfilter]").forEach(b=>b.onclick=()=>{state.dashFilter=b.dataset.dashfilter;renderDash();});
   $$("#view-dash [data-item]").forEach(b=>b.onclick=()=>openItem(b.dataset.item));
-  const ds=$("#dashSearch"); if(ds) ds.onclick=()=>toast("Search across everything I’m tracking — incidents, changes, evidence, owners.");
+  const ds=$("#dashSearch"); if(ds) ds.onclick=()=>{
+    state.dashSearchOpen=!state.dashSearchOpen; if(!state.dashSearchOpen)state.dashQuery="";
+    renderDash(); const inp=$("#dashSearchInput"); if(inp)inp.focus();
+  };
+  const dsi=$("#dashSearchInput"); if(dsi) dsi.oninput=()=>{
+    state.dashQuery=dsi.value; const pos=dsi.selectionStart; renderDash();
+    const n=$("#dashSearchInput"); if(n){n.focus();n.setSelectionRange(pos,pos);}
+  };
+  const dr=$("#dashRefresh"); if(dr) dr.onclick=()=>{
+    const done=avatarWorking("Refreshing the Dash…");
+    setTimeout(()=>{done();renderDash();toast("Dash refreshed just now — connectors checked, nothing new needs you.");},1100);
+  };
 }
 
 /* ================= create a space ================= */
@@ -1319,10 +1419,11 @@ function openConnectors(){
   openSheetHTML(`<span class="pill blue">Connectors</span>
     <h3>Connected to your Technology estate</h3>
     <p>Entitlement-aware: I only see what your role lets you see, and every write — a ticket update, an email, a change record — waits for your approval.</p>
-    ${CONNECTORS.map(c=>`<div class="connrow"><span class="ctile" style="background:${c.tile}">${c.icon}</span>
+    ${CONNECTORS.map(c=>{const on=state.connectors[c.name]??c.on;return `<button class="connrow" data-connector="${esc(c.name)}"><span class="ctile" style="background:${c.tile}">${c.icon}</span>
       <div><b>${esc(c.name)}</b><span>${esc(c.desc)}</span></div>
-      <span class="connstatus ${c.on?"":"off"}">${c.on?"Connected":"Not connected"}</span></div>`).join("")}
-    <p style="font-size:13px;color:var(--faint)">Custom connectors via API/MCP are supported for internal tools, with credentials in the secure vault — never in chat.</p>`);
+      <span class="connstatus ${on?"":"off"}">${on?"Connected":"Not connected"}</span></button>`;}).join("")}
+    <p style="font-size:13px;color:var(--faint)">Tap a connector to test it, see its scopes, or disconnect. Custom connectors via API/MCP are supported for internal tools, with credentials in the secure vault — never in chat.</p>`,
+  ()=>{$$("#sheet [data-connector]").forEach(b=>b.onclick=()=>openConnectorDetail(b.dataset.connector));});
 }
 function openSettings(){
   const rows=[
@@ -1339,8 +1440,9 @@ function openSettings(){
     <h3>What I do without being asked</h3>
     <p>Scheduled checks and watches, in your control. I prepare work up to the point of commitment — approvals always stay with you.</p>
     ${rows.map((r,i)=>`<div class="togglerow"><div><b>${r[0]}</b><span>${r[1]}</span></div>
-      <button class="switch ${r[2]?"on":""}" data-switch="${i}" aria-label="Toggle ${r[0]}"></button></div>`).join("")}
-    <p style="font-size:13px;color:var(--faint)">Memory: I remember your preferences, teams and risk appetite across chats. Ask me what I remember, or tell me to forget — any time.</p>
+      <button class="switch ${(state.settings[r[0]]??r[2])?"on":""}" data-switch="${i}" data-setting="${esc(r[0])}" aria-label="Toggle ${r[0]}"></button></div>`).join("")}
+    <div class="btnrow"><button class="btn white" id="memoryBtn">What I remember</button>
+    <button class="btn white" id="connectorsBtn2">Connectors</button></div>
     <div class="sidehead" style="padding-left:0">My avatar states</div>
     <div class="avatar-states" style="margin:4px 0 2px">
       <button data-sheet-avatar="idle"><img src="assets/avatar-idle.webp" alt="">Idle</button>
@@ -1348,11 +1450,259 @@ function openSettings(){
       <button data-sheet-avatar="milestone"><img src="assets/avatar-milestone.webp" alt="">Milestone</button>
     </div>`,
   ()=>{$$("#sheet [data-switch]").forEach(b=>b.onclick=()=>{b.classList.toggle("on");
-    toast(b.classList.contains("on")?"On — I’ll handle it and only surface what needs you.":"Off — I won’t run that watch.");});
+    state.settings[b.dataset.setting]=b.classList.contains("on");
+    saveJSON("proactiveDemoSettings",state.settings);
+    toast(b.classList.contains("on")?"On — saved. I’ll handle it and only surface what needs you.":"Off — saved. I won’t run that watch.");});
+    $("#memoryBtn").onclick=openMemory;
+    $("#connectorsBtn2").onclick=openConnectors;
     $$("#sheet [data-sheet-avatar]").forEach(b=>b.onclick=()=>{
       const mode=b.dataset.sheetAvatar;
       setAvatar(mode,mode==="working"?"Working…":mode==="milestone"?"Milestone reached":"",mode==="idle"?0:3400);
     });});
+}
+
+
+/* ================= search / side chats / detail sheets ================= */
+function openSearch(){
+  const entries=[
+    ...ITEMS.map(i=>({icon:i.icon,label:i.title,sub:"Technology Dash · "+i.group,go:()=>openItem(i.id)})),
+    ...state.spaces.map(sp=>({icon:sp.icon,label:sp.name,sub:"Space",go:()=>openSpace(sp.id)})),
+    {icon:"🖥️",label:"Technology Dash",sub:"Space",go:()=>switchView("dash")},
+    ...state.sideChats.map(c=>({icon:"💬",label:c.name,sub:"Side chat",go:()=>openSideChat(c.name)})),
+    ...[...state.libraryExtra,...LIBRARY_FILES].map(f=>({icon:f.icon,label:f.title,sub:"Library · "+f.type,go:()=>{switchView("library");}})),
+    ...CONNECTORS.map(c=>({icon:c.icon,label:c.name,sub:"Connector",go:()=>openConnectorDetail(c.name)})),
+    {icon:"📧",label:"Outlook draft to CAB chair",sub:"Chat · approve before send",go:()=>{switchView("chat");setTimeout(()=>{const el=$("#draft-email-cab");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},250);}},
+    {icon:"＋",label:"Create a Space",sub:"Build a live page",go:openCreateSpace}
+  ];
+  openSheetHTML(`<span class="pill">Search</span><h3>Search everything</h3>
+    <input class="textinput" id="globalSearch" placeholder="Incidents, Spaces, files, connectors, chats…" autocomplete="off">
+    <div id="searchResults" style="margin-top:8px"></div>`,
+  ()=>{
+    const input=$("#globalSearch"), box=$("#searchResults");
+    const paint=()=>{
+      const q=input.value.trim().toLowerCase();
+      const hits=entries.filter(e=>!q||(e.label+" "+e.sub).toLowerCase().includes(q)).slice(0,12);
+      box.innerHTML=hits.length?hits.map((e,i)=>`<button class="searchrow" data-hit="${i}">
+        <span style="font-size:20px">${e.icon}</span><span><b>${esc(e.label)}</b><span>${esc(e.sub)}</span></span></button>`).join("")
+        :`<p>No matches. Try “Outlook”, “release” or “HKMA”.</p>`;
+      $$("#searchResults [data-hit]").forEach(b=>b.onclick=()=>{closeSheet();hits[+b.dataset.hit].go();});
+    };
+    input.oninput=paint; paint(); setTimeout(()=>input.focus(),320);
+  });
+}
+function openSideChat(name){
+  state.activeSideChat=name; switchView("chat");
+  const log=$("#chatLog");
+  const banner=document.createElement("div"); banner.className="sidebanner";
+  banner.innerHTML=`<span>💬 Side chat · ${esc(name)}</span><button id="backMain">Main chat</button>`;
+  log.appendChild(banner);
+  banner.querySelector("#backMain").onclick=()=>{
+    state.activeSideChat=null; switchView("chat");
+    addMsg("Back in the main chat. Side-chat detail stays in its own thread; only decisions flow back here and into Goals.");
+    $("#chatLog").lastChild.scrollIntoView({behavior:"smooth",block:"end"});
+  };
+  const done=avatarWorking("Opening side chat…");
+  setTimeout(()=>{done();
+    addMsg(`This is the <b>${esc(name)}</b> side chat — its own context, separate from the main chat. I’ve brought the relevant evidence in: latest status, owners, and what’s waiting on you. Ask me anything about it here.`);
+    $("#chatLog").lastChild.scrollIntoView({behavior:"smooth",block:"end"});
+  },800);
+}
+function openNewSideChat(){
+  openSheetHTML(`<span class="pill">New side chat</span><h3>Start a side chat</h3>
+    <p>A separate thread with its own context — for a war room, a negotiation, or a deep dive.</p>
+    <label class="fieldlabel" for="sideChatName">Topic</label>
+    <input class="textinput" id="sideChatName" maxlength="60" placeholder="e.g. Vendor negotiation — round 2">
+    <div class="btnrow"><button class="btn black" id="sideChatCreate" style="flex:1">Start side chat</button>
+    <button class="btn white" id="sideChatCancel">Cancel</button></div>`,
+  ()=>{
+    $("#sideChatCancel").onclick=closeSheet;
+    $("#sideChatCreate").onclick=()=>{
+      const name=$("#sideChatName").value.trim()||"New side chat";
+      if(!state.sideChats.some(c=>c.name===name)){
+        state.sideChats.unshift({name}); saveJSON("proactiveDemoSideChats",state.sideChats);
+      }
+      closeSheet(); openSideChat(name);
+    };
+    setTimeout(()=>$("#sideChatName").focus(),320);
+  });
+}
+function openGoalDetail(id){
+  const g=GOALS.find(x=>x.id===id); if(!g)return;
+  const progress=state.goalProgress[id]??g.progress;
+  openSheetHTML(`<span class="pill blue">Goal · ${progress}%</span>
+    <h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p>
+    <span class="progress" style="display:block;margin:16px 0"><i style="width:${progress}%"></i></span>
+    <h5>Plan</h5>
+    <div class="checklist">
+      <div><span>✓</span><span>Baseline measured and owners assigned</span></div>
+      <div><span>✓</span><span>Prepared work flowing through approvals</span></div>
+      <div><span>◉</span><span>Next milestone: review in this week’s briefing</span></div>
+    </div>
+    <h5>Latest progress entry</h5>
+    <p>Updated this morning from Dash, Feed and connector data. I’ll log the next entry when work lands — you don’t need to chase it.</p>
+    <div class="btnrow">
+      <button class="btn black" id="goalBump" style="flex:1">Log progress +5%</button>
+      <button class="btn white" id="goalAsk">Ask Ada</button>
+    </div>`,
+  ()=>{
+    $("#goalBump").onclick=()=>{
+      state.goalProgress[id]=Math.min(100,progress+5);
+      closeSheet(); renderGoals();
+      if(state.goalProgress[id]>=100) setAvatar("milestone","Goal reached",2800);
+      toast("Progress logged — goal now at "+state.goalProgress[id]+"%.");
+    };
+    $("#goalAsk").onclick=()=>{closeSheet();askMuse("How is this goal tracking: "+g.title);};
+  });
+}
+function openGoalBriefing(){
+  openSheetHTML(`<span class="pill">Goal briefing · this week</span>
+    <h3>Reliability is improving; review capacity is now the constraint</h3>
+    <p>Time-to-mitigate is down 18%, rollback evidence is nearly universal, and the remaining risk sits in two places: PR review queues (median wait 9.4 hours) and on-call concentration (two engineers, 61% of pages).</p>
+    <p>Both have prepared fixes waiting on you: the AI pre-review proposal and the rebalanced rota. Cloud cost is the third watch item — HK$1.9m/year of idle capacity is identified and the right-sizing batch needs one approval.</p>
+    <div class="btnrow"><button class="btn black" id="briefingRegen" style="flex:1">Regenerate briefing</button>
+    <button class="btn white" id="briefingClose">Close</button></div>`,
+  ()=>{
+    $("#briefingClose").onclick=closeSheet;
+    $("#briefingRegen").onclick=()=>{
+      closeSheet(); const done=avatarWorking("Writing your briefing…");
+      setTimeout(()=>{done("Briefing ready");openGoalBriefing();},1400);
+    };
+  });
+}
+const DOC_CONTENT={
+ "Outlook draft — awaiting approval":"Draft reply to Sarah Lim, CAB Chair.\n\nSubject: Re: Tonight’s release — CHG-8856 conditional approval\n\nThe full draft lives in Chat, where you can read, edit, approve & send, or send it back. Nothing sends from Outlook before your tap.",
+ "CIO-1on1-deck.pptx":"Slide 1 — Technology this week: reliability up, review capacity is the constraint.\nSlide 2 — INC-2026-1187: contained, rollback prepared.\nSlide 3 — Tonight’s release: 14 changes, conditional approval drafted.\nSlide 4 — HKMA evidence: 86% assembled, Friday deadline.\nSlide 5 — Cost: HK$1.9m/yr idle capacity identified.\nSlide 6 — Asks: review capacity, on-call rebalance, right-sizing approval.",
+ "CAB-pack-2026-12-17.docx":"Change Advisory Board pack — 17 December, 22:00 window.\n\n14 changes: 13 fully evidenced. CHG-8856 (FX pricing) lacks rollback rehearsal evidence; conditional approval wording is drafted with a 17:00 evidence deadline and auto-defer rule.\n\nRollback plans, test evidence and approvals are linked per change.",
+ "HKMA-evidence-index.xlsx":"36 artefacts requested · 31 assembled · 5 gaps with named owners.\n\nColumns: request item, control mapping, evidence link, owner, deadline, status.\nTwo gaps need attestation only, reusing last quarter’s submission.",
+ "augmented-development-showcase.docx":"Augmented development showcase — draft for the CIO visit.\n\nAI-written code is 41% of merged PRs; throughput up 28% quarter on quarter. Review wait is the bottleneck at 9.4 hours median. Proposal: AI pre-review with evidence, smaller PRs, review capacity for two teams.",
+ "INC-2026-1187-timeline.md":"05:30 CHG-8841 deployed to primary FIX gateway.\n06:17 p99 latency crosses 150ms alert threshold.\n06:24 Correlated to CHG-8841 (r = 0.97); on-call paged.\n06:41 Traffic shifted to secondary; p99 under 90ms.\n06:52 Rollback prepared, awaiting approval.",
+ "on-call-load-analysis.md":"Page volume is normal; distribution is not.\n\nTwo engineers took 61% of pages this month in equities platform. Rebalanced rota drafted with shadowing pairs; two noisy alerts flagged for threshold tuning from 90 days of page data.",
+ "Morning brief voice note":"45-second UK English voice note. Play it in Chat — tap the waveform pill. Transcript is available under the player.",
+ "APAC order-path architecture":"Order path: client FIX sessions → HK gateway pair → matching / risk checks → downstream booking.\n\nSecondary gateway carries 80% of flow during INC-2026-1187 mitigation; p99 84ms vs 41ms baseline.",
+ "Incident replay — gateway failover":"Replay timeline: config push 05:30 → latency step-change → correlation 06:24 → traffic shift 06:41 → stabilised under 90ms.\n\nUse Ask Ada to walk through any minute of the incident.",
+ "Latency step-change chart":"p99 latency: baseline 41ms → peak 212ms after CHG-8841 → 84ms on secondary gateway.\n\nClient rejects: 0. Order-path success: 99.94%."
+};
+function openLibraryItem(title){
+  const isVoice=title.includes("voice note");
+  const isOutlook=title.startsWith("Outlook draft");
+  openSheetHTML(`<span class="pill blue">Library</span>
+    <h3>${esc(title)}</h3>
+    <div class="docpreview">${esc(DOC_CONTENT[title]||"Prepared for you and kept current from your approved connectors. Ask Ada in chat to edit, summarise, or turn this into a Space.")}</div>
+    <div class="btnrow">
+      ${isVoice?`<button class="btn black" id="libPlay" style="flex:1">▶ Play in Chat</button>`
+        :isOutlook?`<button class="btn black" id="libDraft" style="flex:1">Review draft in Chat</button>`
+        :`<button class="btn black" id="libDownload" style="flex:1">Download</button>`}
+      <button class="btn white" id="libShare">Copy link</button>
+      <button class="btn white" id="libAsk">Ask Ada</button>
+    </div>`,
+  ()=>{
+    const dl=$("#libDownload");
+    if(dl) dl.onclick=()=>{
+      const blob=new Blob([DOC_CONTENT[title]||title],{type:"text/plain"});
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download=title.replace(/\.(docx|xlsx|pptx|pdf|md)$/i,"")+".txt";
+      a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      toast("Downloaded a text copy of “"+title+"”.");
+    };
+    const play=$("#libPlay");
+    if(play) play.onclick=()=>{closeSheet();switchView("chat");
+      setTimeout(()=>{const b=$("#voiceNote");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}},300);};
+    const draft=$("#libDraft");
+    if(draft) draft.onclick=()=>{closeSheet();switchView("chat");
+      setTimeout(()=>{const el=$("#draft-email-cab");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},300);};
+    $("#libShare").onclick=()=>{
+      const link=location.href.split("#")[0]+"#library/"+encodeURIComponent(title);
+      if(navigator.clipboard) navigator.clipboard.writeText(link).catch(()=>{});
+      toast("Link copied — internal only, entitlement-checked on open.");
+    };
+    $("#libAsk").onclick=()=>{closeSheet();askMuse("Summarise this for me: "+title);};
+  });
+}
+function openConnectorDetail(name){
+  const c=CONNECTORS.find(x=>x.name===name); if(!c)return;
+  const on=state.connectors[name]??c.on;
+  openSheetHTML(`<span class="pill ${on?"green":""}">${on?"Connected":"Not connected"}</span>
+    <h3>${c.icon} ${esc(c.name)}</h3>
+    <p>${esc(c.desc)}</p>
+    <h5>Access</h5>
+    <div class="checklist">
+      <div><span>✓</span><span>Entitlement-aware — only what your role can see</span></div>
+      <div><span>✓</span><span>Read + draft by default</span></div>
+      <div><span>✓</span><span>Every write or send waits for your approval</span></div>
+      <div><span>◉</span><span>Last sync: ${on?"today 07:00 HKT":"—"}</span></div>
+    </div>
+    <div class="btnrow">
+      ${on?`<button class="btn black" id="connTest" style="flex:1">Test connection</button>
+           <button class="btn white" id="connToggle">Disconnect</button>`
+        :`<button class="btn black" id="connRequest" style="flex:1">Request approval to connect</button>`}
+      <button class="btn white" id="connBack">All connectors</button>
+    </div>`,
+  ()=>{
+    $("#connBack").onclick=openConnectors;
+    const test=$("#connTest");
+    if(test) test.onclick=()=>{
+      test.disabled=true; test.textContent="Testing…";
+      const done=avatarWorking("Testing "+name+"…");
+      setTimeout(()=>{done();test.disabled=false;test.textContent="✓ Connected · just now";
+        toast(name+" is healthy — last sync just now.");},1100);
+    };
+    const tog=$("#connToggle");
+    if(tog) tog.onclick=()=>{
+      state.connectors[name]=false; saveJSON("proactiveDemoConnectors",state.connectors);
+      openConnectors(); toast(name+" disconnected. I’ll stop reading from it immediately.");
+    };
+    const req=$("#connRequest");
+    if(req) req.onclick=()=>{
+      const done=avatarWorking("Preparing approval request…");
+      setTimeout(()=>{done("Request drafted");
+        openSheetHTML(`<span class="pill">Approval request drafted</span>
+          <h3>Connect ${esc(name)}?</h3>
+          <p>I’ve drafted the Architecture &amp; Risk request: read-only scopes first, draft-only writes, full audit logging, credentials in the secure vault. It’s in your Library for review — nothing is submitted without your approval.</p>
+          <div class="btnrow"><button class="btn black" id="connReqDone" style="flex:1">Got it</button></div>`,
+        ()=>{$("#connReqDone").onclick=openConnectors;});
+      },1200);
+    };
+  });
+}
+function openMemory(){
+  const memories=[
+    ["Approval style","Evidence first, one tap to decide; never send or execute without approval."],
+    ["Feed taste","Production risk, release readiness, regulatory deadlines. Short, no hype."],
+    ["Outlook","Triage overnight, draft in your voice, decision-only inbox."],
+    ["Teams & risk","APAC equities platform; HKMA/DORA evidence is a standing watch."]
+  ];
+  openSheetHTML(`<span class="pill">Memory</span><h3>What I remember</h3>
+    <p>Used across chats to prepare work your way. Forget anything, any time.</p>
+    ${memories.map((m,i)=>`<div class="togglerow"><div><b>${m[0]}</b><span>${m[1]}</span></div>
+      <button class="btn white" data-forget="${i}" style="flex:0 0 auto;padding:9px 14px">Forget</button></div>`).join("")}
+    <div class="btnrow"><button class="btn black" id="memoryClose" style="flex:1">Done</button></div>`,
+  ()=>{
+    $("#memoryClose").onclick=closeSheet;
+    $$("#sheet [data-forget]").forEach(b=>b.onclick=()=>{
+      b.closest(".togglerow").remove();
+      toast("Forgotten. I won’t use that again unless you tell me anew.");
+    });
+  });
+}
+function openAvatarStatus(){
+  const needs=pending();
+  openSheetHTML(`<span class="pill">Ada · your Muse</span>
+    <h3>Activity & approvals</h3>
+    <div class="checklist">
+      <div><span>◉</span><span>Watching production, change, risk, Outlook and cost</span></div>
+      <div><span>!</span><span>${needs.length} decision${needs.length===1?"":"s"} prepared and waiting on you</span></div>
+      <div><span>✓</span><span>${state.audit.length} approval${state.audit.length===1?"":"s"} logged this session</span></div>
+      <div><span>🖥️</span><span>${state.spaces.length+1} Space${state.spaces.length?"s":""} in your sidebar and Library</span></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn black" id="statusDash" style="flex:1">Open Technology Dash</button>
+      <button class="btn white" id="statusSettings">Proactive settings</button>
+    </div>`,
+  ()=>{
+    $("#statusDash").onclick=()=>{closeSheet();switchView("dash");};
+    $("#statusSettings").onclick=openSettings;
+  });
 }
 
 /* ================= desktop tour ================= */

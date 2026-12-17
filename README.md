@@ -13,13 +13,13 @@ in Muse's own light, cream-and-pastel visual language.
 
 | Muse surface | In this demo |
 | --- | --- |
-| **Chat** | Main chat with a real playable voice-note morning brief (`assets/morning-brief-voice-uk.mp3`, play/pause, waveform progress, transcript), approval cards, tappable options; side chats per incident / release / workstream |
-| **Feed** | Editorial posts written for the user, steered by an editable brief — production risk, engineering effectiveness, vendor and regulatory watch; love / discuss / “why I created this” |
+| **Chat** | Main chat with a real playable voice-note morning brief (`assets/morning-brief-voice-uk.mp3`, play/pause, waveform progress, transcript), approval cards, one Outlook draft email with Approve & send / Edit / Send back, tappable options, working attach (file picker → Library), side chats you can open and create, global search |
+| **Feed** | Editorial posts written for the user, steered by an editable brief (saving writes a fresh post) — production risk, Outlook triage, engineering effectiveness, regulatory watch; love / discuss / “why I created this” |
 | **Ideas** | Proactive suggestions (release command centre, on-call rebalance, handover watch) — “Let's do it” builds them |
-| **Goals** | Tracking (incidents, CAB, HKMA evidence, renewals) + durable goals with progress, briefings and an audit trail |
-| **Library** | Files / Media tabs: Spaces, CAB pack, incident timeline, evidence index, diagrams, voice notes |
+| **Goals** | Tracking (incidents, CAB, HKMA evidence, Outlook draft, renewals; show-more expands) + durable goals with detail sheets, progress logging, regenerable briefings and an audit trail |
+| **Library** | Files / Media tabs: Spaces, Outlook draft, Office documents with in-app preview, download, copy-link and Ask Ada; media previews and voice-note playback |
 | **Spaces** | “Technology Dash” plus a working **Create a Space** flow — name it, pick a template (release / cyber / cost / custom), add a brief, watch Ada build it; new Spaces open as live dashboards with needs-you approvals, persist in the sidebar + Library (localStorage), and can be renamed or deleted. Building the release / settlement Ideas creates their Spaces too |
-| **Sidebar** | Tabs, Connectors, Spaces, side chats, search, compose, settings |
+| **Sidebar** | Tabs, Connectors (tap to test/disconnect/request), Spaces, side chats (open + create), working global search, compose, settings with persisted proactive watches and memory controls |
 | **Connectors** | **Microsoft Outlook** (connected — overnight inbox triage, draft replies, calendar prep), **Microsoft 365 Office** (connected — Word/Excel/PowerPoint/OneDrive/SharePoint packs and decks), Microsoft Teams, ServiceNow, Jira/Confluence, GitHub Enterprise, PagerDuty, Splunk/Datadog, cloud billing & CMDB — entitlement-aware, writes/sends need approval. Proactive Outlook examples run through Chat, Feed, Goals/Tracking, the Technology Dash (Inbox & calendar) and Library |
 | **Proactivity** | Morning brief, pre-open watch, release-window watch, regulatory and cost watches — scheduled, toggleable, approval-gated |
 | **Memory & persona** | A named agent (Ada) who remembers preferences, teams and risk appetite across chats |
