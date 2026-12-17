@@ -461,7 +461,7 @@ const LIBRARY_MEDIA=[
  {icon:"🗺️",bg:"linear-gradient(140deg,#e2edd8,#f8e07c)",title:"APAC order-path architecture",type:"Diagram · updated Tue"},
  {icon:"🎬",bg:"linear-gradient(140deg,#dfeafe,#e8e2fb)",title:"Incident replay — gateway failover",type:"Video · 1:24"},
  {icon:"📈",bg:"linear-gradient(140deg,#fdf3c4,#fbe3e0)",title:"Latency step-change chart",type:"Image · INC-2026-1187"},
- {icon:"🎙️",bg:"linear-gradient(140deg,#fdeeda,#e2edd8)",title:"Morning brief voice note",type:"Audio · 0:35 · tap to play in Chat"}
+ {icon:"🎙️",bg:"linear-gradient(140deg,#fdeeda,#e2edd8)",title:"Morning brief voice note",type:"Audio · 0:45 · tap to play in Chat"}
 ];
 
 const CONNECTORS=[
@@ -543,9 +543,9 @@ function renderChat(){
   vn.innerHTML=`<button class="voicenote" id="voiceNote" aria-label="Play morning brief voice note">
       <span class="play" id="voicePlay">▶</span>
       <span class="wave" id="voiceWave">${waveHeights.map(h=>`<i style="height:${h}px"></i>`).join("")}</span>
-      <span class="vtime" id="voiceTime">0:35</span>
+      <span class="vtime" id="voiceTime">0:45</span>
     </button>
-    <audio id="voiceAudio" src="assets/morning-brief-voice.mp3" preload="metadata"></audio>
+    <audio id="voiceAudio" src="assets/morning-brief-voice-uk.mp3" preload="metadata"></audio>
     <div style="color:var(--faint);font-size:12.5px;margin-top:7px">Voice note · morning brief, if you’re walking in ·
       <button id="voiceTranscriptBtn" style="color:var(--muted);font-weight:700;text-decoration:underline">Transcript</button></div>
     <div class="transcript" id="voiceTranscript" hidden>“Good morning. Here’s your Technology brief before the open. Production is stable, with one thing that needs you. Overnight, latency on the Hong Kong FIX gateway spiked after the 05:30 config push. I’ve correlated it, shifted traffic to the secondary gateway, and prepared the rollback. The evidence and timeline are attached to the approval card below, so your decision is one tap. Tonight’s release is on track. The CAB evidence pack is complete, and the one missing sign-off has been chased. The HKMA evidence pack is 86% assembled, with three owners due by Friday. Everything else is being watched. I’ll only interrupt if something moves.”</div>`;
@@ -568,7 +568,7 @@ function wireVoiceNote(){
         time=$("#voiceTime"), bars=$$("#voiceWave i");
   if(!audio||!btn)return;
   const paint=()=>{
-    const d=audio.duration||35, p=d?audio.currentTime/d:0;
+    const d=audio.duration||45, p=d?audio.currentTime/d:0;
     bars.forEach((b,i)=>b.classList.toggle("played",i/bars.length<=p&&audio.currentTime>0));
     time.textContent=audio.paused&&audio.currentTime===0?fmtTime(d):fmtTime(audio.currentTime)+" / "+fmtTime(d);
     play.textContent=audio.paused?"▶":"❚❚";
