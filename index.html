@@ -1050,11 +1050,11 @@ function renderIdeas(){
 function renderGoals(){
   $("#view-goals").innerHTML=`<h2 class="pagetitle">Goals</h2>
     <div class="goalgroup"><span class="gdot" style="background:var(--green-soft)"><i style="background:var(--green)"></i></span><span style="color:var(--green)">Tracking</span></div>
-    ${TRACKING.map(t=>`
+    ${TRACKING.map(t=>{const sent=t.id==="t6"&&(state.emailState.cab||{}).status==="sent";const tt=sent?{...t,title:"Outlook draft sent — CAB chair",desc:"Approved and sent via Outlook; logged in the audit trail."}:t;return `
       <button class="goalrow ${state.doneGoals[t.id]?"done":""}" data-track="${t.id}">
         <span class="checkbox">${state.doneGoals[t.id]?"✓":""}</span>
-        <span><h4>${esc(t.title)}</h4><p>${esc(t.desc)}</p></span><span class="dots">⋮</span>
-      </button>`).join("")}
+        <span><h4>${esc(tt.title)}</h4><p>${esc(tt.desc)}</p></span><span class="dots">⋮</span>
+      </button>`;}).join("")}
     <button class="showmore" id="showMoreTracking"><span>⠿</span> ${state.showMoreTracking?"Show fewer tracked items":"Show 6 more tracked items"}</button>
     ${state.showMoreTracking?TRACKING_MORE.map(t=>`
       <button class="goalrow ${state.doneGoals[t.id]?"done":""}" data-trackmore="${t.id}">
@@ -1111,11 +1111,11 @@ function renderLibrary(){
         <span class="libicon" style="background:var(--violet-soft)">${s.icon}</span>
         <span><h4>${esc(s.name)}</h4><p>Space · created ${esc(s.created)}</p></span><span class="dots">⋮</span>
       </button>`).join("")}
-      ${[...state.libraryExtra,...LIBRARY_FILES].map(f=>`
+      ${[...state.libraryExtra,...LIBRARY_FILES].map(f0=>{const f=f0.title.startsWith("Outlook draft")&&(state.emailState.cab||{}).status==="sent"?{...f0,title:"Outlook draft — sent via Outlook",type:"Outlook · to CAB chair · sent"}:f0;return `
       <button class="librow" data-file="${esc(f.title)}" ${f.space?'data-space="1"':""}>
         <span class="libicon" style="background:${f.tile}">${f.icon}</span>
         <span><h4>${esc(f.title)}</h4><p>${esc(f.type)}</p></span><span class="dots">⋮</span>
-      </button>`).join("")}`
+      </button>`;}).join("")}`
     :`<div class="mediagrid">${LIBRARY_MEDIA.map(m=>`
       <button class="mediacard" data-file="${esc(m.title)}">
         <div class="thumb" style="background:${m.bg}">${m.icon}</div>
@@ -1375,7 +1375,7 @@ function openSpaceItem(key){
     :`<p>I’m watching this and will surface it here if it needs you.</p>`}`,
   ()=>{
     const decideSpace=verdict=>{
-      space.decided[key]=verdict; saveSpaces(); closeSheet(); renderSpace();
+      space.decided[key]=verdict; saveSpaces(); if(verdict==="approved"){state.audit.unshift({text:"Approved in "+space.name+": "+item.title,time:nowTime()});} closeSheet(); renderSpace(); renderGoals();
       if(verdict==="approved") setAvatar("milestone","Milestone reached",2600);
       toast(verdict==="approved"?"Approved, scheduled and audit-logged.":"Sent back — I’ll rework it and resurface it here.");
     };
@@ -1585,6 +1585,7 @@ const DOC_CONTENT={
 function openLibraryItem(title){
   const isVoice=title.includes("voice note");
   const isOutlook=title.startsWith("Outlook draft");
+  if(title.includes("sent via Outlook")) title="Outlook draft — awaiting approval";
   openSheetHTML(`<span class="pill blue">Library</span>
     <h3>${esc(title)}</h3>
     <div class="docpreview">${esc(DOC_CONTENT[title]||"Prepared for you and kept current from your approved connectors. Ask Ada in chat to edit, summarise, or turn this into a Space.")}</div>
@@ -1630,7 +1631,7 @@ function openConnectorDetail(name){
       <div><span>✓</span><span>Entitlement-aware — only what your role can see</span></div>
       <div><span>✓</span><span>Read + draft by default</span></div>
       <div><span>✓</span><span>Every write or send waits for your approval</span></div>
-      <div><span>◉</span><span>Last sync: ${on?"today 07:00 HKT":"—"}</span></div>
+      <div><span>◉</span><span id="connLastSync">Last sync: ${on?"today 07:00 HKT":"—"}</span></div>
     </div>
     <div class="btnrow">
       ${on?`<button class="btn black" id="connTest" style="flex:1">Test connection</button>
@@ -1644,7 +1645,7 @@ function openConnectorDetail(name){
     if(test) test.onclick=()=>{
       test.disabled=true; test.textContent="Testing…";
       const done=avatarWorking("Testing "+name+"…");
-      setTimeout(()=>{done();test.disabled=false;test.textContent="✓ Connected · just now";
+      setTimeout(()=>{done();test.disabled=false;test.textContent="✓ Connected · just now";const ls=$("#connLastSync");if(ls)ls.textContent="Last sync: just now";
         toast(name+" is healthy — last sync just now.");},1100);
     };
     const tog=$("#connToggle");
