@@ -4,154 +4,246 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muse for Technology — Proactive AI Demo</title>
-<meta name="description" content="A mobile-first concept demo of a proactive AI assistant for an investment bank Technology Division. Synthetic data only.">
+<meta name="description" content="A mobile-first concept demo of Muse for an investment bank Technology Division: Chat, Feed, Ideas, Goals, Library, Spaces, Connectors and proactive work. Synthetic data only.">
 <style>
 :root{
-  --bg:#07111f; --bg2:#0b1b30; --ink:#eef4ff; --muted:#9db0c8; --faint:#6f87a5;
-  --card:#101f35; --card2:#14273f; --line:rgba(157,176,200,.18);
-  --teal:#2dd4bf; --blue:#5aa9ff; --gold:#e8c476; --red:#ff6b7a; --amber:#ffb454; --green:#43d68a; --violet:#a78bfa;
-  --radius:22px; --shadow:0 30px 80px rgba(0,0,0,.55);
+  --cream:#f4f2ec; --paper:#fbfaf7; --white:#fff; --ink:#1a1b17; --muted:#74766e; --faint:#a3a49b;
+  --line:#e7e4da; --line2:#efede6; --yellow:#f8e07c; --yellow-soft:#fdf3c4;
+  --green:#1f9d55; --green-soft:#e2edd8; --blue:#2563eb; --blue-soft:#dfeafe;
+  --pink-soft:#fbe3e0; --violet-soft:#e8e2fb; --amber-soft:#fdeeda;
+  --selected:#eceae3; --radius:26px; --shadow:0 34px 90px rgba(60,55,35,.22);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-system,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-body{background:
-  radial-gradient(900px 600px at 12% -10%,rgba(45,212,191,.18),transparent 60%),
-  radial-gradient(900px 700px at 95% 110%,rgba(90,169,255,.16),transparent 60%),
-  linear-gradient(160deg,#07111f,#0a1830 55%,#07111f)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:var(--teal)}
-.layout{max-width:1180px;margin:0 auto;min-height:100dvh;display:grid;grid-template-columns:1fr 430px;gap:56px;align-items:center;padding:44px 36px}
-/* ---------- left explainer (desktop) ---------- */
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--teal)}
-h1{font-size:clamp(38px,4.6vw,58px);line-height:1.04;letter-spacing:-.03em;margin:18px 0 16px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:var(--muted);font-size:17px;line-height:1.65;max-width:560px;margin:0 0 26px}
-.scenarios{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin-bottom:26px}
-.scenario{text-align:left;padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(16,31,53,.55);transition:.2s}
-.scenario:hover{border-color:rgba(45,212,191,.5);transform:translateY(-1px)}
-.scenario.active{border-color:var(--teal);background:rgba(45,212,191,.09)}
-.scenario b{display:block;font-size:15px;margin-bottom:5px}
-.scenario span{color:var(--muted);font-size:13px;line-height:1.45;display:block}
-.guardrails{max-width:560px;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}
-.guardrails div{display:flex;gap:12px;color:var(--muted);font-size:14px;line-height:1.5}
-.guardrails b{color:var(--ink);font-weight:650}
-.dot{flex:0 0 auto;width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:rgba(45,212,191,.13);color:var(--teal);font-size:12px;margin-top:1px}
-.foot-note{margin-top:24px;color:var(--faint);font-size:12.5px;line-height:1.6;max-width:560px}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input{font:inherit}
+.layout{max-width:1180px;margin:0 auto;min-height:100dvh;display:grid;grid-template-columns:1fr 430px;gap:60px;align-items:center;padding:44px 36px}
+/* ---------- desktop explainer ---------- */
+.eyebrow{display:inline-flex;gap:9px;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8a7a2e;font-weight:800}
+.eyebrow::before{content:"";width:26px;height:2px;background:#d9bd45;border-radius:2px}
+h1{font-size:clamp(38px,4.6vw,58px);line-height:1.03;letter-spacing:-.035em;margin:18px 0 16px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.lede{color:#55574f;font-size:17px;line-height:1.65;max-width:570px;margin:0 0 24px}
+.tour{display:grid;grid-template-columns:1fr 1fr;gap:11px;max-width:570px;margin-bottom:24px}
+.tour button{text-align:left;padding:15px 16px;border:1px solid var(--line);border-radius:20px;background:var(--white);transition:.18s}
+.tour button:hover{border-color:#d8d2bd;transform:translateY(-1px);box-shadow:0 10px 26px rgba(60,55,35,.09)}
+.tour b{display:flex;align-items:center;gap:9px;font-size:15px;margin-bottom:5px}
+.tour b i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--cream);font-size:16px}
+.tour span{color:var(--muted);font-size:13px;line-height:1.45;display:block}
+.guardrails{max-width:570px;border-top:1px solid var(--line);padding-top:19px;display:grid;gap:11px}
+.guardrails div{display:flex;gap:12px;color:#55574f;font-size:14px;line-height:1.55}
+.guardrails b{color:var(--ink)}
+.tick{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:11px;margin-top:1px}
+.foot-note{margin-top:22px;color:var(--faint);font-size:12.5px;line-height:1.6;max-width:570px}
 /* ---------- phone ---------- */
 .phone-wrap{display:flex;justify-content:center}
-.phone{width:min(412px,100vw);height:min(880px,calc(100dvh - 40px));min-height:640px;background:linear-gradient(180deg,#0c1c33,#081426 40%);border:1px solid rgba(255,255,255,.14);border-radius:48px;box-shadow:var(--shadow),inset 0 0 0 8px #050b16;overflow:hidden;position:relative;display:flex;flex-direction:column}
-.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:112px;height:26px;background:#050b16;border-radius:20px;z-index:30}
-.statusbar{display:flex;justify-content:space-between;padding:14px 28px 4px;font-size:13px;font-weight:650;color:#dbe7f7;z-index:20}
-.statusbar .icons{letter-spacing:2px;font-size:11px}
-.appbar{display:flex;align-items:center;gap:12px;padding:12px 18px 10px}
-.avatar{width:42px;height:42px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:800;font-size:17px;color:#06231f;background:conic-gradient(from 210deg,var(--teal),var(--blue),var(--violet),var(--teal));position:relative}
-.avatar::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid #0c1c33}
-.appbar .who{flex:1;min-width:0}
-.appbar .who b{font-size:17px;display:block;letter-spacing:-.01em}
-.appbar .who span{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:rgba(255,255,255,.04);position:relative;font-size:17px}
-.badge{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
-.classification{margin:2px 18px 0;padding:7px 12px;border-radius:10px;background:rgba(232,196,118,.1);border:1px solid rgba(232,196,118,.28);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center}
-.view{flex:1;overflow-y:auto;padding:16px 18px 110px;scrollbar-width:none}
-.view::-webkit-scrollbar{display:none}
+.phone{width:min(412px,100vw);height:min(892px,calc(100dvh - 36px));min-height:650px;background:var(--paper);border:1px solid #ddd9cc;border-radius:54px;box-shadow:var(--shadow),inset 0 0 0 9px #111;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:16px 30px 2px;font-size:14.5px;font-weight:700;z-index:25}
+.statusbar .icons{font-size:11px;letter-spacing:1.5px}
+.statusbar .batt{background:var(--ink);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;letter-spacing:0}
+.appbar{position:relative;display:flex;align-items:flex-start;justify-content:space-between;padding:12px 18px 4px;min-height:104px;z-index:20}
+.circlebtn{width:52px;height:52px;border-radius:50%;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 2px 10px rgba(60,55,35,.05);flex:0 0 auto}
+.circlebtn svg{width:23px;height:23px}
+.identity{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.avatar{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff7d6,#f3cf6b 38%,#d99a4e 68%,#8f6bb8);display:grid;place-items:center;color:#fff;box-shadow:inset 0 -10px 22px rgba(90,50,0,.25),0 6px 18px rgba(60,55,35,.16)}
+.avatar svg{width:30px;height:30px}
+.namepill{margin-top:-13px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 18px;font-weight:700;font-size:15.5px;box-shadow:0 3px 10px rgba(60,55,35,.07);z-index:2}
+.classification{margin:8px auto 0;width:fit-content;padding:5px 13px;border-radius:999px;background:var(--yellow-soft);border:1px solid #efdf9d;color:#7a6514;font-size:10.5px;font-weight:800;letter-spacing:.1em}
+.view{flex:1;overflow-y:auto;padding:18px 20px 128px;scrollbar-width:none}
 .view[hidden]{display:none}
-.hero{border-radius:26px;padding:20px;background:linear-gradient(145deg,rgba(45,212,191,.2),rgba(90,169,255,.12) 55%,rgba(167,139,250,.14));border:1px solid rgba(45,212,191,.3);margin-bottom:16px}
-.hero .kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);font-weight:800}
-.hero h2{margin:8px 0 8px;font-size:23px;line-height:1.22;letter-spacing:-.02em}
-.hero p{margin:0;color:#c6d6ea;font-size:14px;line-height:1.55}
-.hero-stats{display:flex;gap:10px;margin-top:16px}
-.hero-stats div{flex:1;background:rgba(5,15,28,.45);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px}
-.hero-stats b{font-size:18px;display:block}
-.hero-stats span{font-size:11px;color:var(--muted);line-height:1.3;display:block}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:650;background:rgba(255,255,255,.03)}
-.chip.active{background:var(--ink);color:#0a1830;border-color:var(--ink)}
-.section-title{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 12px}
-.section-title h3{margin:0;font-size:16px}
-.section-title span{color:var(--faint);font-size:12px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:13px;text-align:left;width:100%;display:block;transition:.18s}
-.card:hover{border-color:rgba(90,169,255,.45)}
-.card-top{display:flex;align-items:center;gap:9px;margin-bottom:10px}
-.pill{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
-.pill.red{background:rgba(255,107,122,.15);color:#ff97a3}.pill.amber{background:rgba(255,180,84,.15);color:var(--amber)}
-.pill.teal{background:rgba(45,212,191,.14);color:var(--teal)}.pill.blue{background:rgba(90,169,255,.15);color:#93c4ff}
-.pill.violet{background:rgba(167,139,250,.16);color:#c4b0ff}.pill.green{background:rgba(67,214,138,.14);color:var(--green)}
-.card-top time{margin-left:auto;color:var(--faint);font-size:12px}
-.card h4{margin:0 0 7px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em}
-.card p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.58}
-.evidence{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
-.evidence span{font-size:11.5px;color:#b9cbe2;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);padding:6px 9px;border-radius:9px}
-.card-actions{display:flex;gap:9px;margin-top:15px}
-.btn{flex:1;padding:12px 10px;border-radius:14px;font-weight:750;font-size:14px;text-align:center}
-.btn.primary{background:linear-gradient(90deg,var(--teal),#25b8a6);color:#04231e}
-.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.04)}
-.btn.danger-ghost{border:1px solid rgba(255,107,122,.4);color:#ff97a3}
-.btn:disabled{opacity:.55;cursor:default}
-.done-note{margin-top:13px;padding:11px 13px;border-radius:13px;background:rgba(67,214,138,.1);border:1px solid rgba(67,214,138,.3);color:#8fe6b8;font-size:13px;line-height:1.5}
+.view::-webkit-scrollbar{display:none}
+.pagetitle{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:8px 0 18px}
+.pagesub{color:var(--muted);font-size:15.5px;line-height:1.55;margin:-10px 0 20px}
 /* chat */
-.chat-log{display:flex;flex-direction:column;gap:12px}
-.msg{max-width:86%;padding:13px 15px;border-radius:20px;font-size:14.5px;line-height:1.58}
-.msg.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:7px}
-.msg.me{align-self:flex-end;background:linear-gradient(135deg,#147d70,#0f5f6e);border-bottom-right-radius:7px}
-.msg small{display:block;margin-top:9px;color:var(--faint);font-size:11.5px;line-height:1.5}
-.msg ul{margin:8px 0 2px;padding-left:18px}.msg li{margin:4px 0}
-.typing{display:inline-flex;gap:5px;padding:14px 16px}
-.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.chat-log{display:flex;flex-direction:column;gap:16px}
+.msg{font-size:16px;line-height:1.58;max-width:92%}
+.msg.me{align-self:flex-end;background:#efeee9;border-radius:22px;border-bottom-right-radius:8px;padding:12px 16px;max-width:84%}
+.msg.ai{align-self:flex-start}
+.msg small{display:block;margin-top:10px;color:var(--faint);font-size:12.5px;line-height:1.55}
+.msg ul{margin:8px 0 2px;padding-left:19px}.msg li{margin:5px 0}
+.msg .src{color:var(--blue);text-decoration:none}
+.typing{display:inline-flex;gap:5px;padding:8px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--faint);animation:blink 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
-.suggestions{display:flex;flex-direction:column;gap:9px;margin-top:16px}
-.suggestion{text-align:left;padding:13px 15px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:14px;color:#d7e4f5}
-.suggestion:hover{border-color:rgba(45,212,191,.5)}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.options{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.options button{text-align:left;padding:14px 17px;border:1.5px dashed #cfccc0;border-radius:18px;background:var(--white);font-size:15px;font-weight:600}
+.options button:hover{border-color:var(--ink)}
+.approval-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 8px 26px rgba(60,55,35,.07)}
+.approval-card .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a7a2e}
+.approval-card h4{margin:8px 0 7px;font-size:17px;line-height:1.4}
+.approval-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.58}
+.btnrow{display:flex;gap:9px;margin-top:15px}
+.btn{flex:1;padding:13px 10px;border-radius:999px;font-weight:750;font-size:14.5px;text-align:center}
+.btn.black{background:var(--ink);color:#fff}
+.btn.white{background:var(--white);border:1px solid var(--line)}
+.btn.yellow{background:var(--yellow);color:var(--ink)}
+.btn:disabled{opacity:.5}
+.voicenote{display:flex;align-items:center;gap:12px;background:#efeee9;border-radius:999px;padding:10px 16px 10px 10px;width:fit-content}
+.voicenote .play{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.wave{display:flex;gap:2.5px;align-items:center}
+.wave i{width:3px;border-radius:2px;background:#9a9b92}
+.composer{position:absolute;left:16px;right:16px;bottom:96px;z-index:22;display:flex;align-items:center;gap:9px}
 .composer[hidden]{display:none}
-.composer{position:absolute;left:14px;right:14px;bottom:86px;display:flex;gap:9px;align-items:center;background:rgba(13,28,48,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 18px;z-index:15}
-.composer input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px}
+.composer .plus{width:48px;height:48px;border-radius:50%;background:var(--white);border:1px solid var(--line);font-size:24px;font-weight:300;flex:0 0 auto;box-shadow:0 4px 16px rgba(60,55,35,.08)}
+.composer .field{flex:1;display:flex;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 19px;box-shadow:0 4px 16px rgba(60,55,35,.08)}
+.composer input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:15.5px;color:var(--ink)}
 .composer input::placeholder{color:var(--faint)}
-.send{width:42px;height:42px;border-radius:50%;background:var(--teal);color:#04231e;font-size:18px;font-weight:900;flex:0 0 auto}
-/* ops */
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:15px}
-.kpi span{color:var(--muted);font-size:12px;display:block;line-height:1.4}
-.kpi b{font-size:24px;display:block;margin:5px 0 3px;letter-spacing:-.02em}
-.kpi em{font-style:normal;font-size:12px}.up{color:var(--green)}.down{color:var(--red)}.warn{color:var(--amber)}
-.service{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 15px;margin-bottom:10px;width:100%;text-align:left}
-.health{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
-.service div{flex:1;min-width:0}.service b{font-size:14.5px;display:block}
-.service span{color:var(--muted);font-size:12.5px;display:block;margin-top:2px;line-height:1.45}
-.service strong{font-size:13px;text-align:right}
-.spark{width:100%;height:74px;display:block;margin-top:8px}
+.composer .send{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-size:17px;flex:0 0 auto}
+/* feed */
+.brief{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:15px 19px;color:var(--muted);font-size:14.5px;margin-bottom:8px;width:100%;text-align:left}
+.brief span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post{display:grid;grid-template-columns:44px 1fr;gap:13px;padding:22px 0;border-bottom:1px solid var(--line2)}
+.post .picon{font-size:31px;line-height:1.1;text-align:center}
+.post h3{margin:0 0 8px;font-size:20px;line-height:1.32;letter-spacing:-.015em}
+.post p{margin:0;color:#5b5d55;font-size:15px;line-height:1.62}
+.post p a{color:var(--blue);text-decoration:none}
+.visual{margin-top:15px;border:1px solid var(--line);border-radius:20px;background:var(--white);overflow:hidden}
+.visual .vhead{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line2);font-size:12.5px;color:var(--muted);font-weight:650}
+.visual .vbody{padding:16px}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line2);font-size:14px}
+.kv:last-child{border:0}.kv span{color:var(--muted)}.kv b{font-variant-numeric:tabular-nums}
+.post-actions{display:flex;align-items:center;gap:22px;margin-top:16px;color:var(--ink);font-size:15px;font-weight:600}
+.post-actions button{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.post-actions .heart.loved{color:#e0245e}
+.post-actions time{margin-left:auto;color:var(--faint);font-weight:500;font-size:13.5px}
+.post-actions .info{width:26px;height:26px;border:1.8px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;font-style:italic;font-family:Georgia,serif}
+/* ideas */
+.sectionhead{font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:26px 0 6px}
+.idea{display:grid;grid-template-columns:44px 1fr;gap:13px;padding:20px 0;border-bottom:1px solid var(--line2)}
+.idea .picon{font-size:31px;text-align:center;line-height:1.15}
+.idea h3{margin:0 0 7px;font-size:18.5px;line-height:1.35;letter-spacing:-.01em}
+.idea p{margin:0;color:#5b5d55;font-size:14.8px;line-height:1.6}
+.idea .btnrow{max-width:300px}
+.progress{height:7px;border-radius:4px;background:var(--selected);overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;background:var(--ink);border-radius:4px;transition:width .5s}
+/* goals */
+.goalgroup{display:flex;align-items:center;gap:11px;margin:24px 0 8px;font-size:19px;font-weight:800}
+.goalgroup .gdot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.goalgroup .gdot i{width:11px;height:11px;border-radius:50%}
+.goalrow{display:grid;grid-template-columns:30px 1fr 26px;gap:12px;padding:15px 0;align-items:start;width:100%;text-align:left}
+.checkbox{width:27px;height:27px;border:2px solid #c9c7bc;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:15px;margin-top:1px;background:var(--white)}
+.goalrow.done .checkbox{background:var(--green);border-color:var(--green)}
+.goalrow.done h4{text-decoration:line-through;color:var(--faint)}
+.goalrow h4{margin:0 0 5px;font-size:16.8px;line-height:1.4;font-weight:700}
+.goalrow p{margin:0;color:var(--muted);font-size:14.3px;line-height:1.55}
+.goalrow .dots{color:var(--faint);font-size:19px;text-align:center}
+.showmore{color:var(--faint);font-size:15px;padding:12px 0;display:flex;gap:12px;align-items:center}
+.letter{background:linear-gradient(160deg,#fffdf2,#fff);border:1px solid #eee3b8;border-radius:24px;padding:19px;margin-top:10px}
+.letter .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a7a2e}
+.letter h4{margin:8px 0 7px;font-size:17px;line-height:1.4}
+.letter p{margin:0;color:#5b5d55;font-size:14.3px;line-height:1.6}
+/* library */
+.segmented{display:flex;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:14px}
+.segmented button{flex:1;padding:12px;border-radius:999px;font-weight:700;font-size:15.5px;color:var(--ink)}
+.segmented button.active{background:#f0efe9}
+.librow{display:grid;grid-template-columns:52px 1fr 26px;gap:14px;align-items:center;padding:15px 0;width:100%;text-align:left}
+.libicon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:25px}
+.librow h4{margin:0 0 3px;font-size:16.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.librow p{margin:0;color:var(--muted);font-size:14px}
+.librow .dots{color:var(--faint);font-size:19px;text-align:center}
+.mediagrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mediacard{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--white);text-align:left}
+.mediacard .thumb{height:104px;display:grid;place-items:center;font-size:38px}
+.mediacard div:last-child{padding:12px 14px}
+.mediacard b{font-size:14px;display:block;line-height:1.4}
+.mediacard span{color:var(--muted);font-size:12.5px}
+/* dash space */
+.dash{background:linear-gradient(180deg,#f6f3ea,var(--paper) 340px);margin:-18px -20px -128px;padding:18px 20px 128px;min-height:100%}
+.dash .date{color:#6d6f66;font-weight:650;font-size:15.5px}
+.dash h2{font-size:47px;line-height:1.04;letter-spacing:-.04em;margin:14px 0 12px;font-weight:800}
+.dash .sub{font-size:17.5px;line-height:1.45;margin:0 0 14px}
+.dash .updated{color:#6d6f66;font-size:14.5px;display:flex;gap:9px;align-items:center;margin-bottom:34px}
+.dash h3.big{font-size:29px;letter-spacing:-.025em;margin:0 0 9px}
+.dash .tracksub{color:#6d6f66;font-size:16px;margin:0 0 20px}
+.attention{background:var(--yellow);border-radius:30px;padding:24px 22px;margin-bottom:20px}
+.attention .ahead{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start}
+.attention .bang{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-size:29px;font-weight:800}
+.attention h4{margin:2px 0 7px;font-size:20px;line-height:1.3}
+.attention p{margin:0;font-size:15.5px;line-height:1.5;color:#3d3a28}
+.attention .review{margin-top:20px;width:100%;background:var(--white);border-radius:999px;padding:17px;font-weight:700;font-size:16.5px}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:2px 0 18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-weight:700;font-size:15.5px}
+.chip .count{background:var(--selected);border-radius:999px;padding:2px 10px;font-size:13.5px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.active .count{background:#3a3b35;color:#fff}
+.chip .count.yellow{background:var(--yellow);color:var(--ink)}
+.groupcard{background:var(--white);border:1px solid var(--line2);border-radius:30px;padding:21px;margin-bottom:15px;box-shadow:0 6px 22px rgba(60,55,35,.05)}
+.groupcard .ghead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.groupcard .gtile{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:25px}
+.groupcard .ghead h4{margin:0;font-size:21px;flex:1}
+.groupcard .gcount{border-radius:999px;padding:5px 13px;font-weight:800;font-size:14px}
+.dashitem{display:grid;grid-template-columns:1fr 20px;gap:10px;width:100%;text-align:left;padding:15px 0;border-top:1px solid var(--line2)}
+.dashitem:first-of-type{border-top:0}
+.dashitem h5{margin:0 0 5px;font-size:16.5px;line-height:1.4}
+.dashitem p{margin:0;color:var(--muted);font-size:14.3px;line-height:1.55}
+.dashitem .chev{color:var(--faint);font-size:21px;align-self:center}
+.needsyou{display:inline-flex;gap:7px;align-items:center;background:var(--yellow);border-radius:999px;padding:6px 14px;font-weight:750;font-size:13.5px;margin-top:11px}
+.watching{display:inline-flex;gap:7px;align-items:center;background:var(--green-soft);color:#2c5c33;border-radius:999px;padding:6px 14px;font-weight:750;font-size:13.5px;margin-top:11px}
+.dashitem time{float:right;color:var(--faint);font-size:13px;margin-top:16px}
 /* bottom nav */
-.bottomnav{position:absolute;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:rgba(7,17,31,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
-.navbtn{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--faint);font-size:11.5px;font-weight:700;padding:6px 0;border-radius:14px;position:relative}
-.navbtn .ico{font-size:20px;line-height:1}
-.navbtn.active{color:var(--teal)}
-.navbtn .badge{top:0;right:calc(50% - 24px)}
-/* sheet + toast */
-.scrim{position:absolute;inset:0;background:rgba(2,7,15,.66);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:.22s}
+.bottomnav{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:24;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.88);backdrop-filter:blur(20px);border:1px solid rgba(220,216,200,.8);border-radius:999px;padding:7px;box-shadow:0 14px 38px rgba(60,55,35,.14)}
+.navbtn{display:grid;place-items:center;padding:11px 0;border-radius:999px;position:relative;color:var(--ink)}
+.navbtn svg{width:26px;height:26px}
+.navbtn.active{background:var(--selected)}
+.navbtn .ndot{position:absolute;top:8px;right:calc(50% - 19px);width:9px;height:9px;border-radius:50%;background:#e8b93c;border:2px solid #fff}
+/* sidebar */
+.scrim{position:absolute;inset:0;background:rgba(40,38,28,.32);z-index:40;opacity:0;pointer-events:none;transition:.22s}
 .scrim.open{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:41;background:#0e2038;border-top:1px solid rgba(255,255,255,.16);border-radius:30px 30px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom));max-height:86%;overflow-y:auto;transform:translateY(105%);transition:.28s cubic-bezier(.3,.9,.3,1);scrollbar-width:none}
+.sidebar{position:absolute;top:0;bottom:0;left:0;width:84%;max-width:340px;background:var(--paper);z-index:41;transform:translateX(-104%);transition:.3s cubic-bezier(.3,.9,.3,1);padding:58px 24px 24px;overflow-y:auto;scrollbar-width:none;box-shadow:24px 0 60px rgba(60,55,35,.18);display:flex;flex-direction:column}
+.sidebar.open{transform:none}
+.sidebar::-webkit-scrollbar{display:none}
+.sidebar .who{font-size:29px;font-weight:800;letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
+.sidebar .who span{font-size:19px;color:var(--muted)}
+.sidebar .role{color:var(--muted);font-size:13.5px;margin:6px 0 8px}
+.sidehead{color:var(--faint);font-size:13.5px;font-weight:650;margin:26px 0 8px}
+.siderow{display:flex;align-items:center;gap:17px;width:100%;text-align:left;padding:12px 10px;border-radius:16px;font-size:18px;font-weight:600}
+.siderow:hover,.siderow.active{background:#efeee7}
+.siderow svg{width:25px;height:25px;flex:0 0 auto}
+.siderow .emoji{font-size:23px;width:25px;text-align:center}
+.siderow .blue-dot{margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.sidechat{font-size:16.5px;font-weight:550;padding:13px 12px}
+.sidebar .spacer{flex:1}
+.sidefoot{display:flex;gap:11px;align-items:center;margin-top:22px}
+.sidefoot .gear{width:52px;height:52px;border-radius:50%;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+.sidefoot .search{flex:1;display:flex;align-items:center;gap:9px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:14px 17px;color:var(--faint);font-size:15.5px}
+.sidefoot .compose{width:52px;height:52px;border-radius:50%;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:45;background:var(--white);border-radius:32px 32px 0 0;padding:12px 22px calc(26px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;transform:translateY(105%);transition:.3s cubic-bezier(.3,.9,.3,1);scrollbar-width:none;box-shadow:0 -18px 60px rgba(60,55,35,.2)}
 .sheet.open{transform:none}
 .sheet::-webkit-scrollbar{display:none}
-.grab{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 16px}
-.sheet h3{margin:6px 0 9px;font-size:21px;line-height:1.3;letter-spacing:-.02em}
-.sheet p{color:var(--muted);line-height:1.62;font-size:14.5px}
-.sheet h5{margin:20px 0 9px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
-.timeline{display:grid;gap:0}
-.timeline div{display:grid;grid-template-columns:58px 16px 1fr;gap:9px;padding:8px 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.grab{width:44px;height:5px;border-radius:3px;background:#d9d7cc;margin:0 auto 18px}
+.sheet h3{margin:6px 0 10px;font-size:22px;line-height:1.32;letter-spacing:-.02em}
+.sheet p{color:#5b5d55;line-height:1.62;font-size:15px}
+.sheet h5{margin:22px 0 10px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#8a7a2e}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:var(--yellow-soft);color:#7a6514}
+.pill.green{background:var(--green-soft);color:#2c5c33}.pill.blue{background:var(--blue-soft);color:#1d4fa1}.pill.pink{background:var(--pink-soft);color:#9c3a34}
+.timeline div{display:grid;grid-template-columns:56px 15px 1fr;gap:9px;padding:8px 0;color:#5b5d55;font-size:14px;line-height:1.55}
 .timeline time{color:var(--faint);font-variant-numeric:tabular-nums}
-.timeline i{width:9px;height:9px;border-radius:50%;background:var(--teal);margin-top:6px;box-shadow:0 0 0 4px rgba(45,212,191,.14)}
+.timeline i{width:9px;height:9px;border-radius:50%;background:#d9bd45;margin-top:6px;box-shadow:0 0 0 4px var(--yellow-soft)}
 .checklist{display:grid;gap:9px}
-.checklist div{display:flex;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:12px 13px;border-radius:14px;font-size:13.8px;line-height:1.5;color:#d7e4f5}
-.toast{position:absolute;left:18px;right:18px;bottom:158px;z-index:50;background:#e9fff8;color:#07362d;border-radius:17px;padding:14px 16px;font-size:14px;font-weight:650;line-height:1.5;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
+.checklist div{display:flex;gap:11px;background:var(--cream);padding:13px 14px;border-radius:16px;font-size:14.3px;line-height:1.55}
+.connrow{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line2);width:100%;text-align:left}
+.connrow .ctile{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex:0 0 auto}
+.connrow div{flex:1;min-width:0}
+.connrow b{font-size:16px;display:block}
+.connrow span{color:var(--muted);font-size:13.3px;line-height:1.45;display:block;margin-top:2px}
+.connstatus{font-size:12px;font-weight:800;color:var(--green);background:var(--green-soft);padding:6px 11px;border-radius:999px;flex:0 0 auto}
+.connstatus.off{color:var(--muted);background:var(--selected)}
+.togglerow{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line2)}
+.togglerow div{flex:1}.togglerow b{font-size:16px;display:block}.togglerow span{color:var(--muted);font-size:13.5px;line-height:1.5;display:block;margin-top:3px}
+.switch{width:54px;height:32px;border-radius:999px;background:#d9d7cc;position:relative;flex:0 0 auto;transition:.2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 7px rgba(0,0,0,.2);transition:.2s}
+.switch.on{background:var(--green)}.switch.on::after{left:25px}
+.toast{position:absolute;left:20px;right:20px;bottom:158px;z-index:60;background:var(--ink);color:#fff;border-radius:20px;padding:15px 18px;font-size:14.5px;font-weight:600;line-height:1.55;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:none}
-.empty{border:1px dashed rgba(157,176,200,.35);border-radius:20px;padding:26px 20px;text-align:center;color:var(--muted);line-height:1.6;font-size:14px}
-.empty b{color:var(--ink);display:block;font-size:16px;margin-bottom:5px}
+.empty{border:1.5px dashed #d5d2c4;border-radius:24px;padding:28px 20px;text-align:center;color:var(--muted);line-height:1.6;font-size:14.5px}
+.empty b{color:var(--ink);display:block;font-size:16.5px;margin-bottom:5px}
 @media(max-width:920px){
   .layout{grid-template-columns:1fr;padding:0;gap:0}
   .explainer{display:none}
   .phone{width:100vw;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}
-  .notch{display:none}
 }
 </style>
 </head>
@@ -159,96 +251,53 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--blue)
 <main class="layout">
   <section class="explainer" aria-label="About this demo">
     <span class="eyebrow">Concept demo · Synthetic data</span>
-    <h1>A proactive AI that works the <em>Technology Division</em> before you ask.</h1>
-    <p class="lede">Muse, reimagined for an investment bank: it watches production, change, risk and cost signals overnight, prepares the work, and brings you only the decisions that need a human. Pick a scenario — the phone updates live.</p>
-    <div class="scenarios" id="scenarios"></div>
+    <h1>Muse, at work in the <em>Technology Division</em>.</h1>
+    <p class="lede">The real Muse surfaces — Chat, Feed, Ideas, Goals, Library, Spaces, sidebar, connectors — reimagined for an investment bank. Your agent watches production, change, risk and cost, prepares the work, and brings you only the decisions. Tap a surface to tour it on the phone.</p>
+    <div class="tour" id="tour"></div>
     <div class="guardrails">
-      <div><span class="dot">✓</span><span><b>Human in the loop.</b> Nothing touches production, clients or regulators without an explicit approval — every action is prepared, never silently executed.</span></div>
-      <div><span class="dot">▣</span><span><b>Evidence first.</b> Each card carries its sources, timeline and confidence, so a manager can verify in seconds, not chase five systems.</span></div>
-      <div><span class="dot">⬢</span><span><b>Bank-grade controls.</b> Data classification, entitlement-aware retrieval, full audit trail, and retention aligned to HKMA / MAS / DORA expectations.</span></div>
+      <div><span class="tick">✓</span><span><b>Human in the loop.</b> Nothing touches production, clients or regulators without an explicit approval — prepared, never silently executed.</span></div>
+      <div><span class="tick">✓</span><span><b>Memory &amp; proactivity.</b> It remembers your preferences, watches what you asked it to watch, and works on a schedule while you sleep.</span></div>
+      <div><span class="tick">✓</span><span><b>Bank-grade controls.</b> Entitlement-aware connectors, data classification, full audit trail — aligned to HKMA / MAS / DORA expectations.</span></div>
     </div>
     <p class="foot-note">Unofficial concept demo inspired by muse.ai, adapted for internal Technology Division use cases. All services, incidents, people and figures are fictional. No real bank data is used or collected.</p>
   </section>
 
   <section class="phone-wrap">
     <div class="phone" role="application" aria-label="Muse for Technology mobile demo">
-      <div class="notch"></div>
-      <div class="statusbar"><span id="clock">08:02</span><span class="icons">5G ▂▄▆ ▰</span></div>
+      <div class="statusbar"><span id="clock">08:02</span><span class="icons">▂▄▆ 5G <span class="batt">82</span></span></div>
       <header class="appbar">
-        <div class="avatar" aria-hidden="true">M</div>
-        <div class="who"><b>Muse</b><span id="presence">Technology Division · watching 142 services</span></div>
-        <button class="iconbtn" id="bell" aria-label="Notifications">🔔<span class="badge" id="bellBadge">3</span></button>
+        <button class="circlebtn" id="menuBtn" aria-label="Open sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg>
+        </button>
+        <div class="identity">
+          <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.6L20.5 10l-6.6 1.9L12 18.5l-1.9-6.6L3.5 10l6.6-1.4z"/><circle cx="19" cy="18.5" r="1.6"/><circle cx="5" cy="19.5" r="1.2"/></svg></div>
+          <div class="namepill">Ada</div>
+        </div>
+        <button class="circlebtn" id="contextBtn" aria-label="Proactive settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h9M18 8h1M5 16h3M12 16h7"/><circle cx="16" cy="8" r="2.4"/><circle cx="10" cy="16" r="2.4"/></svg>
+        </button>
       </header>
       <div class="classification">INTERNAL · SYNTHETIC DEMO DATA</div>
 
-      <!-- TODAY -->
-      <section class="view" id="view-today">
-        <div class="hero">
-          <span class="kicker" id="heroKicker">Morning brief · APAC</span>
-          <h2 id="heroTitle">Good morning. Markets open in 58 minutes — two things need you.</h2>
-          <p id="heroText">I checked overnight batches, open incidents, today’s changes and your approvals. Everything else is already handled or scheduled.</p>
-          <div class="hero-stats">
-            <div><b id="statHandled">17</b><span>handled for you</span></div>
-            <div><b id="statDecisions">3</b><span>decisions waiting</span></div>
-            <div><b id="statRisk">1</b><span>elevated risk</span></div>
-          </div>
+      <section class="view" id="view-chat"></section>
+      <section class="view" id="view-feed" hidden></section>
+      <section class="view" id="view-ideas" hidden></section>
+      <section class="view" id="view-goals" hidden></section>
+      <section class="view" id="view-library" hidden></section>
+      <section class="view" id="view-dash" hidden></section>
+
+      <form class="composer" id="composer">
+        <button type="button" class="plus" id="attachBtn" aria-label="Attach">+</button>
+        <div class="field">
+          <input id="composerInput" type="text" placeholder="Message Ada…" autocomplete="off" aria-label="Message Ada">
+          <button class="send" type="submit" aria-label="Send">↑</button>
         </div>
-        <div class="chips" id="chips"></div>
-        <div class="section-title"><h3>Proactive feed</h3><span id="feedMeta">Updated just now</span></div>
-        <div id="feed"></div>
-      </section>
-
-      <!-- CHAT -->
-      <section class="view" id="view-chat" hidden>
-        <div class="chat-log" id="chatLog"></div>
-        <div class="suggestions" id="suggestions"></div>
-      </section>
-
-      <!-- OPS -->
-      <section class="view" id="view-ops" hidden>
-        <div class="section-title"><h3>Production at a glance</h3><span>APAC · live (simulated)</span></div>
-        <div class="kpis">
-          <div class="kpi"><span>Order-path success (1h)</span><b>99.94%</b><em class="up">▲ within SLO</em></div>
-          <div class="kpi"><span>p99 FIX latency, HK</span><b>84ms</b><em class="warn">▲ from 41ms baseline</em></div>
-          <div class="kpi"><span>Open P1 / P2 incidents</span><b>0 / 2</b><em class="up">P1 auto-mitigated 06:41</em></div>
-          <div class="kpi"><span>Error budget remaining</span><b>63%</b><em class="up">healthy for release</em></div>
-        </div>
-        <div class="card" style="cursor:default">
-          <div class="card-top"><span class="pill amber">Watching</span><time>last 6 hours</time></div>
-          <h4>HK equities gateway latency</h4>
-          <p>Latency stepped up after the 05:30 config push, then recovered after traffic shifted to the secondary gateway. I’m keeping the incident open until the open bell proves it.</p>
-          <svg class="spark" viewBox="0 0 340 74" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb454" stop-opacity=".45"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></linearGradient></defs>
-            <path d="M0,58 L40,56 L80,57 L115,52 L140,18 L165,10 L190,26 L215,44 L250,50 L290,53 L340,54 L340,74 L0,74 Z" fill="url(#g)"/>
-            <path d="M0,58 L40,56 L80,57 L115,52 L140,18 L165,10 L190,26 L215,44 L250,50 L290,53 L340,54" fill="none" stroke="#ffb454" stroke-width="2.5" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="section-title"><h3>Key services</h3><span>tap for detail</span></div>
-        <div id="services"></div>
-      </section>
-
-      <!-- APPROVALS -->
-      <section class="view" id="view-approvals" hidden>
-        <div class="section-title"><h3>Waiting on you</h3><span id="approvalMeta"></span></div>
-        <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:0 2px 16px">I prepare everything up to the point of commitment. Approving here is the commitment — it is logged with the evidence you saw.</p>
-        <div id="approvals"></div>
-        <div class="section-title" style="margin-top:22px"><h3>Audit trail</h3><span>this session</span></div>
-        <div id="audit"></div>
-      </section>
-
-      <form class="composer" id="composer" hidden>
-        <input id="composerInput" type="text" placeholder="Ask Muse anything…" autocomplete="off" aria-label="Ask Muse">
-        <button class="send" type="submit" aria-label="Send">↑</button>
       </form>
 
-      <nav class="bottomnav" aria-label="Main">
-        <button class="navbtn active" data-view="today"><span class="ico">✦</span>Today</button>
-        <button class="navbtn" data-view="chat"><span class="ico">💬</span>Chat</button>
-        <button class="navbtn" data-view="ops"><span class="ico">◉</span>Ops</button>
-        <button class="navbtn" data-view="approvals"><span class="ico">✓</span>Approvals<span class="badge" id="navBadge">3</span></button>
-      </nav>
+      <nav class="bottomnav" aria-label="Main tabs" id="bottomnav"></nav>
 
       <div class="scrim" id="scrim"></div>
+      <aside class="sidebar" id="sidebar" aria-hidden="true"></aside>
       <article class="sheet" id="sheet" aria-hidden="true"></article>
       <div class="toast" id="toast" role="status"></div>
     </div>
@@ -258,294 +307,539 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--blue)
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/</g,"&lt;");
 
-/* ---------------- data: synthetic Technology Division scenarios ---------------- */
-const CARDS=[
- {id:"fix",cat:"Incident",tone:"red",label:"Needs decision",time:"06:52",
-  title:"HK FIX gateway latency spiked after the 05:30 config push — I’ve shifted traffic, rollback is ready",
-  body:"p99 went 41ms → 212ms on the primary gateway. I correlated it to config change CHG-8841, shifted 80% of flow to the secondary, and latency is back to 84ms. Rollback of CHG-8841 is prepared and tested in staging.",
-  evidence:["INC-2026-1187","CHG-8841 correlated","Blast radius: HK equities only","No client rejects"],
-  approval:{action:"Approve rollback of CHG-8841",detail:"Reverts the session-parameter change on the primary gateway. 6-minute window, no client disconnect expected. Incident commander already briefed."},
-  timeline:[["05:30","Config CHG-8841 deployed to primary FIX gateway."],["06:17","p99 latency crosses 150ms alert threshold."],["06:24","I correlated the step-change to CHG-8841 (r = 0.97) and paged the on-call."],["06:41","Traffic shifted to secondary gateway; p99 back under 90ms."],["06:52","Rollback prepared, staging-verified, waiting on your approval."]],
-  prepared:["Rollback runbook executed in staging — 6 min, clean","Client comms draft (no action needed, for awareness)","Incident timeline + evidence pack for the post-incident review"]},
- {id:"release",cat:"Change",tone:"blue",label:"Release readiness",time:"07:15",
-  title:"Tonight’s release: 14 changes, 13 ready. One lacks rollback evidence",
-  body:"I assembled the CAB pack automatically: test evidence, approvals and rollback plans for all 14 changes. The FX pricing change (CHG-8856) has no rollback rehearsal on record — I’ve asked the owner and drafted a conditional-approval note.",
-  evidence:["14 changes in window","13/14 evidence complete","Freeze exception: none","CAB pack drafted"],
-  approval:{action:"Approve conditional release",detail:"Release proceeds; CHG-8856 ships only if rollback rehearsal evidence lands by 17:00, otherwise it is automatically deferred."},
-  timeline:[["03:00","Change window contents frozen."],["06:30","Evidence collected from CI, test management and approvals."],["07:15","Gap found on CHG-8856; owner pinged with exact missing artefact."]],
-  prepared:["CAB pack (14 changes, evidence-linked)","Conditional-approval wording for CHG-8856","Auto-defer rule if evidence misses the 17:00 cut-off"]},
- {id:"cve",cat:"Risk & cyber",tone:"amber",label:"Vulnerability",time:"07:40",
-  title:"Critical CVE in a payments library — 6 services affected, patch PRs already drafted",
-  body:"CVE-2026-XXXX (CVSS 9.1) affects the message-parsing library used by 6 payment services. None is internet-facing. I drafted upgrade PRs for all six, ran the regression suites, and sequenced them by exposure.",
-  evidence:["CVSS 9.1","6 services, 0 internet-facing","6 patch PRs drafted","Regression: green"],
-  approval:{action:"Approve expedited patch path",detail:"Skips the standard 5-day soak for the two highest-exposure services; full change record and compensating monitoring attached."},
-  timeline:[["01:12","Vendor advisory received and matched against the SBOM."],["02:05","Blast radius computed: 6 services, none internet-facing."],["05:48","Patch PRs drafted; regression suites green on all six."],["07:40","Expedited-path request prepared for your approval."]],
-  prepared:["6 upgrade PRs with test evidence","Exposure-ranked rollout sequence","Regulator-notification assessment: not required, rationale documented"]},
- {id:"recon",cat:"Operations",tone:"teal",label:"Handled for you",time:"06:05",
-  title:"Overnight settlement breaks down 38% — and the 12 remaining are explained",
-  body:"Auto-matching cleared 412 of 424 breaks. The 12 left are 9 timing differences that clear today, 2 corporate-action related, and 1 genuine break (HK$ 84,200) now assigned to the settlements lead with full context.",
-  evidence:["412/424 auto-matched","1 genuine break","Assigned with context","No nostro impact"],
-  timeline:[["02:00","Overnight reconciliation run completed."],["02:20","Breaks classified by root cause."],["06:05","Genuine break assigned; summary posted to the ops channel."]],
-  prepared:["Break classification with ageing","Handover note for the settlements lead","Trend chart for the weekly ops review"]},
- {id:"cost",cat:"Cost",tone:"violet",label:"Money saved",time:"Yesterday",
-  title:"Non-prod cloud spend is 23% over plan — I found HK$ 1.9m/year of idle capacity",
-  body:"38 dev/test environments ran through the last three weekends untouched, and 11 oversized instances can right-size safely. I scheduled weekend shutdowns (owners notified, one-click opt-out) and prepared the right-sizing changes.",
-  evidence:["HK$1.9m/yr identified","38 idle environments","Owners notified","Opt-out respected"],
-  approval:{action:"Approve right-sizing batch",detail:"11 non-prod instances resized over the weekend. No prod impact; savings tracked against the Technology cost plan."},
-  timeline:[["Mon","Spend anomaly detected vs. plan."],["Tue","Idle environments identified; owners notified."],["Wed","Weekend shutdown schedule agreed with 31 of 38 owners."]],
-  prepared:["Weekend shutdown schedule with opt-outs","Right-sizing change records","Savings tracker for the cost-plan review"]},
- {id:"audit",cat:"Risk & cyber",tone:"amber",label:"Audit evidence",time:"Yesterday",
-  title:"HKMA technology-risk evidence request: 86% assembled, 3 owners still owe artefacts",
-  body:"I mapped the request to existing control evidence and pulled 31 of 36 artefacts automatically. The 5 gaps are assigned to 3 owners with deadlines; two are already drafted from last quarter’s submission and just need attestation.",
-  evidence:["31/36 artefacts pulled","3 owners chased","Deadline: Fri 17:00","Prior submission reused"],
-  timeline:[["Mon 09:00","Evidence request received and decomposed into 36 items."],["Mon 15:30","31 items matched to existing control evidence."],["Tue","Gap owners assigned with draft responses."]],
-  prepared:["Evidence index mapped to the request","Draft attestations for owner review","Escalation note if Friday’s deadline slips"]},
- {id:"people",cat:"People",tone:"green",label:"Team",time:"Yesterday",
-  title:"On-call load is concentrating: two engineers took 61% of pages this month",
-  body:"Page volume is normal, but distribution isn’t — burnout and key-person risk in the equities platform team. I drafted a rebalanced rota, paired each heavy hitter with a shadow, and flagged two alert rules that page without action.",
-  evidence:["61% of pages, 2 people","2 noisy alerts found","Rota rebalanced (draft)","Shadowing pairs proposed"],
-  timeline:[["1st","Monthly page analysis run."],["—","Concentration and noisy alerts identified."],["—","Draft rota prepared for the team lead."]],
-  prepared:["Rebalanced rota draft","Alert-tuning proposals for the 2 noisy rules","Key-person risk note for the monthly people review"]},
- {id:"vendor",cat:"Operations",tone:"blue",label:"Vendor",time:"Mon",
-  title:"Market-data vendor renewal in 45 days — usage says you can drop a tier",
-  body:"Entitlement data shows 22% of licensed terminals unused for 90+ days. Renewing at the current tier wastes roughly HK$ 640k/year. I prepared the renegotiation brief and the list of licences safe to reclaim.",
-  evidence:["22% licences unused","≈HK$640k/yr at stake","Renewal in 45 days","Brief prepared"],
-  timeline:[["—","90-day entitlement usage analysed."],["—","Unused licences validated with desk heads."],["—","Renegotiation brief drafted."]],
-  prepared:["Licence reclaim list, desk-validated","Renegotiation brief with walk-away position","Renewal timeline with decision dates"]}
-];
-
-const SCENARIOS={
- morning:{name:"☀️ Morning brief",desc:"Pre-open: incidents, batches, approvals — in one glance.",
-  kicker:"Morning brief · APAC",title:"Good morning. Markets open in 58 minutes — two things need you.",
-  text:"I checked overnight batches, open incidents, today’s changes and your approvals. Everything else is already handled or scheduled.",
-  stats:[17,3,1],order:["fix","release","recon","cve","cost","audit","people","vendor"]},
- incident:{name:"🚨 Live incident",desc:"Correlation, mitigation and comms prepared while you’re in the lift.",
-  kicker:"Incident mode · INC-2026-1187",title:"Incident contained. One decision left: the rollback.",
-  text:"Traffic is stable on the secondary gateway and clients saw no rejects. I’m holding the timeline, comms and evidence so you can just decide.",
-  stats:[9,1,1],order:["fix","recon","cve","release","audit","cost","people","vendor"]},
- release:{name:"🚀 Release day",desc:"CAB pack, evidence gaps and conditional approvals, assembled for you.",
-  kicker:"Release day · Window 22:00",title:"Tonight’s release is 93% ready. I’m chasing the last evidence gap.",
-  text:"Fourteen changes, one missing rollback rehearsal. The conditional path is drafted so CAB doesn’t stall.",
-  stats:[21,2,0],order:["release","cve","fix","audit","cost","recon","people","vendor"]},
- audit:{name:"🗂️ Audit week",desc:"Evidence mapped, gaps owned, deadlines watched — no spreadsheet archaeology.",
-  kicker:"Audit week · HKMA evidence",title:"Evidence is 86% assembled. Three owners owe artefacts by Friday.",
-  text:"I reused last quarter’s submission where controls are unchanged and drafted the rest for attestation.",
-  stats:[31,3,0],order:["audit","cve","people","vendor","cost","release","recon","fix"]}
+/* ================= icons (Muse tab style) ================= */
+const ICONS={
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+ feed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="15" height="16" rx="2.5"/><path d="M18 8h1.5A1.5 1.5 0 0 1 21 9.5V18a2 2 0 0 1-2 2"/><path d="M7 8.5h7M7 12.5h7M7 16.5h4.5"/></svg>',
+ ideas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-1 1.2-1.1 2.2h-5c-.1-1-.5-1.7-1.1-2.2A6 6 0 0 1 12 3z"/></svg>',
+ goals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8.2 12.4 2.7 2.7 5-5.6"/></svg>',
+ library:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5 12 6.8 8.5 10 5 6.8z"/><circle cx="17" cy="7" r="3.2"/><rect x="4.5" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M17.2 13.8 20 19.5h-5.6z"/></svg>',
+ plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>'
 };
+const TABS=[["chat","Chat"],["feed","Feed"],["ideas","Ideas"],["goals","Goals"],["library","Library"]];
 
-const SERVICES=[
- ["Equities order management","HK / SG / JP · order path","99.98%", "var(--green)"],
- ["FIX gateway (primary)","HK equities · degraded, traffic shifted","84ms p99","var(--amber)"],
- ["FX pricing engine","APAC · release candidate tonight","99.95%","var(--green)"],
- ["Payments hub","6 services in CVE patch scope","99.99%","var(--green)"],
- ["Settlement & recon","Overnight run complete · 1 genuine break","412/424","var(--teal)"],
- ["Market data platform","Vendor renewal in 45 days","99.97%","var(--green)"]
+/* ================= synthetic Technology Division data ================= */
+const ITEMS=[
+ {id:"fix",group:"Production",icon:"📈",tile:"var(--pink-soft)",needs:true,date:"Today",
+  title:"HK FIX gateway latency spiked after the 05:30 config push",
+  body:"p99 went 41ms → 212ms. I correlated it to config CHG-8841, shifted 80% of flow to the secondary gateway, and latency is back to 84ms. Rollback is prepared and staging-verified.",
+  approval:"Approve rollback of CHG-8841",
+  approvalDetail:"Reverts the session-parameter change on the primary gateway. 6-minute window, no client disconnect expected. Incident commander already briefed.",
+  prepared:["Rollback runbook executed in staging — 6 min, clean","Client comms draft (awareness only, no action needed)","Incident timeline + evidence pack for the post-incident review"],
+  timeline:[["05:30","Config CHG-8841 deployed to primary FIX gateway."],["06:17","p99 latency crosses the 150ms alert threshold."],["06:24","Correlated the step-change to CHG-8841 (r = 0.97); on-call paged."],["06:41","Traffic shifted to secondary gateway; p99 under 90ms."],["06:52","Rollback prepared, waiting on your approval."]]},
+ {id:"release",group:"Change",icon:"🚀",tile:"var(--blue-soft)",needs:true,date:"Today",
+  title:"Tonight’s release: 14 changes, 13 ready — one lacks rollback evidence",
+  body:"I assembled the CAB pack automatically. The FX pricing change (CHG-8856) has no rollback rehearsal on record; I’ve drafted a conditional-approval note so CAB doesn’t stall.",
+  approval:"Approve conditional release",
+  approvalDetail:"Release proceeds; CHG-8856 ships only if rollback evidence lands by 17:00, otherwise it auto-defers.",
+  prepared:["CAB pack — 14 changes, evidence-linked","Conditional-approval wording for CHG-8856","Auto-defer rule if evidence misses 17:00"],
+  timeline:[["03:00","Change window contents frozen."],["06:30","Evidence collected from CI, test management, approvals."],["07:15","Gap found on CHG-8856; owner pinged with the exact missing artefact."]]},
+ {id:"cve",group:"Risk & cyber",icon:"🛡️",tile:"var(--amber-soft)",needs:true,date:"Today",
+  title:"Critical CVE in a payments library — 6 services, patch PRs drafted",
+  body:"CVSS 9.1 in the message-parsing library used by 6 payment services, none internet-facing. Upgrade PRs drafted for all six, regression suites green, sequenced by exposure.",
+  approval:"Approve expedited patch path",
+  approvalDetail:"Skips the standard 5-day soak for the two highest-exposure services; full change record and compensating monitoring attached.",
+  prepared:["6 upgrade PRs with test evidence","Exposure-ranked rollout sequence","Regulator-notification assessment: not required, rationale documented"],
+  timeline:[["01:12","Vendor advisory matched against the SBOM."],["02:05","Blast radius: 6 services, none internet-facing."],["05:48","Patch PRs drafted; regression green on all six."]]},
+ {id:"recon",group:"Production",icon:"🧾",tile:"var(--green-soft)",needs:false,date:"06:05",
+  title:"Settlement breaks down 38% — the 12 remaining are explained",
+  body:"Auto-matching cleared 412 of 424 breaks. Eleven are timing or corporate-action items; one genuine break (HK$84,200) is assigned to the settlements lead with full context.",
+  prepared:["Break classification with ageing","Handover note for the settlements lead","Trend chart for the weekly ops review"],
+  timeline:[["02:00","Overnight reconciliation run completed."],["02:20","Breaks classified by root cause."],["06:05","Genuine break assigned; summary posted to ops channel."]]},
+ {id:"cost",group:"Cost",icon:"💸",tile:"var(--violet-soft)",needs:true,date:"Yesterday",
+  title:"Non-prod cloud 23% over plan — HK$1.9m/year of idle capacity found",
+  body:"38 dev/test environments ran untouched through three weekends; 11 oversized instances can right-size safely. Weekend shutdowns scheduled with owner opt-out.",
+  approval:"Approve right-sizing batch",
+  approvalDetail:"11 non-prod instances resized over the weekend. No prod impact; savings tracked against the Technology cost plan.",
+  prepared:["Weekend shutdown schedule with opt-outs","Right-sizing change records","Savings tracker for the cost-plan review"],
+  timeline:[["Mon","Spend anomaly detected vs plan."],["Tue","Idle environments identified; owners notified."],["Wed","Shutdown schedule agreed with 31 of 38 owners."]]},
+ {id:"audit",group:"Risk & cyber",icon:"🗂️",tile:"var(--amber-soft)",needs:false,date:"Yesterday",
+  title:"HKMA evidence request: 86% assembled, 3 owners owe artefacts",
+  body:"31 of 36 artefacts pulled automatically from existing control evidence. The 5 gaps are assigned with deadlines; two just need attestation, reusing last quarter’s submission.",
+  prepared:["Evidence index mapped to the request","Draft attestations for owner review","Escalation note if Friday’s deadline slips"],
+  timeline:[["Mon","Request decomposed into 36 items."],["Mon","31 items matched to existing evidence."],["Tue","Gap owners assigned with draft responses."]]},
+ {id:"people",group:"People",icon:"🌙",tile:"var(--pink-soft)",needs:false,date:"Yesterday",
+  title:"On-call load is concentrating: two engineers took 61% of pages",
+  body:"Page volume is normal, distribution isn’t — burnout and key-person risk in equities platform. Rebalanced rota drafted, shadowing pairs proposed, two noisy alerts flagged.",
+  prepared:["Rebalanced rota draft","Alert-tuning proposals for 2 noisy rules","Key-person risk note for the people review"],
+  timeline:[["1st","Monthly page analysis run."],["—","Concentration and noisy alerts identified."],["—","Draft rota prepared for the team lead."]]},
+ {id:"vendor",group:"Cost",icon:"💼",tile:"var(--violet-soft)",needs:false,date:"Mon",
+  title:"Market-data renewal in 45 days — usage says drop a tier",
+  body:"22% of licensed terminals unused for 90+ days. Renewing as-is wastes ≈HK$640k/year. Renegotiation brief and reclaim list are ready.",
+  prepared:["Licence reclaim list, desk-validated","Renegotiation brief with walk-away position","Renewal timeline with decision dates"],
+  timeline:[["—","90-day entitlement usage analysed."],["—","Unused licences validated with desk heads."],["—","Renegotiation brief drafted."]]}
+];
+const byId=id=>ITEMS.find(i=>i.id===id);
+
+const FEED_POSTS=[
+ {id:"f1",icon:"📈",time:"2h",title:"Your HK gateway is stable into the open — here’s the one number to watch",
+  body:`Order-path success is 99.94% and clients saw no rejects overnight. The watch item is p99 latency on the primary FIX gateway: <b>84ms</b> against a 41ms baseline, until the CHG-8841 rollback is approved and the open bell proves it. I’ll keep the incident open and tell you the moment it moves.`,
+  visual:{head:["HK FIX gateway · p99 latency","last 6 hours"],rows:[["Baseline","41ms"],["Peak after CHG-8841","212ms"],["Now (secondary gateway)","84ms"],["Client rejects","0"]]},
+  why:"Written for you because you own APAC equities platform reliability and asked to be told before market open, not after."},
+ {id:"f2",icon:"🧑‍💻",time:"5h",title:"AI-written code is now 41% of merged PRs in Technology — review time is the bottleneck",
+  body:`Augmented development is working: PR throughput is up 28% quarter on quarter. But median review wait grew to 9.4 hours, and two teams account for most of the queue. The fix isn’t more generation — it’s review capacity, smaller PRs, and AI pre-review with evidence attached. I can draft the proposal for the engineering council.`,
+  why:"From your engineering-effectiveness goal and this week’s GitHub + Jira data."},
+ {id:"f3",icon:"💼",time:"Yesterday",title:"Draft reply ready: market-data vendor, to book the renewal call before the tier locks",
+  body:`The vendor wrote this morning: Friday is the last day to renegotiate the tier at current pricing. Entitlement data says 22% of terminals are unused, worth ≈HK$640k/year. I drafted a reply that books a 30-minute call and keeps the reclaim list in reserve — nothing sent, it’s waiting in chat for your approval.`,
+  why:"Because the renewal is a tracked item and the vendor’s deadline moved."},
+ {id:"f4",icon:"🛡️",time:"Yesterday",title:"What DORA’s register-of-information deadline means for your vendor estate",
+  body:`Three of your critical ICT providers still lack exit-strategy documentation in the register. I mapped the gaps to contract owners and drafted the evidence requests; the two internal ones can close this week, the external one needs procurement. Full brief is in your Library.`,
+  why:"Matched to your regulatory-evidence goal and the HKMA/DORA watch you set up."}
 ];
 
-const state={filter:"All",scenario:"morning",decided:{},audit:[]};
-const byId=id=>CARDS.find(c=>c.id===id);
+const IDEAS=[
+ {id:"i1",icon:"🖥️",section:"Ready to build",title:"Build a release command centre Space for tonight’s window",
+  body:"One live page for the 22:00 release: 14 changes, evidence status, rollback readiness and the go/no-go checklist — updating itself from Jira and CI, so CAB stops asking for screenshots."},
+ {id:"i2",icon:"📟",section:"Ready to build",title:"I can rebalance the equities on-call rota and tune the two noisy alerts",
+  body:"Two engineers took 61% of pages this month. I’ll draft the new rota with shadowing pairs, propose alert thresholds from 90 days of page data, and prepare the team-lead review pack."},
+ {id:"i3",icon:"🧾",section:"Worth doing",title:"Turn settlement-break classification into a daily Space",
+  body:"Auto-matching already clears 97%. A small dashboard showing the genuine breaks, ageing and owners would replace the morning spreadsheet chase entirely."},
+ {id:"i4",icon:"🎓",section:"Worth doing",title:"Prepare the augmented-development showcase for the CIO visit",
+  body:"I can pull the strongest before/after examples from your teams — cycle time, review quality, escaped defects — and build a 10-minute demo narrative with live artefacts."},
+ {id:"i5",icon:"🌏",section:"Worth doing",title:"Set up a follow-the-sun handover watch",
+  body:"Every APAC evening I’d summarise open incidents, tonight’s changes and tomorrow’s risks for London, and every morning do the reverse — so nothing waits 8 hours for a human to notice."}
+];
 
-/* ---------------- feed ---------------- */
-const FILTERS=["All","Needs decision","Incident","Change","Risk & cyber","Operations","Cost","People"];
-function renderChips(){
-  $("#chips").innerHTML=FILTERS.map(f=>`<button class="chip ${state.filter===f?"active":""}" data-filter="${f}">${f}</button>`).join("");
-  $$("#chips .chip").forEach(b=>b.onclick=()=>{state.filter=b.dataset.filter;renderChips();renderFeed();});
-}
-function cardHTML(c){
-  const decided=state.decided[c.id];
-  const actions=c.approval&&!decided?`
-    <div class="card-actions">
-      <button class="btn primary" data-approve="${c.id}">Review & approve</button>
-      <button class="btn ghost" data-open="${c.id}">Evidence</button>
-    </div>`:"";
-  const done=decided?`<div class="done-note">${decided==="approved"?"✓ Approved by you — execution scheduled and logged with this evidence.":"↩ Sent back — I’ve noted your decision and will rework it."}</div>`:"";
-  return `<article class="card" data-card="${c.id}">
-    <div class="card-top"><span class="pill ${c.tone}">${c.label}</span><span class="pill" style="background:rgba(255,255,255,.06);color:var(--muted)">${c.cat}</span><time>${c.time}</time></div>
-    <h4>${c.title}</h4><p>${c.body}</p>
-    <div class="evidence">${c.evidence.map(e=>`<span>${e}</span>`).join("")}</div>
-    ${actions}${done}</article>`;
-}
-function visibleCards(){
-  let list=SCENARIOS[state.scenario].order.map(byId);
-  if(state.filter==="Needs decision") list=list.filter(c=>c.approval&&!state.decided[c.id]);
-  else if(state.filter!=="All") list=list.filter(c=>c.cat===state.filter);
-  return list;
-}
-function renderFeed(){
-  const list=visibleCards();
-  $("#feed").innerHTML=list.length?list.map(cardHTML).join("")
-    :`<div class="empty"><b>Nothing here — good.</b>No ${state.filter.toLowerCase()} items need you right now. I’ll surface them here the moment that changes.</div>`;
-  bindCardButtons($("#feed"));
-}
-function bindCardButtons(root){
-  root.querySelectorAll("[data-open]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.open);});
-  root.querySelectorAll("[data-approve]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.approve,true);});
-  root.querySelectorAll("[data-card]").forEach(el=>el.onclick=()=>openSheet(el.dataset.card));
-}
+const TRACKING=[
+ {id:"t1",title:"INC-2026-1187 — HK FIX gateway rollback decision",desc:"Contained on the secondary gateway. Rollback prepared; needs your approval before the open.",item:"fix"},
+ {id:"t2",title:"Tonight’s release window — CAB conditional approval",desc:"13 of 14 changes evidenced. CHG-8856 auto-defers if rollback evidence misses 17:00.",item:"release"},
+ {id:"t3",title:"HKMA technology-risk evidence — due Friday 17:00",desc:"31 of 36 artefacts assembled. Three owners still owe items; I’m chasing them daily.",item:"audit"},
+ {id:"t4",title:"Market-data vendor renewal — 45 days out",desc:"22% of licences unused (≈HK$640k/yr). Renegotiation brief ready; call not yet booked.",item:"vendor"},
+ {id:"t5",title:"Critical CVE patch rollout — 6 payment services",desc:"PRs drafted and green. Expedited path for two services needs your approval.",item:"cve"}
+];
+const GOALS=[
+ {id:"g1",title:"Cut APAC incident MTTR by 30% this year",desc:"Correlation and prepared runbooks are working: median time-to-mitigate down 18% so far. Next: auto-rollback for config-class changes.",progress:58},
+ {id:"g2",title:"Technology cloud cost back to plan",desc:"HK$1.9m/yr idle capacity identified; right-sizing batch awaiting approval. Weekend shutdowns already scheduled.",progress:34},
+ {id:"g3",title:"Every release ships with rehearsed rollback",desc:"13 of 14 changes tonight meet the bar. The evidence check now runs automatically before CAB.",progress:86}
+];
 
-/* ---------------- sheet / decisions ---------------- */
-function openSheet(id,focusApproval=false){
-  const c=byId(id), decided=state.decided[id];
-  $("#sheet").innerHTML=`
-    <div class="grab"></div>
-    <span class="pill ${c.tone}">${c.label}</span> <span class="pill" style="background:rgba(255,255,255,.06);color:var(--muted)">${c.cat}</span>
-    <h3>${c.title}</h3><p>${c.body}</p>
-    <h5>What I’ve already prepared</h5>
-    <div class="checklist">${c.prepared.map(p=>`<div><span style="color:var(--teal)">✓</span><span>${p}</span></div>`).join("")}</div>
-    <h5>Timeline & evidence</h5>
-    <div class="timeline">${c.timeline.map(t=>`<div><time>${t[0]}</time><i></i><span>${t[1]}</span></div>`).join("")}</div>
-    <div class="evidence" style="margin-top:14px">${c.evidence.map(e=>`<span>${e}</span>`).join("")}</div>
-    ${c.approval&&!decided?`
-      <h5>Your decision</h5><p>${c.approval.detail}</p>
-      <div class="card-actions">
-        <button class="btn primary" id="sheetApprove">${c.approval.action}</button>
-      </div>
-      <div class="card-actions">
-        <button class="btn danger-ghost" id="sheetReject">Send back</button>
-        <button class="btn ghost" id="sheetAsk">Ask Muse first</button>
-      </div>
-      <p style="font-size:12px;color:var(--faint)">Approving is logged with the evidence above, your identity and timestamp. Nothing executes before this tap.</p>`
-    :decided?`<div class="done-note">${decided==="approved"?"✓ You approved this. Execution is scheduled and tracked in Approvals → Audit trail.":"↩ You sent this back. I’m reworking it and will resurface it here."}</div>`
-    :`<div class="card-actions"><button class="btn ghost" id="sheetAsk">Ask Muse about this</button></div>`}
-  `;
-  $("#sheet").classList.add("open");$("#scrim").classList.add("open");$("#sheet").setAttribute("aria-hidden","false");
-  const ap=$("#sheetApprove"); if(ap) ap.onclick=()=>decide(id,"approved");
-  const rj=$("#sheetReject"); if(rj) rj.onclick=()=>decide(id,"rejected");
-  const ask=$("#sheetAsk"); if(ask) ask.onclick=()=>{closeSheet();switchView("chat");askMuse("Tell me more about: "+c.title.split("—")[0].trim());};
-  if(focusApproval&&ap) setTimeout(()=>ap.scrollIntoView({behavior:"smooth",block:"center"}),320);
-}
-function closeSheet(){$("#sheet").classList.remove("open");$("#scrim").classList.remove("open");$("#sheet").setAttribute("aria-hidden","true");}
-$("#scrim").onclick=closeSheet;
+const LIBRARY_FILES=[
+ {icon:"🖥️",tile:"var(--green-soft)",title:"Technology Dash",type:"Space",space:true},
+ {icon:"🚀",tile:"var(--blue-soft)",title:"Release Command Centre",type:"Space"},
+ {icon:"🛡️",tile:"var(--amber-soft)",title:"Risk & Control Evidence",type:"Space"},
+ {icon:"📕",tile:"var(--pink-soft)",title:"CAB-pack-2026-12-17.pdf",type:"PDF · generated 07:15"},
+ {icon:"📄",tile:"var(--cream)",title:"INC-2026-1187-timeline.md",type:"MD · incident evidence"},
+ {icon:"📊",tile:"var(--green-soft)",title:"HKMA-evidence-index.xlsx",type:"Spreadsheet · 31/36 complete"},
+ {icon:"📘",tile:"var(--blue-soft)",title:"augmented-development-showcase.docx",type:"DOCX · draft for CIO visit"},
+ {icon:"📄",tile:"var(--cream)",title:"on-call-load-analysis.md",type:"MD · people risk note"}
+];
+const LIBRARY_MEDIA=[
+ {icon:"🗺️",bg:"linear-gradient(140deg,#e2edd8,#f8e07c)",title:"APAC order-path architecture",type:"Diagram · updated Tue"},
+ {icon:"🎬",bg:"linear-gradient(140deg,#dfeafe,#e8e2fb)",title:"Incident replay — gateway failover",type:"Video · 1:24"},
+ {icon:"📈",bg:"linear-gradient(140deg,#fdf3c4,#fbe3e0)",title:"Latency step-change chart",type:"Image · INC-2026-1187"},
+ {icon:"🎙️",bg:"linear-gradient(140deg,#fdeeda,#e2edd8)",title:"Morning brief voice note",type:"Audio · 0:48"}
+];
 
-function decide(id,verdict){
-  const c=byId(id); state.decided[id]=verdict;
-  const time=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-  state.audit.unshift({time,text:`${verdict==="approved"?"✓ Approved":"↩ Sent back"} — ${c.approval?c.approval.action:c.title}`});
-  closeSheet(); renderFeed(); renderApprovals(); updateBadges();
-  toast(verdict==="approved"
-    ?`Approved. I’ve scheduled it, notified the owners, and logged your decision with the evidence.`
-    :`Sent back. I’ll rework it and resurface it in your feed — no need to chase.`);
+const CONNECTORS=[
+ {icon:"🎫",tile:"var(--blue-soft)",name:"ServiceNow",desc:"Incidents, changes, CAB records — read + draft, writes need approval",on:true},
+ {icon:"🧩",tile:"var(--blue-soft)",name:"Jira & Confluence",desc:"Delivery tracking, runbooks, architecture docs",on:true},
+ {icon:"🐙",tile:"var(--cream)",name:"GitHub Enterprise",desc:"PRs, CI evidence, SBOM for vulnerability matching",on:true},
+ {icon:"📟",tile:"var(--green-soft)",name:"PagerDuty",desc:"On-call rotas, page history, escalation",on:true},
+ {icon:"🔭",tile:"var(--violet-soft)",name:"Splunk / Datadog",desc:"Telemetry, latency and error-budget signals",on:true},
+ {icon:"💬",tile:"var(--pink-soft)",name:"Teams & Outlook",desc:"Mail and messages — drafts only, you approve every send",on:true},
+ {icon:"☁️",tile:"var(--amber-soft)",name:"Cloud billing & CMDB",desc:"Spend, idle capacity, service ownership",on:true},
+ {icon:"🏦",tile:"var(--cream)",name:"Core banking / payments hub",desc:"Not connected — needs Architecture & Risk approval",on:false}
+];
+
+const SIDE_CHATS=[
+ "Release window — tonight 22:00",
+ "INC-2026-1187 war room",
+ "HKMA evidence sprint",
+ "Augmented development showcase",
+ "Vendor renewal negotiation"
+];
+
+const state={view:"chat",decided:{},doneGoals:{},loved:{},ideaState:{},libTab:"files",dashFilter:"All",audit:[]};
+const pending=()=>ITEMS.filter(i=>i.approval&&!state.decided[i.id]);
+
+/* ================= navigation ================= */
+function renderNav(){
+  $("#bottomnav").innerHTML=TABS.map(([v,label])=>
+    `<button class="navbtn ${state.view===v?"active":""}" data-view="${v}" aria-label="${label}">${ICONS[v]}${v==="goals"&&pending().length?'<span class="ndot"></span>':""}</button>`).join("");
+  $$("#bottomnav .navbtn").forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 }
-function pendingApprovals(){return CARDS.filter(c=>c.approval&&!state.decided[c.id]);}
-function updateBadges(){
-  const n=pendingApprovals().length;
-  ["#bellBadge","#navBadge"].forEach(s=>{const el=$(s);el.textContent=n;el.style.display=n?"grid":"none";});
-  $("#statDecisions").textContent=n;
-}
-function renderApprovals(){
-  const list=pendingApprovals();
-  $("#approvalMeta").textContent=list.length?`${list.length} waiting`:"all clear";
-  $("#approvals").innerHTML=list.length?list.map(cardHTML).join("")
-    :`<div class="empty"><b>Inbox zero. 🎉</b>Every prepared decision has been made. I’ll bring the next one here with its evidence attached.</div>`;
-  bindCardButtons($("#approvals"));
-  $("#audit").innerHTML=state.audit.length
-    ?state.audit.map(a=>`<div class="service" style="cursor:default"><span class="health" style="background:var(--teal)"></span><div><b style="font-weight:600">${a.text}</b><span>${a.time} · logged with evidence snapshot</span></div></div>`).join("")
-    :`<div class="empty">No decisions yet this session.<br>Approvals you make will appear here, timestamped.</div>`;
+function switchView(name){
+  state.view=name;
+  ["chat","feed","ideas","goals","library","dash"].forEach(v=>$("#view-"+v).hidden=v!==name);
+  $("#composer").hidden=name!=="chat";
+  renderNav(); closeSidebar();
+  $("#view-"+name).scrollTop=0;
 }
 
-/* ---------------- scenarios ---------------- */
-function renderScenarios(){
-  $("#scenarios").innerHTML=Object.entries(SCENARIOS).map(([k,s])=>
-    `<button class="scenario ${state.scenario===k?"active":""}" data-scenario="${k}"><b>${s.name}</b><span>${s.desc}</span></button>`).join("");
-  $$("#scenarios .scenario").forEach(b=>b.onclick=()=>setScenario(b.dataset.scenario));
+/* ================= sidebar ================= */
+function renderSidebar(){
+  $("#sidebar").innerHTML=`
+    <div class="who">Ada <span>⌄</span></div>
+    <div class="role">Your Muse · Technology Division · internal</div>
+    <div class="sidehead">Tabs</div>
+    ${TABS.map(([v,label])=>`<button class="siderow ${state.view===v?"active":""}" data-side-view="${v}">${ICONS[v]}${label}</button>`).join("")}
+    <div class="sidehead">More</div>
+    <button class="siderow" id="sideConnectors">${ICONS.plug}Connectors</button>
+    <button class="siderow" data-side-view="dash"><span class="emoji">🖥️</span>Technology Dash</button>
+    <button class="siderow" id="sideCreateSpace">${ICONS.plus}<span style="color:var(--muted)">Create a Space</span></button>
+    <div class="sidehead">Side chats</div>
+    ${SIDE_CHATS.map((c,i)=>`<button class="siderow sidechat" data-sidechat="${esc(c)}">${esc(c)}${i===1?'<span class="blue-dot"></span>':""}</button>`).join("")}
+    <div class="spacer"></div>
+    <div class="sidefoot">
+      <button class="gear" id="sideSettings" aria-label="Proactive settings">⚙️</button>
+      <div class="search">⌕ Search</div>
+      <button class="compose" id="sideCompose" aria-label="New side chat">✎</button>
+    </div>`;
+  $$("#sidebar [data-side-view]").forEach(b=>b.onclick=()=>switchView(b.dataset.sideView));
+  $$("#sidebar [data-sidechat]").forEach(b=>b.onclick=()=>{
+    switchView("chat"); askMuse("Open the side chat: "+b.dataset.sidechat);
+  });
+  $("#sideConnectors").onclick=()=>{closeSidebar();openConnectors();};
+  $("#sideSettings").onclick=()=>{closeSidebar();openSettings();};
+  $("#sideCreateSpace").onclick=()=>{closeSidebar();switchView("chat");askMuse("Create a Space for tonight’s release window");};
+  $("#sideCompose").onclick=()=>{closeSidebar();switchView("chat");toast("New side chat started — it keeps its own context, separate from the main chat.");};
 }
-function setScenario(key){
-  state.scenario=key; const s=SCENARIOS[key];
-  $("#heroKicker").textContent=s.kicker; $("#heroTitle").textContent=s.title; $("#heroText").textContent=s.text;
-  $("#statHandled").textContent=s.stats[0]; $("#statRisk").textContent=s.stats[2];
-  $("#presence").textContent="Technology Division · "+s.kicker.toLowerCase();
-  renderScenarios(); renderFeed(); updateBadges();
-  toast(`Scenario: ${s.name.replace(/^\S+\s/,"")} — feed re-prioritised around what matters now.`);
-}
+function openSidebar(){renderSidebar();$("#sidebar").classList.add("open");$("#scrim").classList.add("open");$("#sidebar").setAttribute("aria-hidden","false");}
+function closeSidebar(){$("#sidebar").classList.remove("open");if(!$("#sheet").classList.contains("open"))$("#scrim").classList.remove("open");$("#sidebar").setAttribute("aria-hidden","true");}
+$("#menuBtn").onclick=openSidebar;
+$("#contextBtn").onclick=openSettings;
+$("#scrim").onclick=()=>{closeSidebar();closeSheet();};
 
-/* ---------------- ops ---------------- */
-function renderServices(){
-  $("#services").innerHTML=SERVICES.map(s=>`
-    <button class="service" data-service="${s[0]}">
-      <span class="health" style="background:${s[3]}"></span>
-      <div><b>${s[0]}</b><span>${s[1]}</span></div><strong>${s[2]}</strong>
-    </button>`).join("");
-  $$("#services .service").forEach(b=>b.onclick=()=>{
-    switchView("chat"); askMuse("How is "+b.dataset.service+" doing?");
+/* ================= chat ================= */
+const waveHeights=[8,14,20,11,24,16,9,19,26,13,21,10,17,23,12,8,15,20,9,13];
+function renderChat(){
+  $("#view-chat").innerHTML=`<div class="chat-log" id="chatLog"></div>`;
+  addMsg(`Morning. I watched production, change and risk overnight. Markets open in <b>58 minutes</b> — the HK gateway is stable on the secondary, and <b>${pending().length} decisions</b> are prepared for you. Everything else is handled or scheduled.`);
+  const vn=document.createElement("div");
+  vn.innerHTML=`<div class="voicenote"><span class="play">▶</span><span class="wave">${waveHeights.map(h=>`<i style="height:${h}px"></i>`).join("")}</span><b style="font-size:13.5px">0:48</b></div>
+  <div style="color:var(--faint);font-size:12.5px;margin-top:7px">Voice note · morning brief, if you’re walking in</div>`;
+  $("#chatLog").appendChild(vn);
+  approvalCardInChat("fix");
+  const opts=document.createElement("div"); opts.className="options";
+  opts.innerHTML=[["Review all "+pending().length+" decisions","What needs my decision before market open?"],
+    ["Summarise the incident for the CIO","Summarise the FIX gateway incident for the CIO"],
+    ["Show me the Technology Dash","__dash__"]]
+    .map(o=>`<button data-q="${esc(o[1])}">${esc(o[0])}</button>`).join("");
+  $("#chatLog").appendChild(opts);
+  opts.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.q==="__dash__") switchView("dash"); else askMuse(b.dataset.q);
   });
 }
-
-/* ---------------- chat ---------------- */
-const SUGGESTIONS=[
- "What needs my decision before market open?",
- "Summarise the FIX gateway incident for the CIO",
- "Are we ready for tonight’s release?",
- "Where can Technology save money this quarter?",
- "Draft the HKMA evidence status update"
-];
-function addMsg(text,who="ai",note=""){
-  const el=document.createElement("div"); el.className="msg "+who; el.innerHTML=text+(note?`<small>${note}</small>`:"");
+function addMsg(html,who="ai",note=""){
+  const el=document.createElement("div"); el.className="msg "+who;
+  el.innerHTML=html+(note?`<small>${note}</small>`:"");
   $("#chatLog").appendChild(el); el.scrollIntoView({behavior:"smooth",block:"end"}); return el;
+}
+function approvalCardInChat(id){
+  const c=byId(id); if(!c||state.decided[id]) return;
+  const el=document.createElement("div"); el.className="approval-card"; el.id="chat-approval-"+id;
+  el.innerHTML=`<span class="k">Approval needed · prepared for you</span>
+    <h4>${esc(c.approval)}</h4><p>${esc(c.approvalDetail)}</p>
+    <div class="btnrow"><button class="btn black" data-decide="approved">Approve</button>
+    <button class="btn white" data-evidence>Evidence</button>
+    <button class="btn white" data-decide="rejected">Send back</button></div>
+    <p style="font-size:12px;color:var(--faint);margin-top:12px">Nothing executes before your tap. Your decision is logged with this evidence.</p>`;
+  $("#chatLog").appendChild(el);
+  el.querySelectorAll("[data-decide]").forEach(b=>b.onclick=()=>decide(id,b.dataset.decide));
+  el.querySelector("[data-evidence]").onclick=()=>openItem(id);
 }
 function replyFor(q){
   const s=q.toLowerCase();
-  if(/fix|gateway|incident|latency/.test(s)) return {
-    t:`<b>INC-2026-1187 — contained.</b><ul><li>Root cause: config CHG-8841 at 05:30; p99 41ms → 212ms.</li><li>Mitigation: 80% of HK flow shifted to the secondary gateway at 06:41; p99 now 84ms.</li><li>Impact: no client rejects, no missed fills.</li><li>Next: rollback prepared and staging-verified — it just needs your approval in the feed.</li></ul>`,
-    n:"Sources: incident record, gateway telemetry, change log · confidence high"};
+  if(/side chat/.test(s)) return {t:`Opened. This side chat has its own context and memory scope — the war-room detail stays here, and only decisions flow back to the main chat and your Goals. What do you want to dig into first?`};
+  if(/create a space|space for/.test(s)) return {t:`On it — I’m building a <b>Release Command Centre</b> Space: tonight’s 14 changes, evidence status, rollback readiness and the go/no-go checklist, refreshing from Jira and CI. It’ll land in your Library and sidebar when ready. I’ll tell you here; no need to wait.`,n:"Background build · you can keep chatting"};
+  if(/fix|gateway|incident|latency|cio/.test(s)) return {
+    t:`<b>INC-2026-1187 — contained.</b><ul><li>Root cause: config CHG-8841 at 05:30; p99 41ms → 212ms.</li><li>Mitigation: 80% of HK flow on the secondary gateway since 06:41; p99 now 84ms.</li><li>Impact: no client rejects, no missed fills.</li><li>Next: rollback prepared and staging-verified — approval card is above.</li></ul>Want this as a one-page brief in the Library for the CIO?`,
+    n:"Sources: ServiceNow INC-2026-1187, gateway telemetry, change log"};
   if(/release|cab|tonight|change/.test(s)) return {
-    t:`Tonight’s window has <b>14 changes; 13 are fully evidenced</b>. The FX pricing change (CHG-8856) lacks rollback rehearsal evidence. I’ve drafted a conditional approval: it ships only if evidence lands by 17:00, otherwise it auto-defers — so CAB doesn’t need to reconvene.`,
-    n:"Sources: change calendar, CI evidence, CAB pack draft"};
-  if(/decision|approve|waiting|market open|morning|need/.test(s)){
-    const p=pendingApprovals();
-    return {t:p.length?`You have <b>${p.length} decision${p.length>1?"s":""}</b> waiting, in priority order:<ul>${p.map(c=>`<li>${c.approval.action}</li>`).join("")}</ul>Each is prepared with evidence — tap Approvals and you’re done in under a minute.`
-      :`Nothing is waiting on you. Every prepared decision has been made, and production is stable into the open.`,
-      n:"Checked just now across incidents, change, risk and cost queues"};
+    t:`Tonight: <b>14 changes, 13 fully evidenced</b>. FX pricing (CHG-8856) lacks rollback rehearsal evidence. Conditional approval is drafted — it ships only if evidence lands by 17:00, otherwise it auto-defers. The CAB pack is already in your Library.`,
+    n:"Sources: change calendar, CI evidence, CAB pack (Library)"};
+  if(/decision|approve|waiting|market open|need/.test(s)){
+    const p=pending();
+    return {t:p.length?`<b>${p.length} decision${p.length>1?"s":""}</b> waiting, in priority order:<ul>${p.map(c=>`<li>${esc(c.approval)}</li>`).join("")}</ul>Each is prepared with evidence. They’re also in Goals → Tracking and the Technology Dash.`
+      :`Nothing is waiting on you. Every prepared decision has been made, and production is stable into the open.`};
   }
   if(/save|money|cost|cloud|vendor|licence|license/.test(s)) return {
-    t:`Two prepared savings, no service impact:<ul><li><b>HK$1.9m/yr</b> — idle non-prod cloud capacity and right-sizing (approval waiting).</li><li><b>≈HK$640k/yr</b> — market-data licences unused for 90+ days, ahead of the renewal in 45 days.</li></ul>I can put both into the cost-plan review pack if you’d like.`,
+    t:`Two prepared savings, no service impact:<ul><li><b>HK$1.9m/yr</b> — idle non-prod cloud + right-sizing (approval waiting).</li><li><b>≈HK$640k/yr</b> — market-data licences unused 90+ days, renewal in 45 days.</li></ul>I’ve put both in the cost-plan review pack in your Library.`,
     n:"Sources: cloud billing, entitlement usage (90 days)"};
-  if(/hkma|audit|evidence|regulat/.test(s)) return {
-    t:`Draft status update:<br><br>“Technology-risk evidence submission is <b>86% complete (31/36 artefacts)</b>. Remaining items are owned by three teams with a Friday 17:00 deadline; two require attestation only, reusing last quarter’s approved evidence where controls are unchanged. No extension is anticipated.”<br><br>Want me to send this to the regulatory liaison, or hold it for your review?`,
-    n:"Draft only — nothing sent. Sources: evidence index, owner tracker"};
-  if(/recon|settlement|break/.test(s)) return {
-    t:`Overnight reconciliation auto-matched <b>412 of 424 breaks</b>. Of the 12 remaining, 11 are timing or corporate-action items that clear today. One genuine break (HK$84,200) is assigned to the settlements lead with full context. No nostro impact.`,
-    n:"Source: overnight recon run, 02:00"};
-  if(/cve|vulnerab|patch|security|cyber/.test(s)) return {
-    t:`The critical CVE (CVSS 9.1) touches <b>6 payment services, none internet-facing</b>. Patch PRs for all six are drafted with green regression suites. The expedited path for the two highest-exposure services is waiting on your approval.`,
-    n:"Sources: vendor advisory, SBOM, CI results"};
-  if(/on.?call|rota|people|burnout|page/.test(s)) return {
-    t:`Page volume is normal, but <b>two engineers took 61% of pages</b> this month in equities platform. I drafted a rebalanced rota with shadowing pairs, and flagged two alert rules that page without any action being taken.`,
-    n:"Source: paging platform, trailing 30 days"};
-  if(/how is|doing|health|status/.test(s)) return {
-    t:`Overall production is <b>stable</b>: order-path success 99.94% in the last hour, zero P1s open, error budget 63% remaining. The one watch item is HK FIX gateway latency (84ms p99 vs 41ms baseline) until the rollback is approved and the open bell proves it.`,
-    n:"Simulated telemetry for this demo"};
-  return {t:`Here’s what I can see right now: production is stable into the open, <b>${pendingApprovals().length} decision(s)</b> are prepared for you, and the HK FIX rollback is the highest-value tap. Ask me about the incident, tonight’s release, cost savings, or the HKMA evidence pack — or tap a suggestion below.`,
-    n:"Demo assistant · answers are simulated from the synthetic feed"};
+  if(/hkma|audit|evidence|regulat|dora/.test(s)) return {
+    t:`HKMA evidence is <b>86% assembled (31/36)</b>; three owners owe artefacts by Friday 17:00 and I’m chasing them daily. Draft status update is ready — say the word and I’ll show it for approval before anything is sent.`,
+    n:"Sources: evidence index (Library), owner tracker"};
+  if(/remember|preference/.test(s)) return {t:`Noted — I’ll remember that and apply it from now on. You can ask me what I remember, or tell me to forget it, any time.`};
+  if(/recon|settlement|break/.test(s)) return {t:`Overnight reconciliation auto-matched <b>412 of 424 breaks</b>. One genuine break (HK$84,200) is assigned with context; the rest clear today. No nostro impact.`,n:"Source: overnight recon run, 02:00"};
+  if(/cve|vulnerab|patch|security|cyber/.test(s)) return {t:`Critical CVE (CVSS 9.1): <b>6 payment services, none internet-facing</b>. Patch PRs drafted, regression green. The expedited path needs your approval — it’s in the Dash.`,n:"Sources: vendor advisory, SBOM, CI results"};
+  if(/on.?call|rota|people|burnout|page/.test(s)) return {t:`Page volume is normal, but <b>two engineers took 61% of pages</b> this month. There’s an Idea ready to build the rebalanced rota and alert tuning — check the Ideas tab.`,n:"Source: PagerDuty, trailing 30 days"};
+  return {t:`Here’s where things stand: production is stable into the open, <b>${pending().length} decision(s)</b> are prepared, and the gateway rollback is the highest-value tap. Ask me about the incident, tonight’s release, savings, or the HKMA pack — or open the Feed for what I’ve written for you this morning.`};
 }
 function askMuse(q){
-  addMsg(q.replace(/</g,"&lt;"),"me");
-  const typing=addMsg(`<span class="typing"><i></i><i></i><i></i></span>`,"ai");
-  setTimeout(()=>{const r=replyFor(q);typing.innerHTML=r.t+(r.n?`<small>${r.n}</small>`:"");typing.scrollIntoView({behavior:"smooth",block:"end"});},750+Math.random()*450);
-}
-function renderChat(){
-  $("#chatLog").innerHTML="";
-  addMsg(`Morning. I’ve been watching production, change and risk queues overnight — the feed has what matters, and <b>${pendingApprovals().length} decisions</b> are prepared for you. Ask me anything, or start here:`);
-  $("#suggestions").innerHTML=SUGGESTIONS.map(s=>`<button class="suggestion">${s}</button>`).join("");
-  $$("#suggestions .suggestion").forEach(b=>b.onclick=()=>askMuse(b.textContent));
+  if(state.view!=="chat") switchView("chat");
+  addMsg(esc(q),"me");
+  const typing=addMsg(`<span class="typing"><i></i><i></i><i></i></span>`);
+  setTimeout(()=>{const r=replyFor(q);typing.innerHTML=r.t+(r.n?`<small>${r.n}</small>`:"");typing.scrollIntoView({behavior:"smooth",block:"end"});},700+Math.random()*450);
 }
 $("#composer").onsubmit=e=>{
   e.preventDefault(); const v=$("#composerInput").value.trim(); if(!v)return;
   $("#composerInput").value=""; askMuse(v);
 };
+$("#attachBtn").onclick=()=>toast("Attach a file, photo or screenshot — I’ll read it, file it in the Library, and act on it.");
 
-/* ---------------- navigation / misc ---------------- */
-function switchView(name){
-  ["today","chat","ops","approvals"].forEach(v=>$("#view-"+v).hidden=v!==name);
-  $$(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-  $("#composer").hidden=name!=="chat";
+/* ================= decisions ================= */
+function decide(id,verdict){
+  const c=byId(id); state.decided[id]=verdict;
+  state.audit.unshift({time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),
+    text:`${verdict==="approved"?"✓ Approved":"↩ Sent back"} — ${c.approval}`});
+  closeSheet(); renderDash(); renderGoals(); renderNav();
+  const card=$("#chat-approval-"+id);
+  if(card) card.innerHTML=`<span class="k">${verdict==="approved"?"Approved":"Sent back"}</span><h4>${esc(c.approval)}</h4><p>${verdict==="approved"?"Execution scheduled, owners notified, decision logged with the evidence you saw.":"Noted — I’ll rework it and resurface it in the Dash. No need to chase."}</p>`;
+  toast(verdict==="approved"?"Approved. Scheduled, owners notified, and logged with the evidence.":"Sent back. I’ll rework it and resurface it — no need to chase.");
 }
-$$(".navbtn").forEach(b=>b.onclick=()=>switchView(b.dataset.view));
-$("#bell").onclick=()=>{
-  const n=pendingApprovals().length;
-  toast(n?`🔔 ${n} decision${n>1?"s":""} waiting — highest priority: ${pendingApprovals()[0].approval.action}.`:"🔔 All clear. Nothing needs you right now.");
-  if(n) switchView("approvals");
-};
+
+/* ================= feed ================= */
+function renderFeed(){
+  $("#view-feed").innerHTML=`
+    <h2 class="pagetitle">Feed</h2>
+    <button class="brief" id="briefBtn"><span>Write my feed about APAC production risk, release readiness, engineering effectiveness and regulatory deadlines…</span><b>✎</b></button>
+    ${FEED_POSTS.map(p=>`
+    <article class="post">
+      <div class="picon">${p.icon}</div>
+      <div>
+        <h3>${esc(p.title)}</h3><p>${p.body}</p>
+        ${p.visual?`<div class="visual"><div class="vhead"><span>${esc(p.visual.head[0])}</span><span>${esc(p.visual.head[1])}</span></div>
+          <div class="vbody">${p.visual.rows.map(r=>`<div class="kv"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join("")}</div></div>`:""}
+        <div class="post-actions">
+          <button class="heart ${state.loved[p.id]?"loved":""}" data-love="${p.id}" aria-label="Love">${state.loved[p.id]?"♥":"♡"}</button>
+          <button data-discuss="${p.id}">💬 Discuss</button>
+          <time>${p.time}</time>
+          <button class="info" data-why="${p.id}" aria-label="Why I created this">i</button>
+        </div>
+      </div>
+    </article>`).join("")}`;
+  $("#briefBtn").onclick=()=>openSheetHTML(`<span class="pill">Feed brief</span>
+    <h3>What I write your Feed about</h3>
+    <p>“APAC production risk, release readiness, engineering effectiveness and regulatory deadlines. Short, evidence-first, no hype. Tell me what needs a decision and what I’ve already handled.”</p>
+    <p>Edit the brief any time — in the Feed header or just by asking me in chat (“less vendor news, more cyber”). A real change starts a fresh post right away. Your reactions and discussions teach me your taste.</p>
+    <div class="btnrow"><button class="btn black" id="briefEdit">Edit in chat</button></div>`,
+    ()=>{$("#briefEdit").onclick=()=>{closeSheet();askMuse("Change my Feed brief: more cyber and regulatory, less vendor news");};});
+  $$("#view-feed [data-love]").forEach(b=>b.onclick=()=>{
+    state.loved[b.dataset.love]=!state.loved[b.dataset.love]; renderFeed();
+    if(state.loved[b.dataset.love]) toast("Noted — more like this in your Feed.");
+  });
+  $$("#view-feed [data-discuss]").forEach(b=>b.onclick=()=>{
+    const p=FEED_POSTS.find(x=>x.id===b.dataset.discuss);
+    askMuse("About your Feed post: "+p.title);
+  });
+  $$("#view-feed [data-why]").forEach(b=>b.onclick=()=>{
+    const p=FEED_POSTS.find(x=>x.id===b.dataset.why);
+    openSheetHTML(`<span class="pill">Why I created this</span><h3>${esc(p.title)}</h3><p>${esc(p.why)}</p>`);
+  });
+}
+
+/* ================= ideas ================= */
+function renderIdeas(){
+  const sections=[...new Set(IDEAS.map(i=>i.section))];
+  $("#view-ideas").innerHTML=`<h2 class="pagetitle">Ideas</h2>
+    <p class="pagesub">Things I could build or do for you, from what I’m seeing. Pick one and I’ll build it.</p>
+    ${sections.map(sec=>`<div class="sectionhead">${sec}</div>`+
+      IDEAS.filter(i=>i.section===sec).map(i=>{
+        const st=state.ideaState[i.id];
+        return `<article class="idea"><div class="picon">${i.icon}</div><div>
+          <h3>${esc(i.title)}</h3><p>${esc(i.body)}</p>
+          ${st==="running"?`<div class="progress"><i style="width:65%"></i></div><p style="margin-top:10px;font-weight:650">Building… I’ll tell you in chat when it’s ready.</p>`
+           :st==="done"?`<p style="margin-top:12px;font-weight:700;color:var(--green)">✓ Built — find it in your Library and sidebar.</p>`
+           :`<div class="btnrow"><button class="btn black" data-idea="${i.id}">Let’s do it</button>
+             <button class="btn white" data-dismiss="${i.id}">Not interested</button></div>`}
+        </div></article>`;}).join("")).join("")}`;
+  $$("#view-ideas [data-idea]").forEach(b=>b.onclick=()=>{
+    state.ideaState[b.dataset.idea]="running"; renderIdeas();
+    setTimeout(()=>{state.ideaState[b.dataset.idea]="done";renderIdeas();
+      toast("Built and added to your Library. I also pinned it in the sidebar.");},2600);
+  });
+  $$("#view-ideas [data-dismiss]").forEach(b=>b.onclick=()=>{
+    b.closest(".idea").style.display="none"; toast("Dismissed. I’ll learn from that — fewer like this.");
+  });
+}
+
+/* ================= goals ================= */
+function renderGoals(){
+  $("#view-goals").innerHTML=`<h2 class="pagetitle">Goals</h2>
+    <div class="goalgroup"><span class="gdot" style="background:var(--green-soft)"><i style="background:var(--green)"></i></span><span style="color:var(--green)">Tracking</span></div>
+    ${TRACKING.map(t=>`
+      <button class="goalrow ${state.doneGoals[t.id]?"done":""}" data-track="${t.id}">
+        <span class="checkbox">${state.doneGoals[t.id]?"✓":""}</span>
+        <span><h4>${esc(t.title)}</h4><p>${esc(t.desc)}</p></span><span class="dots">⋮</span>
+      </button>`).join("")}
+    <div class="showmore"><span>⠿</span> Show 6 more tracked items</div>
+    <div style="border-top:1px solid var(--line2);margin-top:10px"></div>
+    <div class="goalgroup"><span class="gdot" style="background:var(--blue-soft)"><i style="background:var(--blue)"></i></span><span style="color:var(--blue)">Goals</span></div>
+    ${GOALS.map(g=>`
+      <button class="goalrow ${state.doneGoals[g.id]?"done":""}" data-goal="${g.id}">
+        <span class="checkbox">${state.doneGoals[g.id]?"✓":""}</span>
+        <span><h4>${esc(g.title)}</h4><p>${esc(g.desc)}</p>
+        <span class="progress" style="display:block"><i style="width:${g.progress}%"></i></span></span><span class="dots">⋮</span>
+      </button>`).join("")}
+    <div class="letter"><span class="k">Goal briefing · this week</span>
+      <h4>Reliability is improving; review capacity is now the constraint</h4>
+      <p>Time-to-mitigate is down 18%, rollback evidence is nearly universal, and the remaining risk sits in two places: PR review queues and on-call concentration. Both have prepared fixes waiting on you.</p></div>
+    ${state.audit.length?`<div class="sectionhead">Audit trail · this session</div>`+
+      state.audit.map(a=>`<div class="connrow"><span class="ctile" style="background:var(--green-soft)">✓</span><div><b style="font-size:14.5px">${esc(a.text)}</b><span>${a.time} · logged with evidence snapshot</span></div></div>`).join(""):""}`;
+  $$("#view-goals [data-track]").forEach(b=>b.onclick=e=>{
+    const t=TRACKING.find(x=>x.id===b.dataset.track);
+    if(e.target.classList.contains("checkbox")){
+      state.doneGoals[t.id]=!state.doneGoals[t.id]; renderGoals(); return;
+    }
+    if(t.item) openItem(t.item);
+  });
+  $$("#view-goals [data-goal]").forEach(b=>b.onclick=e=>{
+    if(e.target.classList.contains("checkbox")){
+      state.doneGoals[b.dataset.goal]=!state.doneGoals[b.dataset.goal]; renderGoals();
+    }else toast("Goal detail: plan, progress entries, subgoals and briefings live here. I update it as work lands.");
+  });
+}
+
+/* ================= library ================= */
+function renderLibrary(){
+  const files=state.libTab==="files";
+  $("#view-library").innerHTML=`
+    <div class="segmented">
+      <button class="${files?"active":""}" data-lib="files">Files</button>
+      <button class="${!files?"active":""}" data-lib="media">Media</button>
+    </div>
+    ${files?LIBRARY_FILES.map(f=>`
+      <button class="librow" data-file="${esc(f.title)}" ${f.space?'data-space="1"':""}>
+        <span class="libicon" style="background:${f.tile}">${f.icon}</span>
+        <span><h4>${esc(f.title)}</h4><p>${esc(f.type)}</p></span><span class="dots">⋮</span>
+      </button>`).join("")
+    :`<div class="mediagrid">${LIBRARY_MEDIA.map(m=>`
+      <button class="mediacard" data-file="${esc(m.title)}">
+        <div class="thumb" style="background:${m.bg}">${m.icon}</div>
+        <div><b>${esc(m.title)}</b><span>${esc(m.type)}</span></div>
+      </button>`).join("")}</div>`}
+    <p style="color:var(--faint);font-size:13px;line-height:1.6;margin-top:22px">Everything I make for you collects here — documents, Spaces, media and files. Pin what matters; ask me to share or download anything.</p>`;
+  $$("#view-library [data-lib]").forEach(b=>b.onclick=()=>{state.libTab=b.dataset.lib;renderLibrary();});
+  $$("#view-library [data-file]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.space) switchView("dash");
+    else toast("“"+b.dataset.file+"” — opens here in the real app. Ask me in chat to edit, share or summarise it.");
+  });
+}
+
+/* ================= dash space ================= */
+function renderDash(){
+  const needs=pending();
+  const groups=[...new Set(ITEMS.map(i=>i.group))];
+  let items=ITEMS;
+  if(state.dashFilter==="Needs you") items=ITEMS.filter(i=>i.approval&&!state.decided[i.id]);
+  if(state.dashFilter==="Watching") items=ITEMS.filter(i=>!(i.approval&&!state.decided[i.id]));
+  const today=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("#view-dash").innerHTML=`<div class="dash">
+    <div class="date">${today}</div>
+    <h2>Technology<br>Dash</h2>
+    <p class="sub">everything your Muse is doing for you today</p>
+    <div class="updated">◷ Updated today 07:00 HKT · refreshes every morning</div>
+    <h3 class="big">Here’s what I’m doing</h3>
+    <p class="tracksub">${ITEMS.length} things I’m keeping track of for you.</p>
+    ${needs.length?`<div class="attention">
+      <div class="ahead"><span class="bang">!</span><div>
+        <h4>${needs.length} thing${needs.length>1?"s":""} need${needs.length>1?"":"s"} your attention</h4>
+        <p>${needs.slice(0,2).map(i=>esc(i.approval.replace(/^Approve /,""))).join(" · ")}${needs.length>2?" · +"+(needs.length-2)+" more":""}</p>
+      </div></div>
+      <button class="review" id="reviewBtn">Review ${needs.length} &nbsp;→</button>
+    </div>`:`<div class="attention" style="background:var(--green-soft)"><div class="ahead"><span class="bang" style="background:var(--green);color:#fff">✓</span><div>
+      <h4>All clear</h4><p>Every prepared decision has been made. I’ll surface the next one here.</p></div></div></div>`}
+    <div class="chips">
+      ${[["All",ITEMS.length,""],["Needs you",needs.length,"yellow"],["Watching",ITEMS.length-needs.length,""]].map(c=>
+        `<button class="chip ${state.dashFilter===c[0]?"active":""}" data-dashfilter="${c[0]}">${c[0]}<span class="count ${c[2]}">${c[1]}</span></button>`).join("")}
+      <button class="chip" id="dashSearch" aria-label="Search">⌕</button>
+    </div>
+    ${groups.map(g=>{
+      const gi=items.filter(i=>i.group===g); if(!gi.length) return "";
+      const first=gi[0];
+      return `<div class="groupcard">
+        <div class="ghead"><span class="gtile" style="background:${first.tile}">${first.icon}</span>
+        <h4>${g}</h4><span class="gcount" style="background:${first.tile}">${gi.length}</span></div>
+        ${gi.map(i=>`<button class="dashitem" data-item="${i.id}"><span>
+          <h5>${esc(i.title)}</h5><p>${esc(i.body)}</p>
+          ${i.approval&&!state.decided[i.id]?`<span class="needsyou">! Needs you</span><time>${i.date}</time>`
+           :state.decided[i.id]?`<span class="watching">✓ ${state.decided[i.id]==="approved"?"Approved":"Sent back"}</span><time>${i.date}</time>`
+           :`<span class="watching">◉ Watching</span><time>${i.date}</time>`}
+        </span><span class="chev">›</span></button>`).join("")}
+      </div>`;}).join("")}
+  </div>`;
+  const rb=$("#reviewBtn"); if(rb) rb.onclick=()=>openItem(pending()[0].id);
+  $$("#view-dash [data-dashfilter]").forEach(b=>b.onclick=()=>{state.dashFilter=b.dataset.dashfilter;renderDash();});
+  $$("#view-dash [data-item]").forEach(b=>b.onclick=()=>openItem(b.dataset.item));
+  const ds=$("#dashSearch"); if(ds) ds.onclick=()=>toast("Search across everything I’m tracking — incidents, changes, evidence, owners.");
+}
+
+/* ================= sheets ================= */
+function openSheetHTML(html,bind){
+  $("#sheet").innerHTML=`<div class="grab"></div>`+html;
+  $("#sheet").classList.add("open"); $("#scrim").classList.add("open");
+  $("#sheet").setAttribute("aria-hidden","false"); $("#sheet").scrollTop=0;
+  if(bind) bind();
+}
+function closeSheet(){$("#sheet").classList.remove("open");if(!$("#sidebar").classList.contains("open"))$("#scrim").classList.remove("open");$("#sheet").setAttribute("aria-hidden","true");}
+function openItem(id){
+  const c=byId(id), decided=state.decided[id];
+  openSheetHTML(`
+    <span class="pill ${c.approval&&!decided?"":"green"}">${c.approval&&!decided?"Needs you":"Watching"} · ${esc(c.group)}</span>
+    <h3>${esc(c.title)}</h3><p>${esc(c.body)}</p>
+    <h5>What I’ve already prepared</h5>
+    <div class="checklist">${c.prepared.map(p=>`<div><span>✓</span><span>${esc(p)}</span></div>`).join("")}</div>
+    <h5>Timeline &amp; evidence</h5>
+    <div class="timeline">${c.timeline.map(t=>`<div><time>${t[0]}</time><i></i><span>${esc(t[1])}</span></div>`).join("")}</div>
+    ${c.approval&&!decided?`<h5>Your decision</h5><p>${esc(c.approvalDetail)}</p>
+      <div class="btnrow"><button class="btn black" id="sheetApprove">${esc(c.approval)}</button></div>
+      <div class="btnrow"><button class="btn white" id="sheetReject">Send back</button>
+      <button class="btn white" id="sheetAsk">Ask Ada first</button></div>
+      <p style="font-size:12.5px;color:var(--faint)">Approving is logged with the evidence above, your identity and timestamp.</p>`
+     :decided?`<div class="checklist" style="margin-top:18px"><div><span>${decided==="approved"?"✓":"↩"}</span><span>${decided==="approved"?"You approved this. Execution is scheduled and tracked in Goals.":"You sent this back. I’m reworking it and will resurface it here."}</span></div></div>`
+     :`<div class="btnrow"><button class="btn white" id="sheetAsk">Ask Ada about this</button></div>`}`,
+  ()=>{
+    const ap=$("#sheetApprove"); if(ap) ap.onclick=()=>decide(id,"approved");
+    const rj=$("#sheetReject"); if(rj) rj.onclick=()=>decide(id,"rejected");
+    const ask=$("#sheetAsk"); if(ask) ask.onclick=()=>{closeSheet();askMuse("Tell me more about: "+c.title);};
+  });
+}
+function openConnectors(){
+  openSheetHTML(`<span class="pill blue">Connectors</span>
+    <h3>Connected to your Technology estate</h3>
+    <p>Entitlement-aware: I only see what your role lets you see, and every write — a ticket update, an email, a change record — waits for your approval.</p>
+    ${CONNECTORS.map(c=>`<div class="connrow"><span class="ctile" style="background:${c.tile}">${c.icon}</span>
+      <div><b>${esc(c.name)}</b><span>${esc(c.desc)}</span></div>
+      <span class="connstatus ${c.on?"":"off"}">${c.on?"Connected":"Not connected"}</span></div>`).join("")}
+    <p style="font-size:13px;color:var(--faint)">Custom connectors via API/MCP are supported for internal tools, with credentials in the secure vault — never in chat.</p>`);
+}
+function openSettings(){
+  const rows=[
+   ["Morning brief · 07:00","Production, change, risk and approvals — before the open. Voice note included.",true],
+   ["Pre-open watch","I check gateway latency, batches and open P1/P2s, and only interrupt if something moves.",true],
+   ["Release-window watch","Evidence gaps chased automatically; conditional paths drafted before CAB.",true],
+   ["Regulatory deadline watch","HKMA / MAS / DORA evidence and attestations, chased daily until closed.",true],
+   ["Cost anomaly watch","Weekly scan for idle capacity and licence waste. Quiet unless it’s material.",false],
+   ["Follow-the-sun handover","APAC ↔ London summaries at each region’s evening.",false]
+  ];
+  openSheetHTML(`<span class="pill">Proactive work</span>
+    <h3>What I do without being asked</h3>
+    <p>Scheduled checks and watches, in your control. I prepare work up to the point of commitment — approvals always stay with you.</p>
+    ${rows.map((r,i)=>`<div class="togglerow"><div><b>${r[0]}</b><span>${r[1]}</span></div>
+      <button class="switch ${r[2]?"on":""}" data-switch="${i}" aria-label="Toggle ${r[0]}"></button></div>`).join("")}
+    <p style="font-size:13px;color:var(--faint)">Memory: I remember your preferences, teams and risk appetite across chats. Ask me what I remember, or tell me to forget — any time.</p>`,
+  ()=>{$$("#sheet [data-switch]").forEach(b=>b.onclick=()=>{b.classList.toggle("on");
+    toast(b.classList.contains("on")?"On — I’ll handle it and only surface what needs you.":"Off — I won’t run that watch.");});});
+}
+
+/* ================= desktop tour ================= */
+const TOUR=[
+ ["chat","💬","Chat","Main chat + side chats, voice notes, approval cards, options"],
+ ["feed","📰","Feed","Editorial posts I write for you, steered by a brief"],
+ ["ideas","💡","Ideas","Proactive suggestions — pick one, I build it"],
+ ["goals","✅","Goals","Tracking + durable goals, briefings, audit trail"],
+ ["library","🗂️","Library","Spaces, documents and media I make for you"],
+ ["dash","🖥️","Technology Dash","A Space: everything I’m doing, needs-you first"]
+];
+function renderTour(){
+  $("#tour").innerHTML=TOUR.map(t=>`<button data-tour="${t[0]}"><b><i>${t[1]}</i>${t[2]}</b><span>${t[3]}</span></button>`).join("");
+  $$("#tour [data-tour]").forEach(b=>b.onclick=()=>switchView(b.dataset.tour));
+}
+
+/* ================= misc / init ================= */
 let toastTimer;
 function toast(text){
   const t=$("#toast"); t.textContent=text; t.classList.add("show");
@@ -553,9 +847,7 @@ function toast(text){
 }
 function tickClock(){$("#clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false});}
 tickClock(); setInterval(tickClock,30000);
-
-/* ---------------- init ---------------- */
-renderScenarios(); renderChips(); renderFeed(); renderServices(); renderApprovals(); renderChat(); updateBadges();
+renderTour(); renderChat(); renderFeed(); renderIdeas(); renderGoals(); renderLibrary(); renderDash(); renderNav();
 </script>
 </body>
 </html>
