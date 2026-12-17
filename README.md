@@ -23,6 +23,7 @@ in Muse's own light, cream-and-pastel visual language.
 | **Connectors** | ServiceNow, Jira/Confluence, GitHub Enterprise, PagerDuty, Splunk/Datadog, Teams/Outlook, cloud billing & CMDB — entitlement-aware, writes need approval |
 | **Proactivity** | Morning brief, pre-open watch, release-window watch, regulatory and cost watches — scheduled, toggleable, approval-gated |
 | **Memory & persona** | A named agent (Ada) who remembers preferences, teams and risk appetite across chats |
+| **Animated avatar** | Cartoon Ada in professional office dress (navy blazer, white blouse) with Muse-style states: idle (calm breathing), working (typing on her laptop while she researches/builds), milestone (celebrating a finished job) — animated WebP loops in `assets/` |
 
 ### Use cases woven through
 
