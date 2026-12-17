@@ -243,6 +243,24 @@ body[data-avatar="speaking"] .namepill .state-dot{display:block;background:var(-
 .sheet p{color:#5b5d55;line-height:1.62;font-size:15px}
 .sheet h5{margin:22px 0 10px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#8a7a2e}
 .pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:var(--yellow-soft);color:#7a6514}
+.fieldlabel{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8a7a2e;margin:18px 0 8px}
+.textinput{width:100%;border:1px solid var(--line);border-radius:16px;padding:13px 15px;font:inherit;font-size:15.5px;background:var(--paper);color:var(--ink);outline:none}
+.textinput:focus{border-color:#c9bd8a;box-shadow:0 0 0 3px rgba(248,224,124,.45)}
+textarea.textinput{resize:none;min-height:74px;line-height:1.5}
+.templategrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.templatebtn{border:1px solid var(--line);border-radius:18px;background:var(--white);padding:13px;text-align:left;font:inherit}
+.templatebtn b{display:block;font-size:14.5px;margin:7px 0 3px}
+.templatebtn span{color:var(--muted);font-size:12.5px;line-height:1.4;display:block}
+.templatebtn.active{border-color:var(--ink);background:var(--yellow-soft)}
+.suggestrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.suggestrow button{border:1px dashed #cfc8ab;background:var(--paper);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:650}
+.buildsteps{margin:16px 0 4px;display:grid;gap:10px}
+.buildsteps div{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14.5px}
+.buildsteps i{width:22px;height:22px;border-radius:50%;background:#efeee9;display:grid;place-items:center;font-style:normal;font-size:12px;flex:0 0 auto}
+.buildsteps div.done{color:var(--ink);font-weight:650}
+.buildsteps div.done i{background:var(--green-soft);color:var(--green)}
+.spacebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.spacebar button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
 .pill.green{background:var(--green-soft);color:#2c5c33}.pill.blue{background:var(--blue-soft);color:#1d4fa1}.pill.pink{background:var(--pink-soft);color:#9c3a34}
 .timeline div{display:grid;grid-template-columns:56px 15px 1fr;gap:9px;padding:8px 0;color:#5b5d55;font-size:14px;line-height:1.55}
 .timeline time{color:var(--faint);font-variant-numeric:tabular-nums}
@@ -316,6 +334,7 @@ body[data-avatar="speaking"] .namepill .state-dot{display:block;background:var(-
       <section class="view" id="view-goals" hidden></section>
       <section class="view" id="view-library" hidden></section>
       <section class="view" id="view-dash" hidden></section>
+      <section class="view" id="view-space" hidden></section>
 
       <form class="composer" id="composer">
         <button type="button" class="plus" id="attachBtn" aria-label="Attach">+</button>
@@ -397,6 +416,18 @@ const ITEMS=[
   body:"Page volume is normal, distribution isn’t — burnout and key-person risk in equities platform. Rebalanced rota drafted, shadowing pairs proposed, two noisy alerts flagged.",
   prepared:["Rebalanced rota draft","Alert-tuning proposals for 2 noisy rules","Key-person risk note for the people review"],
   timeline:[["1st","Monthly page analysis run."],["—","Concentration and noisy alerts identified."],["—","Draft rota prepared for the team lead."]]},
+ {id:"inbox",group:"Inbox & calendar",icon:"📧",tile:"var(--blue-soft)",needs:true,date:"07:00",
+  title:"Outlook inbox triaged: 47 overnight, 3 need you, drafts ready",
+  body:"I read your Outlook overnight: 31 FYIs filed, 13 handled with prepared actions, 3 need your decision. Draft replies are written in your voice — to the CAB chair (conditional release), the vendor (renewal call), and Technology Risk (HKMA timeline). Nothing sends without your tap.",
+  approval:"Approve sending 3 Outlook draft replies",
+  approvalDetail:"Sends the three drafted replies from your Outlook mailbox exactly as shown. Attachments: CAB pack (Word), evidence index (Excel).",
+  prepared:["Draft reply — CAB chair: conditional approval wording for CHG-8856","Draft reply — market-data vendor: books the renewal call, reclaim list held back","Draft reply — Technology Risk: HKMA evidence timeline, 86% assembled","47 emails triaged: 31 filed, 13 actioned, 3 escalated"],
+  timeline:[["02:00","Outlook inbox scanned; threads grouped by sender and urgency."],["05:40","CAB chair’s email matched to tonight’s release evidence."],["06:30","Three draft replies written and attached to this card."]]},
+ {id:"calendar",group:"Inbox & calendar",icon:"🗓️",tile:"var(--violet-soft)",needs:false,date:"Today",
+  title:"Today in Outlook: CIO 1:1 at 11:30 — prep pack ready in PowerPoint",
+  body:"Your calendar has 5 meetings; two clash with the release freeze and I’ve drafted reschedule notes. For the CIO 1:1 I built a 6-slide PowerPoint from this week’s Dash, Feed and Goals, plus talking points from your last three email threads with her office.",
+  prepared:["CIO 1:1 deck — 6 slides, PowerPoint, in OneDrive","Reschedule drafts for 2 clashing meetings","Pre-reads summarised: 4 attachments, 2 pages of notes"],
+  timeline:[["06:00","Calendar and overnight email reviewed together."],["06:45","Deck drafted from Technology Dash + Goals progress."]]},
  {id:"vendor",group:"Cost",icon:"💼",tile:"var(--violet-soft)",needs:false,date:"Mon",
   title:"Market-data renewal in 45 days — usage says drop a tier",
   body:"22% of licensed terminals unused for 90+ days. Renewing as-is wastes ≈HK$640k/year. Renegotiation brief and reclaim list are ready.",
@@ -410,6 +441,10 @@ const FEED_POSTS=[
   body:`Order-path success is 99.94% and clients saw no rejects overnight. The watch item is p99 latency on the primary FIX gateway: <b>84ms</b> against a 41ms baseline, until the CHG-8841 rollback is approved and the open bell proves it. I’ll keep the incident open and tell you the moment it moves.`,
   visual:{head:["HK FIX gateway · p99 latency","last 6 hours"],rows:[["Baseline","41ms"],["Peak after CHG-8841","212ms"],["Now (secondary gateway)","84ms"],["Client rejects","0"]]},
   why:"Written for you because you own APAC equities platform reliability and asked to be told before market open, not after."},
+ {id:"f-outlook",icon:"📧",time:"1h",title:"Your Outlook inbox, handled: 47 overnight emails, only 3 need you",
+  body:`While you slept I triaged your inbox. <b>31 FYIs filed</b>, 13 turned into tracked actions, and <b>3 draft replies</b> are waiting for your approval — CAB chair, market-data vendor, Technology Risk. The one to read first is the CAB chair: she’s asking whether CHG-8856 ships tonight, and my draft gives her the conditional-approval wording with the evidence attached. Nothing has been sent.`,
+  visual:{head:["Outlook · overnight triage","47 emails"],rows:[["Filed as FYI","31"],["Turned into actions","13"],["Draft replies awaiting you","3"],["Sent without approval","0"]]},
+  why:"Because you connected Outlook and asked me to keep your inbox decision-only: I draft, you approve, nothing sends itself."},
  {id:"f2",icon:"🧑‍💻",time:"5h",title:"AI-written code is now 41% of merged PRs in Technology — review time is the bottleneck",
   body:`Augmented development is working: PR throughput is up 28% quarter on quarter. But median review wait grew to 9.4 hours, and two teams account for most of the queue. The fix isn’t more generation — it’s review capacity, smaller PRs, and AI pre-review with evidence attached. I can draft the proposal for the engineering council.`,
   why:"From your engineering-effectiveness goal and this week’s GitHub + Jira data."},
@@ -439,6 +474,7 @@ const TRACKING=[
  {id:"t2",title:"Tonight’s release window — CAB conditional approval",desc:"13 of 14 changes evidenced. CHG-8856 auto-defers if rollback evidence misses 17:00.",item:"release"},
  {id:"t3",title:"HKMA technology-risk evidence — due Friday 17:00",desc:"31 of 36 artefacts assembled. Three owners still owe items; I’m chasing them daily.",item:"audit"},
  {id:"t4",title:"Market-data vendor renewal — 45 days out",desc:"22% of licences unused (≈HK$640k/yr). Renegotiation brief ready; call not yet booked.",item:"vendor"},
+ {id:"t6",title:"Outlook drafts awaiting approval — CAB chair, vendor, Technology Risk",desc:"47 overnight emails triaged. Three replies drafted in your voice; nothing sends without your tap.",item:"inbox"},
  {id:"t5",title:"Critical CVE patch rollout — 6 payment services",desc:"PRs drafted and green. Expedited path for two services needs your approval.",item:"cve"}
 ];
 const GOALS=[
@@ -451,7 +487,9 @@ const LIBRARY_FILES=[
  {icon:"🖥️",tile:"var(--green-soft)",title:"Technology Dash",type:"Space",space:true},
  {icon:"🚀",tile:"var(--blue-soft)",title:"Release Command Centre",type:"Space"},
  {icon:"🛡️",tile:"var(--amber-soft)",title:"Risk & Control Evidence",type:"Space"},
- {icon:"📕",tile:"var(--pink-soft)",title:"CAB-pack-2026-12-17.pdf",type:"PDF · generated 07:15"},
+ {icon:"📧",tile:"var(--blue-soft)",title:"Outlook drafts — 3 awaiting approval",type:"Outlook · CAB chair, vendor, Technology Risk"},
+ {icon:"📊",tile:"var(--amber-soft)",title:"CIO-1on1-deck.pptx",type:"PowerPoint · OneDrive · 6 slides, ready 11:30"},
+ {icon:"📕",tile:"var(--pink-soft)",title:"CAB-pack-2026-12-17.docx",type:"Word · SharePoint · generated 07:15"},
  {icon:"📄",tile:"var(--cream)",title:"INC-2026-1187-timeline.md",type:"MD · incident evidence"},
  {icon:"📊",tile:"var(--green-soft)",title:"HKMA-evidence-index.xlsx",type:"Spreadsheet · 31/36 complete"},
  {icon:"📘",tile:"var(--blue-soft)",title:"augmented-development-showcase.docx",type:"DOCX · draft for CIO visit"},
@@ -470,7 +508,9 @@ const CONNECTORS=[
  {icon:"🐙",tile:"var(--cream)",name:"GitHub Enterprise",desc:"PRs, CI evidence, SBOM for vulnerability matching",on:true},
  {icon:"📟",tile:"var(--green-soft)",name:"PagerDuty",desc:"On-call rotas, page history, escalation",on:true},
  {icon:"🔭",tile:"var(--violet-soft)",name:"Splunk / Datadog",desc:"Telemetry, latency and error-budget signals",on:true},
- {icon:"💬",tile:"var(--pink-soft)",name:"Teams & Outlook",desc:"Mail and messages — drafts only, you approve every send",on:true},
+ {icon:"📧",tile:"var(--blue-soft)",name:"Microsoft Outlook",desc:"Connected · inbox triage, draft replies, calendar prep — you approve every send",on:true},
+ {icon:"🪟",tile:"var(--violet-soft)",name:"Microsoft 365 Office",desc:"Connected · Word, Excel, PowerPoint, OneDrive & SharePoint — packs and decks drafted for you",on:true},
+ {icon:"💬",tile:"var(--pink-soft)",name:"Microsoft Teams",desc:"Connected · channel summaries and draft messages — nothing posts without approval",on:true},
  {icon:"☁️",tile:"var(--amber-soft)",name:"Cloud billing & CMDB",desc:"Spend, idle capacity, service ownership",on:true},
  {icon:"🏦",tile:"var(--cream)",name:"Core banking / payments hub",desc:"Not connected — needs Architecture & Risk approval",on:false}
 ];
@@ -483,8 +523,51 @@ const SIDE_CHATS=[
  "Vendor renewal negotiation"
 ];
 
-const state={view:"chat",decided:{},doneGoals:{},loved:{},ideaState:{},libTab:"files",dashFilter:"All",audit:[]};
+/* ================= spaces ================= */
+const SPACE_TEMPLATES={
+ release:{icon:"🚀",label:"Release command centre",desc:"Changes, evidence, go / no-go",
+   groups:[
+    {name:"Tonight’s window",icon:"🚀",tile:"var(--blue-soft)",items:[
+      {title:"14 changes in scope",body:"12 evidence-complete, 2 awaiting sign-off. Freeze at 21:30.",approval:"Approve the 22:00 go / no-go pack"},
+      {title:"Rollback readiness",body:"Rehearsed Tuesday, 11 minutes end-to-end. Owners on standby.",watch:true}]},
+    {name:"Evidence",icon:"🧾",tile:"var(--green-soft)",items:[
+      {title:"CAB pack assembled",body:"Test results, approvals and risk notes in one place.",watch:true},
+      {title:"One missing sign-off",body:"Payments platform owner — chased twice, due 18:00.",approval:"Approve escalation to the platform head"}]}]},
+ cyber:{icon:"🛡️",label:"Cyber & risk watch",desc:"CVEs, attestations, audit evidence",
+   groups:[
+    {name:"Vulnerabilities",icon:"🛡️",tile:"var(--pink-soft)",items:[
+      {title:"Critical CVE — 6 services",body:"None internet-facing. Patch PRs drafted, regression green.",approval:"Approve the expedited patch path"},
+      {title:"Scanner coverage 98.2%",body:"Two legacy hosts unscanned for 9 days.",watch:true}]},
+    {name:"Regulatory",icon:"🏛️",tile:"var(--amber-soft)",items:[
+      {title:"HKMA evidence 86% assembled",body:"31 of 36 artefacts in. Three owners due Friday 17:00.",watch:true},
+      {title:"DORA register refresh",body:"Draft ready for Technology Risk review.",approval:"Approve sending the draft to Technology Risk"}]}]},
+ cost:{icon:"☁️",label:"Cost & capacity",desc:"Cloud spend, licences, idle capacity",
+   groups:[
+    {name:"Savings ready",icon:"☁️",tile:"var(--green-soft)",items:[
+      {title:"Idle capacity — HK$182k / month",body:"23 non-prod clusters idle over 14 days. Shutdown plan drafted.",approval:"Approve the idle-cluster shutdown plan"},
+      {title:"Licence true-down",body:"340 unused seats across two vendors, renewal in 41 days.",watch:true}]},
+    {name:"Watching",icon:"📈",tile:"var(--blue-soft)",items:[
+      {title:"Market-data vendor renewal",body:"Usage up 18%, price ask up 22%. Negotiation brief ready.",approval:"Approve the negotiation mandate"},
+      {title:"GPU burst spend",body:"Within budget, trending +6% week on week.",watch:true}]}]},
+ custom:{icon:"✨",label:"Custom tracker",desc:"Start from your own brief",
+   groups:[
+    {name:"Getting started",icon:"✨",tile:"var(--violet-soft)",items:[
+      {title:"Sources connected",body:"I’ll pull from the connectors you’ve approved and keep this page current.",watch:true},
+      {title:"First summary prepared",body:"Review it and tell me what to change — the Space learns from your edits.",approval:"Approve the first summary layout"}]},
+    {name:"Watching",icon:"◉",tile:"var(--cream)",items:[
+      {title:"Daily refresh scheduled",body:"Updated every morning before the open, sooner if something moves.",watch:true}]}]}
+};
+function loadSpaces(){
+  try{const s=JSON.parse(localStorage.getItem("proactiveDemoSpaces")||"[]");return Array.isArray(s)?s:[];}
+  catch(e){return [];}
+}
+function saveSpaces(){
+  try{localStorage.setItem("proactiveDemoSpaces",JSON.stringify(state.spaces));}catch(e){}
+}
+const state={view:"chat",decided:{},doneGoals:{},loved:{},ideaState:{},libTab:"files",dashFilter:"All",audit:[],
+  spaces:loadSpaces(),spaceId:null,spaceFilter:"All"};
 const pending=()=>ITEMS.filter(i=>i.approval&&!state.decided[i.id]);
+const currentSpace=()=>state.spaces.find(s=>s.id===state.spaceId);
 
 /* ================= navigation ================= */
 function renderNav(){
@@ -494,7 +577,8 @@ function renderNav(){
 }
 function switchView(name){
   state.view=name;
-  ["chat","feed","ideas","goals","library","dash"].forEach(v=>$("#view-"+v).hidden=v!==name);
+  ["chat","feed","ideas","goals","library","dash","space"].forEach(v=>$("#view-"+v).hidden=v!==name);
+  if(name==="space") renderSpace();
   $("#composer").hidden=name!=="chat";
   renderNav(); closeSidebar();
   $("#view-"+name).scrollTop=0;
@@ -510,6 +594,7 @@ function renderSidebar(){
     <div class="sidehead">More</div>
     <button class="siderow" id="sideConnectors">${ICONS.plug}Connectors</button>
     <button class="siderow" data-side-view="dash"><span class="emoji">🖥️</span>Technology Dash</button>
+    ${state.spaces.map(s=>`<button class="siderow ${state.view==="space"&&state.spaceId===s.id?"active":""}" data-open-space="${s.id}"><span class="emoji">${s.icon}</span>${esc(s.name)}</button>`).join("")}
     <button class="siderow" id="sideCreateSpace">${ICONS.plus}<span style="color:var(--muted)">Create a Space</span></button>
     <div class="sidehead">Side chats</div>
     ${SIDE_CHATS.map((c,i)=>`<button class="siderow sidechat" data-sidechat="${esc(c)}">${esc(c)}${i===1?'<span class="blue-dot"></span>':""}</button>`).join("")}
@@ -525,7 +610,8 @@ function renderSidebar(){
   });
   $("#sideConnectors").onclick=()=>{closeSidebar();openConnectors();};
   $("#sideSettings").onclick=()=>{closeSidebar();openSettings();};
-  $("#sideCreateSpace").onclick=()=>{closeSidebar();switchView("chat");askMuse("Create a Space for tonight’s release window");};
+  $$("#sidebar [data-open-space]").forEach(b=>b.onclick=()=>openSpace(b.dataset.openSpace));
+  $("#sideCreateSpace").onclick=()=>{closeSidebar();openCreateSpace();};
   $("#sideCompose").onclick=()=>{closeSidebar();switchView("chat");toast("New side chat started — it keeps its own context, separate from the main chat.");};
 }
 function openSidebar(){renderSidebar();$("#sidebar").classList.add("open");$("#scrim").classList.add("open");$("#sidebar").setAttribute("aria-hidden","false");}
@@ -538,7 +624,7 @@ $("#scrim").onclick=()=>{closeSidebar();closeSheet();};
 const waveHeights=[8,14,20,11,24,16,9,19,26,13,21,10,17,23,12,8,15,20,9,13];
 function renderChat(){
   $("#view-chat").innerHTML=`<div class="chat-log" id="chatLog"></div>`;
-  addMsg(`Morning. I watched production, change and risk overnight. Markets open in <b>58 minutes</b> — the HK gateway is stable on the secondary, and <b>${pending().length} decisions</b> are prepared for you. Everything else is handled or scheduled.`);
+  addMsg(`Morning. I watched production, change and risk overnight. Markets open in <b>58 minutes</b> — the HK gateway is stable on the secondary, and <b>${pending().length} decisions</b> are prepared for you. I also triaged your <b>Outlook inbox — 47 overnight, 3 draft replies</b> waiting for your approval. Everything else is handled or scheduled.`);
   const vn=document.createElement("div");
   vn.innerHTML=`<button class="voicenote" id="voiceNote" aria-label="Play morning brief voice note">
       <span class="play" id="voicePlay">▶</span>
@@ -555,6 +641,7 @@ function renderChat(){
   const opts=document.createElement("div"); opts.className="options";
   opts.innerHTML=[["Review all "+pending().length+" decisions","What needs my decision before market open?"],
     ["Summarise the incident for the CIO","Summarise the FIX gateway incident for the CIO"],
+    ["Show me the Outlook drafts","Show me the Outlook draft replies"],
     ["Show me the Technology Dash","__dash__"]]
     .map(o=>`<button data-q="${esc(o[1])}">${esc(o[0])}</button>`).join("");
   $("#chatLog").appendChild(opts);
@@ -630,6 +717,12 @@ function replyFor(q){
   if(/hkma|audit|evidence|regulat|dora/.test(s)) return {
     t:`HKMA evidence is <b>86% assembled (31/36)</b>; three owners owe artefacts by Friday 17:00 and I’m chasing them daily. Draft status update is ready — say the word and I’ll show it for approval before anything is sent.`,
     n:"Sources: evidence index (Library), owner tracker"};
+  if(/outlook|email|inbox|draft repl|mail/.test(s)) return {
+    t:`Your Outlook inbox is triaged: <b>47 overnight — 31 filed, 13 actioned, 3 need you</b>. Draft replies are ready for the CAB chair (conditional release, CAB pack attached), the market-data vendor (renewal call), and Technology Risk (HKMA timeline). They’re in the Technology Dash under <b>Inbox &amp; calendar</b> — approve there and I’ll send them exactly as drafted. Nothing has been sent yet.`,
+    n:"Source: Microsoft Outlook connector · drafts only, approval-gated"};
+  if(/office|word|excel|powerpoint|onedrive|sharepoint|deck|slides/.test(s)) return {
+    t:`Microsoft 365 is connected. I’ve drafted today’s <b>CIO 1:1 deck in PowerPoint</b> (6 slides, in OneDrive), the CAB pack in Word, and the HKMA evidence index in Excel — all from live Dash and Goals data, all waiting in your Library for review before anything is shared.`,
+    n:"Source: Microsoft 365 Office connector"};
   if(/remember|preference/.test(s)) return {t:`Noted — I’ll remember that and apply it from now on. You can ask me what I remember, or tell me to forget it, any time.`};
   if(/recon|settlement|break/.test(s)) return {t:`Overnight reconciliation auto-matched <b>412 of 424 breaks</b>. One genuine break (HK$84,200) is assigned with context; the rest clear today. No nostro impact.`,n:"Source: overnight recon run, 02:00"};
   if(/cve|vulnerab|patch|security|cyber/.test(s)) return {t:`Critical CVE (CVSS 9.1): <b>6 payment services, none internet-facing</b>. Patch PRs drafted, regression green. The expedited path needs your approval — it’s in the Dash.`,n:"Sources: vendor advisory, SBOM, CI results"};
@@ -751,8 +844,18 @@ function renderIdeas(){
   $$("#view-ideas [data-idea]").forEach(b=>b.onclick=()=>{
     state.ideaState[b.dataset.idea]="running"; renderIdeas();
     const done=avatarWorking("Making something…");
-    setTimeout(()=>{state.ideaState[b.dataset.idea]="done";renderIdeas();done("Built it!");
-      toast("Built and added to your Library. I also pinned it in the sidebar.");},3000);
+    setTimeout(()=>{
+      state.ideaState[b.dataset.idea]="done";renderIdeas();
+      const spaceFor={i1:["Release Command Centre","release"],i3:["Settlement Breaks Daily","custom"]}[b.dataset.idea];
+      if(spaceFor&&!state.spaces.some(s=>s.name===spaceFor[0])){
+        const space=createSpace(spaceFor[0],spaceFor[1],"Built from your Ideas tab.");
+        renderLibrary(); done("Built it!");
+        toast("“"+space.name+"” Space built — open it from your sidebar or Library.");
+      }else{
+        done("Built it!");
+        toast("Built and added to your Library. I also pinned it in the sidebar.");
+      }
+    },3000);
   });
   $$("#view-ideas [data-dismiss]").forEach(b=>b.onclick=()=>{
     b.closest(".idea").style.display="none"; toast("Dismissed. I’ll learn from that — fewer like this.");
@@ -804,11 +907,21 @@ function renderLibrary(){
       <button class="${files?"active":""}" data-lib="files">Files</button>
       <button class="${!files?"active":""}" data-lib="media">Media</button>
     </div>
-    ${files?LIBRARY_FILES.map(f=>`
+    ${files?`
+      <button class="librow" id="libCreateSpace">
+        <span class="libicon" style="background:var(--yellow-soft)">＋</span>
+        <span><h4>Create a Space</h4><p>A live page I build and keep current for you</p></span><span class="dots">›</span>
+      </button>
+      ${state.spaces.map(s=>`
+      <button class="librow" data-open-space="${s.id}">
+        <span class="libicon" style="background:var(--violet-soft)">${s.icon}</span>
+        <span><h4>${esc(s.name)}</h4><p>Space · created ${esc(s.created)}</p></span><span class="dots">⋮</span>
+      </button>`).join("")}
+      ${LIBRARY_FILES.map(f=>`
       <button class="librow" data-file="${esc(f.title)}" ${f.space?'data-space="1"':""}>
         <span class="libicon" style="background:${f.tile}">${f.icon}</span>
         <span><h4>${esc(f.title)}</h4><p>${esc(f.type)}</p></span><span class="dots">⋮</span>
-      </button>`).join("")
+      </button>`).join("")}`
     :`<div class="mediagrid">${LIBRARY_MEDIA.map(m=>`
       <button class="mediacard" data-file="${esc(m.title)}">
         <div class="thumb" style="background:${m.bg}">${m.icon}</div>
@@ -816,6 +929,8 @@ function renderLibrary(){
       </button>`).join("")}</div>`}
     <p style="color:var(--faint);font-size:13px;line-height:1.6;margin-top:22px">Everything I make for you collects here — documents, Spaces, media and files. Pin what matters; ask me to share or download anything.</p>`;
   $$("#view-library [data-lib]").forEach(b=>b.onclick=()=>{state.libTab=b.dataset.lib;renderLibrary();});
+  const lc=$("#libCreateSpace"); if(lc) lc.onclick=openCreateSpace;
+  $$("#view-library [data-open-space]").forEach(b=>b.onclick=()=>openSpace(b.dataset.openSpace));
   $$("#view-library [data-file]").forEach(b=>b.onclick=()=>{
     if(b.dataset.space) switchView("dash");
     else toast("“"+b.dataset.file+"” — opens here in the real app. Ask me in chat to edit, share or summarise it.");
@@ -870,6 +985,191 @@ function renderDash(){
   const ds=$("#dashSearch"); if(ds) ds.onclick=()=>toast("Search across everything I’m tracking — incidents, changes, evidence, owners.");
 }
 
+/* ================= create a space ================= */
+function openSpace(id){
+  state.spaceId=id; state.spaceFilter="All";
+  switchView("space");
+}
+function createSpace(name,templateKey,brief){
+  const t=SPACE_TEMPLATES[templateKey]||SPACE_TEMPLATES.custom;
+  const space={
+    id:"sp-"+Date.now().toString(36),
+    name:name.trim(), icon:t.icon, template:templateKey,
+    brief:(brief||"").trim(),
+    created:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"}),
+    decided:{},
+    groups:JSON.parse(JSON.stringify(t.groups))
+  };
+  if(space.brief){
+    space.groups[0].items.unshift({title:"Your brief",body:space.brief,watch:true});
+  }
+  state.spaces.unshift(space); saveSpaces();
+  return space;
+}
+function openCreateSpace(){
+  let template="release";
+  openSheetHTML(`<span class="pill">New Space</span>
+    <h3>Create a Space</h3>
+    <p>Tell me what it’s for. I’ll build a live page, wire it to your approved connectors, and keep it current — it lands in your sidebar and Library.</p>
+    <label class="fieldlabel" for="spaceName">Name</label>
+    <input class="textinput" id="spaceName" maxlength="48" placeholder="e.g. Release Command Centre" autocomplete="off">
+    <div class="suggestrow">
+      <button data-suggest="Release Command Centre" data-template="release">Release Command Centre</button>
+      <button data-suggest="Cyber & Risk Watch" data-template="cyber">Cyber & Risk Watch</button>
+      <button data-suggest="Cost & Capacity" data-template="cost">Cost & Capacity</button>
+    </div>
+    <label class="fieldlabel">Start from</label>
+    <div class="templategrid" id="templateGrid">
+      ${Object.entries(SPACE_TEMPLATES).map(([k,t])=>`
+        <button class="templatebtn ${k===template?"active":""}" data-template="${k}">
+          <span style="font-size:22px">${t.icon}</span><b>${t.label}</b><span>${t.desc}</span>
+        </button>`).join("")}
+    </div>
+    <label class="fieldlabel" for="spaceBrief">Brief for Ada (optional)</label>
+    <textarea class="textinput" id="spaceBrief" maxlength="240" placeholder="What should I watch, summarise, and bring to you for approval?"></textarea>
+    <div class="btnrow">
+      <button class="btn black" id="createSpaceBtn" style="flex:1">Create Space</button>
+      <button class="btn white" id="cancelSpaceBtn">Cancel</button>
+    </div>`,
+  ()=>{
+    const nameInput=$("#spaceName");
+    $$("#sheet [data-suggest]").forEach(b=>b.onclick=()=>{
+      nameInput.value=b.dataset.suggest; template=b.dataset.template;
+      $$("#templateGrid .templatebtn").forEach(x=>x.classList.toggle("active",x.dataset.template===template));
+      nameInput.focus();
+    });
+    $$("#templateGrid .templatebtn").forEach(b=>b.onclick=()=>{
+      template=b.dataset.template;
+      $$("#templateGrid .templatebtn").forEach(x=>x.classList.toggle("active",x===b));
+      if(!nameInput.value.trim()) nameInput.value=SPACE_TEMPLATES[template].label;
+    });
+    $("#cancelSpaceBtn").onclick=closeSheet;
+    $("#createSpaceBtn").onclick=()=>{
+      const name=nameInput.value.trim()||SPACE_TEMPLATES[template].label;
+      const brief=$("#spaceBrief").value;
+      const steps=["Reading your brief","Wiring approved connectors","Building the page","Adding it to your sidebar and Library"];
+      openSheetHTML(`<span class="pill">Making something</span>
+        <h3>Building “${esc(name)}”…</h3>
+        <div class="buildsteps" id="buildSteps">
+          ${steps.map(s=>`<div><i>·</i>${s}</div>`).join("")}
+        </div>`);
+      const done=avatarWorking("Making something…");
+      const rows=$$("#buildSteps div");
+      rows.forEach((r,i)=>setTimeout(()=>{r.classList.add("done");r.querySelector("i").textContent="✓";},450*(i+1)));
+      setTimeout(()=>{
+        const space=createSpace(name,template,brief);
+        closeSheet(); renderLibrary(); openSpace(space.id); done("Space built!");
+        toast("“"+space.name+"” is live — find it in your sidebar and Library any time.");
+      },450*steps.length+650);
+    };
+    setTimeout(()=>nameInput.focus(),350);
+  });
+}
+function spaceItems(space){
+  return space.groups.flatMap((g,gi)=>g.items.map((item,ii)=>({...item,group:g.name,gi,ii,key:gi+"-"+ii})));
+}
+function renderSpace(){
+  const space=currentSpace();
+  if(!space){switchView("library");return;}
+  const all=spaceItems(space);
+  const needs=all.filter(i=>i.approval&&!space.decided[i.key]);
+  let items=all;
+  if(state.spaceFilter==="Needs you") items=needs;
+  if(state.spaceFilter==="Watching") items=all.filter(i=>!(i.approval&&!space.decided[i.key]));
+  const today=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("#view-space").innerHTML=`<div class="dash">
+    <div class="spacebar">
+      <button id="spaceBack">‹ Library</button>
+      <button id="spaceMenu" aria-label="Space options">⋮</button>
+    </div>
+    <div class="date">${today}</div>
+    <h2>${space.icon} ${esc(space.name)}</h2>
+    <p class="sub">${space.brief?esc(space.brief):"everything your Muse is doing for you here"}</p>
+    <div class="updated">◷ Created ${esc(space.created)} · refreshes every morning · synthetic demo data</div>
+    <h3 class="big">Here’s what I’m doing</h3>
+    <p class="tracksub">${all.length} things I’m keeping track of in this Space.</p>
+    ${needs.length?`<div class="attention">
+      <div class="ahead"><span class="bang">!</span><div>
+        <h4>${needs.length} thing${needs.length>1?"s":""} need${needs.length>1?"":"s"} your attention</h4>
+        <p>${needs.slice(0,2).map(i=>esc(i.approval.replace(/^Approve /,""))).join(" · ")}</p>
+      </div></div>
+      <button class="review" id="spaceReview">Review ${needs.length} &nbsp;→</button>
+    </div>`:`<div class="attention" style="background:var(--green-soft)"><div class="ahead"><span class="bang" style="background:var(--green);color:#fff">✓</span><div>
+      <h4>All clear</h4><p>Every prepared decision in this Space has been made.</p></div></div></div>`}
+    <div class="chips">
+      ${[["All",all.length,""],["Needs you",needs.length,"yellow"],["Watching",all.length-needs.length,""]].map(c=>
+        `<button class="chip ${state.spaceFilter===c[0]?"active":""}" data-spacefilter="${c[0]}">${c[0]}<span class="count ${c[2]}">${c[1]}</span></button>`).join("")}
+    </div>
+    ${space.groups.map((g,gi)=>{
+      const giItems=items.filter(i=>i.gi===gi); if(!giItems.length)return "";
+      return `<div class="groupcard">
+        <div class="ghead"><span class="gtile" style="background:${g.tile}">${g.icon}</span>
+        <h4>${esc(g.name)}</h4><span class="gcount" style="background:${g.tile}">${giItems.length}</span></div>
+        ${giItems.map(i=>`<button class="dashitem" data-spaceitem="${i.key}"><span>
+          <h5>${esc(i.title)}</h5><p>${esc(i.body)}</p>
+          ${i.approval&&!space.decided[i.key]?`<span class="needsyou">! Needs you</span>`
+           :space.decided[i.key]?`<span class="watching">✓ ${space.decided[i.key]==="approved"?"Approved":"Sent back"}</span>`
+           :`<span class="watching">◉ Watching</span>`}
+        </span><span class="chev">›</span></button>`).join("")}
+      </div>`;}).join("")}
+  </div>`;
+  $("#spaceBack").onclick=()=>switchView("library");
+  $("#spaceMenu").onclick=()=>openSheetHTML(`<span class="pill">Space options</span>
+    <h3>${esc(space.name)}</h3>
+    <p>Pinned in your sidebar and Library. It refreshes every morning and only interrupts you for approvals.</p>
+    <div class="btnrow">
+      <button class="btn white" id="spaceRename">Rename</button>
+      <button class="btn white" id="spaceDelete" style="color:#b3261e">Delete Space</button>
+    </div>`,()=>{
+      $("#spaceRename").onclick=()=>{
+        openSheetHTML(`<span class="pill">Rename Space</span><h3>New name</h3>
+          <input class="textinput" id="renameInput" maxlength="48" value="${esc(space.name)}">
+          <div class="btnrow"><button class="btn black" id="renameSave" style="flex:1">Save</button>
+          <button class="btn white" id="renameCancel">Cancel</button></div>`,()=>{
+            $("#renameCancel").onclick=closeSheet;
+            $("#renameSave").onclick=()=>{
+              const v=$("#renameInput").value.trim(); if(!v)return;
+              space.name=v; saveSpaces(); closeSheet(); renderSpace(); renderLibrary();
+              toast("Renamed to “"+v+"”.");
+            };
+          });
+      };
+      $("#spaceDelete").onclick=()=>{
+        state.spaces=state.spaces.filter(s=>s.id!==space.id); saveSpaces();
+        closeSheet(); renderLibrary(); switchView("library");
+        toast("“"+space.name+"” deleted. Technology Dash and your other Spaces are untouched.");
+      };
+    });
+  const sr=$("#spaceReview"); if(sr) sr.onclick=()=>openSpaceItem(needs[0].key);
+  $$("#view-space [data-spacefilter]").forEach(b=>b.onclick=()=>{state.spaceFilter=b.dataset.spacefilter;renderSpace();});
+  $$("#view-space [data-spaceitem]").forEach(b=>b.onclick=()=>openSpaceItem(b.dataset.spaceitem));
+}
+function openSpaceItem(key){
+  const space=currentSpace(); if(!space)return;
+  const item=spaceItems(space).find(i=>i.key===key); if(!item)return;
+  const decided=space.decided[key];
+  openSheetHTML(`<span class="pill">${esc(space.name)} · ${esc(item.group)}</span>
+    <h3>${esc(item.title)}</h3>
+    <p>${esc(item.body)}</p>
+    ${item.approval&&!decided?`<h5>Prepared for your approval</h5><p><b>${esc(item.approval)}</b>. Evidence is attached in the real app; nothing executes before your tap, and the decision is audit-logged.</p>
+    <div class="btnrow">
+      <button class="btn black" id="spaceApprove" style="flex:1">Approve</button>
+      <button class="btn white" id="spaceSendBack">Send back</button>
+    </div>`
+    :decided?`<p><b>${decided==="approved"?"✓ Approved":"↩ Sent back"}</b> — logged with the evidence you saw.</p>`
+    :`<p>I’m watching this and will surface it here if it needs you.</p>`}`,
+  ()=>{
+    const decideSpace=verdict=>{
+      space.decided[key]=verdict; saveSpaces(); closeSheet(); renderSpace();
+      if(verdict==="approved") setAvatar("milestone","Milestone reached",2600);
+      toast(verdict==="approved"?"Approved, scheduled and audit-logged.":"Sent back — I’ll rework it and resurface it here.");
+    };
+    const a=$("#spaceApprove"),s=$("#spaceSendBack");
+    if(a)a.onclick=()=>decideSpace("approved");
+    if(s)s.onclick=()=>decideSpace("sentback");
+  });
+}
+
 /* ================= sheets ================= */
 function openSheetHTML(html,bind){
   $("#sheet").innerHTML=`<div class="grab"></div>`+html;
@@ -912,6 +1212,8 @@ function openConnectors(){
 function openSettings(){
   const rows=[
    ["Morning brief · 07:00","Production, change, risk and approvals — before the open. Voice note included.",true],
+   ["Outlook inbox watch","I triage overnight email, draft replies in your voice, and prep today’s meetings. Nothing sends without your approval.",true],
+   ["Microsoft 365 document watch","CAB packs, evidence indexes and decks kept current in Word, Excel and PowerPoint.",true],
    ["Pre-open watch","I check gateway latency, batches and open P1/P2s, and only interrupt if something moves.",true],
    ["Release-window watch","Evidence gaps chased automatically; conditional paths drafted before CAB.",true],
    ["Regulatory deadline watch","HKMA / MAS / DORA evidence and attestations, chased daily until closed.",true],
@@ -945,11 +1247,15 @@ const TOUR=[
  ["ideas","💡","Ideas","Proactive suggestions — pick one, I build it"],
  ["goals","✅","Goals","Tracking + durable goals, briefings, audit trail"],
  ["library","🗂️","Library","Spaces, documents and media I make for you"],
- ["dash","🖥️","Technology Dash","A Space: everything I’m doing, needs-you first"]
+ ["dash","🖥️","Technology Dash","A Space: everything I’m doing, needs-you first"],
+ ["createspace","＋","Create a Space","Name it, pick a template, I build it live"]
 ];
 function renderTour(){
   $("#tour").innerHTML=TOUR.map(t=>`<button data-tour="${t[0]}"><b><i>${t[1]}</i>${t[2]}</b><span>${t[3]}</span></button>`).join("");
-  $$("#tour [data-tour]").forEach(b=>b.onclick=()=>switchView(b.dataset.tour));
+  $$("#tour [data-tour]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.tour==="createspace") openCreateSpace();
+    else switchView(b.dataset.tour);
+  });
 }
 
 /* ================= misc / init ================= */

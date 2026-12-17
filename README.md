@@ -18,9 +18,9 @@ in Muse's own light, cream-and-pastel visual language.
 | **Ideas** | Proactive suggestions (release command centre, on-call rebalance, handover watch) — “Let's do it” builds them |
 | **Goals** | Tracking (incidents, CAB, HKMA evidence, renewals) + durable goals with progress, briefings and an audit trail |
 | **Library** | Files / Media tabs: Spaces, CAB pack, incident timeline, evidence index, diagrams, voice notes |
-| **Spaces** | “Technology Dash” — date, needs-you attention card, All / Needs you / Watching filters, grouped tracked items |
+| **Spaces** | “Technology Dash” plus a working **Create a Space** flow — name it, pick a template (release / cyber / cost / custom), add a brief, watch Ada build it; new Spaces open as live dashboards with needs-you approvals, persist in the sidebar + Library (localStorage), and can be renamed or deleted. Building the release / settlement Ideas creates their Spaces too |
 | **Sidebar** | Tabs, Connectors, Spaces, side chats, search, compose, settings |
-| **Connectors** | ServiceNow, Jira/Confluence, GitHub Enterprise, PagerDuty, Splunk/Datadog, Teams/Outlook, cloud billing & CMDB — entitlement-aware, writes need approval |
+| **Connectors** | **Microsoft Outlook** (connected — overnight inbox triage, draft replies, calendar prep), **Microsoft 365 Office** (connected — Word/Excel/PowerPoint/OneDrive/SharePoint packs and decks), Microsoft Teams, ServiceNow, Jira/Confluence, GitHub Enterprise, PagerDuty, Splunk/Datadog, cloud billing & CMDB — entitlement-aware, writes/sends need approval. Proactive Outlook examples run through Chat, Feed, Goals/Tracking, the Technology Dash (Inbox & calendar) and Library |
 | **Proactivity** | Morning brief, pre-open watch, release-window watch, regulatory and cost watches — scheduled, toggleable, approval-gated |
 | **Memory & persona** | A named agent (Ada) who remembers preferences, teams and risk appetite across chats |
 | **Animated avatar** | Cartoon Ada in professional office dress (navy blazer, white blouse) with Muse-style states: idle (calm breathing), working (typing on her laptop while she researches/builds), milestone (celebrating a finished job) — animated WebP loops in `assets/` |
