@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muse for Technology — Proactive AI Demo</title>
+<meta name="description" content="A mobile-first concept demo of a proactive AI assistant for an investment bank Technology Division. Synthetic data only.">
+<style>
+:root{
+  --bg:#07111f; --bg2:#0b1b30; --ink:#eef4ff; --muted:#9db0c8; --faint:#6f87a5;
+  --card:#101f35; --card2:#14273f; --line:rgba(157,176,200,.18);
+  --teal:#2dd4bf; --blue:#5aa9ff; --gold:#e8c476; --red:#ff6b7a; --amber:#ffb454; --green:#43d68a; --violet:#a78bfa;
+  --radius:22px; --shadow:0 30px 80px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-system,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+body{background:
+  radial-gradient(900px 600px at 12% -10%,rgba(45,212,191,.18),transparent 60%),
+  radial-gradient(900px 700px at 95% 110%,rgba(90,169,255,.16),transparent 60%),
+  linear-gradient(160deg,#07111f,#0a1830 55%,#07111f)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--teal)}
+.layout{max-width:1180px;margin:0 auto;min-height:100dvh;display:grid;grid-template-columns:1fr 430px;gap:56px;align-items:center;padding:44px 36px}
+/* ---------- left explainer (desktop) ---------- */
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--teal)}
+h1{font-size:clamp(38px,4.6vw,58px);line-height:1.04;letter-spacing:-.03em;margin:18px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:17px;line-height:1.65;max-width:560px;margin:0 0 26px}
+.scenarios{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin-bottom:26px}
+.scenario{text-align:left;padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(16,31,53,.55);transition:.2s}
+.scenario:hover{border-color:rgba(45,212,191,.5);transform:translateY(-1px)}
+.scenario.active{border-color:var(--teal);background:rgba(45,212,191,.09)}
+.scenario b{display:block;font-size:15px;margin-bottom:5px}
+.scenario span{color:var(--muted);font-size:13px;line-height:1.45;display:block}
+.guardrails{max-width:560px;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}
+.guardrails div{display:flex;gap:12px;color:var(--muted);font-size:14px;line-height:1.5}
+.guardrails b{color:var(--ink);font-weight:650}
+.dot{flex:0 0 auto;width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:rgba(45,212,191,.13);color:var(--teal);font-size:12px;margin-top:1px}
+.foot-note{margin-top:24px;color:var(--faint);font-size:12.5px;line-height:1.6;max-width:560px}
+/* ---------- phone ---------- */
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:min(412px,100vw);height:min(880px,calc(100dvh - 40px));min-height:640px;background:linear-gradient(180deg,#0c1c33,#081426 40%);border:1px solid rgba(255,255,255,.14);border-radius:48px;box-shadow:var(--shadow),inset 0 0 0 8px #050b16;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:112px;height:26px;background:#050b16;border-radius:20px;z-index:30}
+.statusbar{display:flex;justify-content:space-between;padding:14px 28px 4px;font-size:13px;font-weight:650;color:#dbe7f7;z-index:20}
+.statusbar .icons{letter-spacing:2px;font-size:11px}
+.appbar{display:flex;align-items:center;gap:12px;padding:12px 18px 10px}
+.avatar{width:42px;height:42px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:800;font-size:17px;color:#06231f;background:conic-gradient(from 210deg,var(--teal),var(--blue),var(--violet),var(--teal));position:relative}
+.avatar::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid #0c1c33}
+.appbar .who{flex:1;min-width:0}
+.appbar .who b{font-size:17px;display:block;letter-spacing:-.01em}
+.appbar .who span{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:rgba(255,255,255,.04);position:relative;font-size:17px}
+.badge{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.classification{margin:2px 18px 0;padding:7px 12px;border-radius:10px;background:rgba(232,196,118,.1);border:1px solid rgba(232,196,118,.28);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center}
+.view{flex:1;overflow-y:auto;padding:16px 18px 110px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view[hidden]{display:none}
+.hero{border-radius:26px;padding:20px;background:linear-gradient(145deg,rgba(45,212,191,.2),rgba(90,169,255,.12) 55%,rgba(167,139,250,.14));border:1px solid rgba(45,212,191,.3);margin-bottom:16px}
+.hero .kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);font-weight:800}
+.hero h2{margin:8px 0 8px;font-size:23px;line-height:1.22;letter-spacing:-.02em}
+.hero p{margin:0;color:#c6d6ea;font-size:14px;line-height:1.55}
+.hero-stats{display:flex;gap:10px;margin-top:16px}
+.hero-stats div{flex:1;background:rgba(5,15,28,.45);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px}
+.hero-stats b{font-size:18px;display:block}
+.hero-stats span{font-size:11px;color:var(--muted);line-height:1.3;display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:650;background:rgba(255,255,255,.03)}
+.chip.active{background:var(--ink);color:#0a1830;border-color:var(--ink)}
+.section-title{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 12px}
+.section-title h3{margin:0;font-size:16px}
+.section-title span{color:var(--faint);font-size:12px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:13px;text-align:left;width:100%;display:block;transition:.18s}
+.card:hover{border-color:rgba(90,169,255,.45)}
+.card-top{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.pill{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.pill.red{background:rgba(255,107,122,.15);color:#ff97a3}.pill.amber{background:rgba(255,180,84,.15);color:var(--amber)}
+.pill.teal{background:rgba(45,212,191,.14);color:var(--teal)}.pill.blue{background:rgba(90,169,255,.15);color:#93c4ff}
+.pill.violet{background:rgba(167,139,250,.16);color:#c4b0ff}.pill.green{background:rgba(67,214,138,.14);color:var(--green)}
+.card-top time{margin-left:auto;color:var(--faint);font-size:12px}
+.card h4{margin:0 0 7px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.58}
+.evidence{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.evidence span{font-size:11.5px;color:#b9cbe2;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);padding:6px 9px;border-radius:9px}
+.card-actions{display:flex;gap:9px;margin-top:15px}
+.btn{flex:1;padding:12px 10px;border-radius:14px;font-weight:750;font-size:14px;text-align:center}
+.btn.primary{background:linear-gradient(90deg,var(--teal),#25b8a6);color:#04231e}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.04)}
+.btn.danger-ghost{border:1px solid rgba(255,107,122,.4);color:#ff97a3}
+.btn:disabled{opacity:.55;cursor:default}
+.done-note{margin-top:13px;padding:11px 13px;border-radius:13px;background:rgba(67,214,138,.1);border:1px solid rgba(67,214,138,.3);color:#8fe6b8;font-size:13px;line-height:1.5}
+/* chat */
+.chat-log{display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:13px 15px;border-radius:20px;font-size:14.5px;line-height:1.58}
+.msg.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:7px}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#147d70,#0f5f6e);border-bottom-right-radius:7px}
+.msg small{display:block;margin-top:9px;color:var(--faint);font-size:11.5px;line-height:1.5}
+.msg ul{margin:8px 0 2px;padding-left:18px}.msg li{margin:4px 0}
+.typing{display:inline-flex;gap:5px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.suggestions{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.suggestion{text-align:left;padding:13px 15px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:14px;color:#d7e4f5}
+.suggestion:hover{border-color:rgba(45,212,191,.5)}
+.composer[hidden]{display:none}
+.composer{position:absolute;left:14px;right:14px;bottom:86px;display:flex;gap:9px;align-items:center;background:rgba(13,28,48,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 18px;z-index:15}
+.composer input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px}
+.composer input::placeholder{color:var(--faint)}
+.send{width:42px;height:42px;border-radius:50%;background:var(--teal);color:#04231e;font-size:18px;font-weight:900;flex:0 0 auto}
+/* ops */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:15px}
+.kpi span{color:var(--muted);font-size:12px;display:block;line-height:1.4}
+.kpi b{font-size:24px;display:block;margin:5px 0 3px;letter-spacing:-.02em}
+.kpi em{font-style:normal;font-size:12px}.up{color:var(--green)}.down{color:var(--red)}.warn{color:var(--amber)}
+.service{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 15px;margin-bottom:10px;width:100%;text-align:left}
+.health{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+.service div{flex:1;min-width:0}.service b{font-size:14.5px;display:block}
+.service span{color:var(--muted);font-size:12.5px;display:block;margin-top:2px;line-height:1.45}
+.service strong{font-size:13px;text-align:right}
+.spark{width:100%;height:74px;display:block;margin-top:8px}
+/* bottom nav */
+.bottomnav{position:absolute;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:rgba(7,17,31,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.navbtn{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--faint);font-size:11.5px;font-weight:700;padding:6px 0;border-radius:14px;position:relative}
+.navbtn .ico{font-size:20px;line-height:1}
+.navbtn.active{color:var(--teal)}
+.navbtn .badge{top:0;right:calc(50% - 24px)}
+/* sheet + toast */
+.scrim{position:absolute;inset:0;background:rgba(2,7,15,.66);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:.22s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:41;background:#0e2038;border-top:1px solid rgba(255,255,255,.16);border-radius:30px 30px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom));max-height:86%;overflow-y:auto;transform:translateY(105%);transition:.28s cubic-bezier(.3,.9,.3,1);scrollbar-width:none}
+.sheet.open{transform:none}
+.sheet::-webkit-scrollbar{display:none}
+.grab{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 16px}
+.sheet h3{margin:6px 0 9px;font-size:21px;line-height:1.3;letter-spacing:-.02em}
+.sheet p{color:var(--muted);line-height:1.62;font-size:14.5px}
+.sheet h5{margin:20px 0 9px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+.timeline{display:grid;gap:0}
+.timeline div{display:grid;grid-template-columns:58px 16px 1fr;gap:9px;padding:8px 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.timeline time{color:var(--faint);font-variant-numeric:tabular-nums}
+.timeline i{width:9px;height:9px;border-radius:50%;background:var(--teal);margin-top:6px;box-shadow:0 0 0 4px rgba(45,212,191,.14)}
+.checklist{display:grid;gap:9px}
+.checklist div{display:flex;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:12px 13px;border-radius:14px;font-size:13.8px;line-height:1.5;color:#d7e4f5}
+.toast{position:absolute;left:18px;right:18px;bottom:158px;z-index:50;background:#e9fff8;color:#07362d;border-radius:17px;padding:14px 16px;font-size:14px;font-weight:650;line-height:1.5;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:none}
+.empty{border:1px dashed rgba(157,176,200,.35);border-radius:20px;padding:26px 20px;text-align:center;color:var(--muted);line-height:1.6;font-size:14px}
+.empty b{color:var(--ink);display:block;font-size:16px;margin-bottom:5px}
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr;padding:0;gap:0}
+  .explainer{display:none}
+  .phone{width:100vw;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}
+  .notch{display:none}
+}
+</style>
+</head>
+<body>
+<main class="layout">
+  <section class="explainer" aria-label="About this demo">
+    <span class="eyebrow">Concept demo · Synthetic data</span>
+    <h1>A proactive AI that works the <em>Technology Division</em> before you ask.</h1>
+    <p class="lede">Muse, reimagined for an investment bank: it watches production, change, risk and cost signals overnight, prepares the work, and brings you only the decisions that need a human. Pick a scenario — the phone updates live.</p>
+    <div class="scenarios" id="scenarios"></div>
+    <div class="guardrails">
+      <div><span class="dot">✓</span><span><b>Human in the loop.</b> Nothing touches production, clients or regulators without an explicit approval — every action is prepared, never silently executed.</span></div>
+      <div><span class="dot">▣</span><span><b>Evidence first.</b> Each card carries its sources, timeline and confidence, so a manager can verify in seconds, not chase five systems.</span></div>
+      <div><span class="dot">⬢</span><span><b>Bank-grade controls.</b> Data classification, entitlement-aware retrieval, full audit trail, and retention aligned to HKMA / MAS / DORA expectations.</span></div>
+    </div>
+    <p class="foot-note">Unofficial concept demo inspired by muse.ai, adapted for internal Technology Division use cases. All services, incidents, people and figures are fictional. No real bank data is used or collected.</p>
+  </section>
+
+  <section class="phone-wrap">
+    <div class="phone" role="application" aria-label="Muse for Technology mobile demo">
+      <div class="notch"></div>
+      <div class="statusbar"><span id="clock">08:02</span><span class="icons">5G ▂▄▆ ▰</span></div>
+      <header class="appbar">
+        <div class="avatar" aria-hidden="true">M</div>
+        <div class="who"><b>Muse</b><span id="presence">Technology Division · watching 142 services</span></div>
+        <button class="iconbtn" id="bell" aria-label="Notifications">🔔<span class="badge" id="bellBadge">3</span></button>
+      </header>
+      <div class="classification">INTERNAL · SYNTHETIC DEMO DATA</div>
+
+      <!-- TODAY -->
+      <section class="view" id="view-today">
+        <div class="hero">
+          <span class="kicker" id="heroKicker">Morning brief · APAC</span>
+          <h2 id="heroTitle">Good morning. Markets open in 58 minutes — two things need you.</h2>
+          <p id="heroText">I checked overnight batches, open incidents, today’s changes and your approvals. Everything else is already handled or scheduled.</p>
+          <div class="hero-stats">
+            <div><b id="statHandled">17</b><span>handled for you</span></div>
+            <div><b id="statDecisions">3</b><span>decisions waiting</span></div>
+            <div><b id="statRisk">1</b><span>elevated risk</span></div>
+          </div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="section-title"><h3>Proactive feed</h3><span id="feedMeta">Updated just now</span></div>
+        <div id="feed"></div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="view" id="view-chat" hidden>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="suggestions" id="suggestions"></div>
+      </section>
+
+      <!-- OPS -->
+      <section class="view" id="view-ops" hidden>
+        <div class="section-title"><h3>Production at a glance</h3><span>APAC · live (simulated)</span></div>
+        <div class="kpis">
+          <div class="kpi"><span>Order-path success (1h)</span><b>99.94%</b><em class="up">▲ within SLO</em></div>
+          <div class="kpi"><span>p99 FIX latency, HK</span><b>84ms</b><em class="warn">▲ from 41ms baseline</em></div>
+          <div class="kpi"><span>Open P1 / P2 incidents</span><b>0 / 2</b><em class="up">P1 auto-mitigated 06:41</em></div>
+          <div class="kpi"><span>Error budget remaining</span><b>63%</b><em class="up">healthy for release</em></div>
+        </div>
+        <div class="card" style="cursor:default">
+          <div class="card-top"><span class="pill amber">Watching</span><time>last 6 hours</time></div>
+          <h4>HK equities gateway latency</h4>
+          <p>Latency stepped up after the 05:30 config push, then recovered after traffic shifted to the secondary gateway. I’m keeping the incident open until the open bell proves it.</p>
+          <svg class="spark" viewBox="0 0 340 74" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb454" stop-opacity=".45"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0,58 L40,56 L80,57 L115,52 L140,18 L165,10 L190,26 L215,44 L250,50 L290,53 L340,54 L340,74 L0,74 Z" fill="url(#g)"/>
+            <path d="M0,58 L40,56 L80,57 L115,52 L140,18 L165,10 L190,26 L215,44 L250,50 L290,53 L340,54" fill="none" stroke="#ffb454" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="section-title"><h3>Key services</h3><span>tap for detail</span></div>
+        <div id="services"></div>
+      </section>
+
+      <!-- APPROVALS -->
+      <section class="view" id="view-approvals" hidden>
+        <div class="section-title"><h3>Waiting on you</h3><span id="approvalMeta"></span></div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:0 2px 16px">I prepare everything up to the point of commitment. Approving here is the commitment — it is logged with the evidence you saw.</p>
+        <div id="approvals"></div>
+        <div class="section-title" style="margin-top:22px"><h3>Audit trail</h3><span>this session</span></div>
+        <div id="audit"></div>
+      </section>
+
+      <form class="composer" id="composer" hidden>
+        <input id="composerInput" type="text" placeholder="Ask Muse anything…" autocomplete="off" aria-label="Ask Muse">
+        <button class="send" type="submit" aria-label="Send">↑</button>
+      </form>
+
+      <nav class="bottomnav" aria-label="Main">
+        <button class="navbtn active" data-view="today"><span class="ico">✦</span>Today</button>
+        <button class="navbtn" data-view="chat"><span class="ico">💬</span>Chat</button>
+        <button class="navbtn" data-view="ops"><span class="ico">◉</span>Ops</button>
+        <button class="navbtn" data-view="approvals"><span class="ico">✓</span>Approvals<span class="badge" id="navBadge">3</span></button>
+      </nav>
+
+      <div class="scrim" id="scrim"></div>
+      <article class="sheet" id="sheet" aria-hidden="true"></article>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------------- data: synthetic Technology Division scenarios ---------------- */
+const CARDS=[
+ {id:"fix",cat:"Incident",tone:"red",label:"Needs decision",time:"06:52",
+  title:"HK FIX gateway latency spiked after the 05:30 config push — I’ve shifted traffic, rollback is ready",
+  body:"p99 went 41ms → 212ms on the primary gateway. I correlated it to config change CHG-8841, shifted 80% of flow to the secondary, and latency is back to 84ms. Rollback of CHG-8841 is prepared and tested in staging.",
+  evidence:["INC-2026-1187","CHG-8841 correlated","Blast radius: HK equities only","No client rejects"],
+  approval:{action:"Approve rollback of CHG-8841",detail:"Reverts the session-parameter change on the primary gateway. 6-minute window, no client disconnect expected. Incident commander already briefed."},
+  timeline:[["05:30","Config CHG-8841 deployed to primary FIX gateway."],["06:17","p99 latency crosses 150ms alert threshold."],["06:24","I correlated the step-change to CHG-8841 (r = 0.97) and paged the on-call."],["06:41","Traffic shifted to secondary gateway; p99 back under 90ms."],["06:52","Rollback prepared, staging-verified, waiting on your approval."]],
+  prepared:["Rollback runbook executed in staging — 6 min, clean","Client comms draft (no action needed, for awareness)","Incident timeline + evidence pack for the post-incident review"]},
+ {id:"release",cat:"Change",tone:"blue",label:"Release readiness",time:"07:15",
+  title:"Tonight’s release: 14 changes, 13 ready. One lacks rollback evidence",
+  body:"I assembled the CAB pack automatically: test evidence, approvals and rollback plans for all 14 changes. The FX pricing change (CHG-8856) has no rollback rehearsal on record — I’ve asked the owner and drafted a conditional-approval note.",
+  evidence:["14 changes in window","13/14 evidence complete","Freeze exception: none","CAB pack drafted"],
+  approval:{action:"Approve conditional release",detail:"Release proceeds; CHG-8856 ships only if rollback rehearsal evidence lands by 17:00, otherwise it is automatically deferred."},
+  timeline:[["03:00","Change window contents frozen."],["06:30","Evidence collected from CI, test management and approvals."],["07:15","Gap found on CHG-8856; owner pinged with exact missing artefact."]],
+  prepared:["CAB pack (14 changes, evidence-linked)","Conditional-approval wording for CHG-8856","Auto-defer rule if evidence misses the 17:00 cut-off"]},
+ {id:"cve",cat:"Risk & cyber",tone:"amber",label:"Vulnerability",time:"07:40",
+  title:"Critical CVE in a payments library — 6 services affected, patch PRs already drafted",
+  body:"CVE-2026-XXXX (CVSS 9.1) affects the message-parsing library used by 6 payment services. None is internet-facing. I drafted upgrade PRs for all six, ran the regression suites, and sequenced them by exposure.",
+  evidence:["CVSS 9.1","6 services, 0 internet-facing","6 patch PRs drafted","Regression: green"],
+  approval:{action:"Approve expedited patch path",detail:"Skips the standard 5-day soak for the two highest-exposure services; full change record and compensating monitoring attached."},
+  timeline:[["01:12","Vendor advisory received and matched against the SBOM."],["02:05","Blast radius computed: 6 services, none internet-facing."],["05:48","Patch PRs drafted; regression suites green on all six."],["07:40","Expedited-path request prepared for your approval."]],
+  prepared:["6 upgrade PRs with test evidence","Exposure-ranked rollout sequence","Regulator-notification assessment: not required, rationale documented"]},
+ {id:"recon",cat:"Operations",tone:"teal",label:"Handled for you",time:"06:05",
+  title:"Overnight settlement breaks down 38% — and the 12 remaining are explained",
+  body:"Auto-matching cleared 412 of 424 breaks. The 12 left are 9 timing differences that clear today, 2 corporate-action related, and 1 genuine break (HK$ 84,200) now assigned to the settlements lead with full context.",
+  evidence:["412/424 auto-matched","1 genuine break","Assigned with context","No nostro impact"],
+  timeline:[["02:00","Overnight reconciliation run completed."],["02:20","Breaks classified by root cause."],["06:05","Genuine break assigned; summary posted to the ops channel."]],
+  prepared:["Break classification with ageing","Handover note for the settlements lead","Trend chart for the weekly ops review"]},
+ {id:"cost",cat:"Cost",tone:"violet",label:"Money saved",time:"Yesterday",
+  title:"Non-prod cloud spend is 23% over plan — I found HK$ 1.9m/year of idle capacity",
+  body:"38 dev/test environments ran through the last three weekends untouched, and 11 oversized instances can right-size safely. I scheduled weekend shutdowns (owners notified, one-click opt-out) and prepared the right-sizing changes.",
+  evidence:["HK$1.9m/yr identified","38 idle environments","Owners notified","Opt-out respected"],
+  approval:{action:"Approve right-sizing batch",detail:"11 non-prod instances resized over the weekend. No prod impact; savings tracked against the Technology cost plan."},
+  timeline:[["Mon","Spend anomaly detected vs. plan."],["Tue","Idle environments identified; owners notified."],["Wed","Weekend shutdown schedule agreed with 31 of 38 owners."]],
+  prepared:["Weekend shutdown schedule with opt-outs","Right-sizing change records","Savings tracker for the cost-plan review"]},
+ {id:"audit",cat:"Risk & cyber",tone:"amber",label:"Audit evidence",time:"Yesterday",
+  title:"HKMA technology-risk evidence request: 86% assembled, 3 owners still owe artefacts",
+  body:"I mapped the request to existing control evidence and pulled 31 of 36 artefacts automatically. The 5 gaps are assigned to 3 owners with deadlines; two are already drafted from last quarter’s submission and just need attestation.",
+  evidence:["31/36 artefacts pulled","3 owners chased","Deadline: Fri 17:00","Prior submission reused"],
+  timeline:[["Mon 09:00","Evidence request received and decomposed into 36 items."],["Mon 15:30","31 items matched to existing control evidence."],["Tue","Gap owners assigned with draft responses."]],
+  prepared:["Evidence index mapped to the request","Draft attestations for owner review","Escalation note if Friday’s deadline slips"]},
+ {id:"people",cat:"People",tone:"green",label:"Team",time:"Yesterday",
+  title:"On-call load is concentrating: two engineers took 61% of pages this month",
+  body:"Page volume is normal, but distribution isn’t — burnout and key-person risk in the equities platform team. I drafted a rebalanced rota, paired each heavy hitter with a shadow, and flagged two alert rules that page without action.",
+  evidence:["61% of pages, 2 people","2 noisy alerts found","Rota rebalanced (draft)","Shadowing pairs proposed"],
+  timeline:[["1st","Monthly page analysis run."],["—","Concentration and noisy alerts identified."],["—","Draft rota prepared for the team lead."]],
+  prepared:["Rebalanced rota draft","Alert-tuning proposals for the 2 noisy rules","Key-person risk note for the monthly people review"]},
+ {id:"vendor",cat:"Operations",tone:"blue",label:"Vendor",time:"Mon",
+  title:"Market-data vendor renewal in 45 days — usage says you can drop a tier",
+  body:"Entitlement data shows 22% of licensed terminals unused for 90+ days. Renewing at the current tier wastes roughly HK$ 640k/year. I prepared the renegotiation brief and the list of licences safe to reclaim.",
+  evidence:["22% licences unused","≈HK$640k/yr at stake","Renewal in 45 days","Brief prepared"],
+  timeline:[["—","90-day entitlement usage analysed."],["—","Unused licences validated with desk heads."],["—","Renegotiation brief drafted."]],
+  prepared:["Licence reclaim list, desk-validated","Renegotiation brief with walk-away position","Renewal timeline with decision dates"]}
+];
+
+const SCENARIOS={
+ morning:{name:"☀️ Morning brief",desc:"Pre-open: incidents, batches, approvals — in one glance.",
+  kicker:"Morning brief · APAC",title:"Good morning. Markets open in 58 minutes — two things need you.",
+  text:"I checked overnight batches, open incidents, today’s changes and your approvals. Everything else is already handled or scheduled.",
+  stats:[17,3,1],order:["fix","release","recon","cve","cost","audit","people","vendor"]},
+ incident:{name:"🚨 Live incident",desc:"Correlation, mitigation and comms prepared while you’re in the lift.",
+  kicker:"Incident mode · INC-2026-1187",title:"Incident contained. One decision left: the rollback.",
+  text:"Traffic is stable on the secondary gateway and clients saw no rejects. I’m holding the timeline, comms and evidence so you can just decide.",
+  stats:[9,1,1],order:["fix","recon","cve","release","audit","cost","people","vendor"]},
+ release:{name:"🚀 Release day",desc:"CAB pack, evidence gaps and conditional approvals, assembled for you.",
+  kicker:"Release day · Window 22:00",title:"Tonight’s release is 93% ready. I’m chasing the last evidence gap.",
+  text:"Fourteen changes, one missing rollback rehearsal. The conditional path is drafted so CAB doesn’t stall.",
+  stats:[21,2,0],order:["release","cve","fix","audit","cost","recon","people","vendor"]},
+ audit:{name:"🗂️ Audit week",desc:"Evidence mapped, gaps owned, deadlines watched — no spreadsheet archaeology.",
+  kicker:"Audit week · HKMA evidence",title:"Evidence is 86% assembled. Three owners owe artefacts by Friday.",
+  text:"I reused last quarter’s submission where controls are unchanged and drafted the rest for attestation.",
+  stats:[31,3,0],order:["audit","cve","people","vendor","cost","release","recon","fix"]}
+};
+
+const SERVICES=[
+ ["Equities order management","HK / SG / JP · order path","99.98%", "var(--green)"],
+ ["FIX gateway (primary)","HK equities · degraded, traffic shifted","84ms p99","var(--amber)"],
+ ["FX pricing engine","APAC · release candidate tonight","99.95%","var(--green)"],
+ ["Payments hub","6 services in CVE patch scope","99.99%","var(--green)"],
+ ["Settlement & recon","Overnight run complete · 1 genuine break","412/424","var(--teal)"],
+ ["Market data platform","Vendor renewal in 45 days","99.97%","var(--green)"]
+];
+
+const state={filter:"All",scenario:"morning",decided:{},audit:[]};
+const byId=id=>CARDS.find(c=>c.id===id);
+
+/* ---------------- feed ---------------- */
+const FILTERS=["All","Needs decision","Incident","Change","Risk & cyber","Operations","Cost","People"];
+function renderChips(){
+  $("#chips").innerHTML=FILTERS.map(f=>`<button class="chip ${state.filter===f?"active":""}" data-filter="${f}">${f}</button>`).join("");
+  $$("#chips .chip").forEach(b=>b.onclick=()=>{state.filter=b.dataset.filter;renderChips();renderFeed();});
+}
+function cardHTML(c){
+  const decided=state.decided[c.id];
+  const actions=c.approval&&!decided?`
+    <div class="card-actions">
+      <button class="btn primary" data-approve="${c.id}">Review & approve</button>
+      <button class="btn ghost" data-open="${c.id}">Evidence</button>
+    </div>`:"";
+  const done=decided?`<div class="done-note">${decided==="approved"?"✓ Approved by you — execution scheduled and logged with this evidence.":"↩ Sent back — I’ve noted your decision and will rework it."}</div>`:"";
+  return `<article class="card" data-card="${c.id}">
+    <div class="card-top"><span class="pill ${c.tone}">${c.label}</span><span class="pill" style="background:rgba(255,255,255,.06);color:var(--muted)">${c.cat}</span><time>${c.time}</time></div>
+    <h4>${c.title}</h4><p>${c.body}</p>
+    <div class="evidence">${c.evidence.map(e=>`<span>${e}</span>`).join("")}</div>
+    ${actions}${done}</article>`;
+}
+function visibleCards(){
+  let list=SCENARIOS[state.scenario].order.map(byId);
+  if(state.filter==="Needs decision") list=list.filter(c=>c.approval&&!state.decided[c.id]);
+  else if(state.filter!=="All") list=list.filter(c=>c.cat===state.filter);
+  return list;
+}
+function renderFeed(){
+  const list=visibleCards();
+  $("#feed").innerHTML=list.length?list.map(cardHTML).join("")
+    :`<div class="empty"><b>Nothing here — good.</b>No ${state.filter.toLowerCase()} items need you right now. I’ll surface them here the moment that changes.</div>`;
+  bindCardButtons($("#feed"));
+}
+function bindCardButtons(root){
+  root.querySelectorAll("[data-open]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.open);});
+  root.querySelectorAll("[data-approve]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.approve,true);});
+  root.querySelectorAll("[data-card]").forEach(el=>el.onclick=()=>openSheet(el.dataset.card));
+}
+
+/* ---------------- sheet / decisions ---------------- */
+function openSheet(id,focusApproval=false){
+  const c=byId(id), decided=state.decided[id];
+  $("#sheet").innerHTML=`
+    <div class="grab"></div>
+    <span class="pill ${c.tone}">${c.label}</span> <span class="pill" style="background:rgba(255,255,255,.06);color:var(--muted)">${c.cat}</span>
+    <h3>${c.title}</h3><p>${c.body}</p>
+    <h5>What I’ve already prepared</h5>
+    <div class="checklist">${c.prepared.map(p=>`<div><span style="color:var(--teal)">✓</span><span>${p}</span></div>`).join("")}</div>
+    <h5>Timeline & evidence</h5>
+    <div class="timeline">${c.timeline.map(t=>`<div><time>${t[0]}</time><i></i><span>${t[1]}</span></div>`).join("")}</div>
+    <div class="evidence" style="margin-top:14px">${c.evidence.map(e=>`<span>${e}</span>`).join("")}</div>
+    ${c.approval&&!decided?`
+      <h5>Your decision</h5><p>${c.approval.detail}</p>
+      <div class="card-actions">
+        <button class="btn primary" id="sheetApprove">${c.approval.action}</button>
+      </div>
+      <div class="card-actions">
+        <button class="btn danger-ghost" id="sheetReject">Send back</button>
+        <button class="btn ghost" id="sheetAsk">Ask Muse first</button>
+      </div>
+      <p style="font-size:12px;color:var(--faint)">Approving is logged with the evidence above, your identity and timestamp. Nothing executes before this tap.</p>`
+    :decided?`<div class="done-note">${decided==="approved"?"✓ You approved this. Execution is scheduled and tracked in Approvals → Audit trail.":"↩ You sent this back. I’m reworking it and will resurface it here."}</div>`
+    :`<div class="card-actions"><button class="btn ghost" id="sheetAsk">Ask Muse about this</button></div>`}
+  `;
+  $("#sheet").classList.add("open");$("#scrim").classList.add("open");$("#sheet").setAttribute("aria-hidden","false");
+  const ap=$("#sheetApprove"); if(ap) ap.onclick=()=>decide(id,"approved");
+  const rj=$("#sheetReject"); if(rj) rj.onclick=()=>decide(id,"rejected");
+  const ask=$("#sheetAsk"); if(ask) ask.onclick=()=>{closeSheet();switchView("chat");askMuse("Tell me more about: "+c.title.split("—")[0].trim());};
+  if(focusApproval&&ap) setTimeout(()=>ap.scrollIntoView({behavior:"smooth",block:"center"}),320);
+}
+function closeSheet(){$("#sheet").classList.remove("open");$("#scrim").classList.remove("open");$("#sheet").setAttribute("aria-hidden","true");}
+$("#scrim").onclick=closeSheet;
+
+function decide(id,verdict){
+  const c=byId(id); state.decided[id]=verdict;
+  const time=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  state.audit.unshift({time,text:`${verdict==="approved"?"✓ Approved":"↩ Sent back"} — ${c.approval?c.approval.action:c.title}`});
+  closeSheet(); renderFeed(); renderApprovals(); updateBadges();
+  toast(verdict==="approved"
+    ?`Approved. I’ve scheduled it, notified the owners, and logged your decision with the evidence.`
+    :`Sent back. I’ll rework it and resurface it in your feed — no need to chase.`);
+}
+function pendingApprovals(){return CARDS.filter(c=>c.approval&&!state.decided[c.id]);}
+function updateBadges(){
+  const n=pendingApprovals().length;
+  ["#bellBadge","#navBadge"].forEach(s=>{const el=$(s);el.textContent=n;el.style.display=n?"grid":"none";});
+  $("#statDecisions").textContent=n;
+}
+function renderApprovals(){
+  const list=pendingApprovals();
+  $("#approvalMeta").textContent=list.length?`${list.length} waiting`:"all clear";
+  $("#approvals").innerHTML=list.length?list.map(cardHTML).join("")
+    :`<div class="empty"><b>Inbox zero. 🎉</b>Every prepared decision has been made. I’ll bring the next one here with its evidence attached.</div>`;
+  bindCardButtons($("#approvals"));
+  $("#audit").innerHTML=state.audit.length
+    ?state.audit.map(a=>`<div class="service" style="cursor:default"><span class="health" style="background:var(--teal)"></span><div><b style="font-weight:600">${a.text}</b><span>${a.time} · logged with evidence snapshot</span></div></div>`).join("")
+    :`<div class="empty">No decisions yet this session.<br>Approvals you make will appear here, timestamped.</div>`;
+}
+
+/* ---------------- scenarios ---------------- */
+function renderScenarios(){
+  $("#scenarios").innerHTML=Object.entries(SCENARIOS).map(([k,s])=>
+    `<button class="scenario ${state.scenario===k?"active":""}" data-scenario="${k}"><b>${s.name}</b><span>${s.desc}</span></button>`).join("");
+  $$("#scenarios .scenario").forEach(b=>b.onclick=()=>setScenario(b.dataset.scenario));
+}
+function setScenario(key){
+  state.scenario=key; const s=SCENARIOS[key];
+  $("#heroKicker").textContent=s.kicker; $("#heroTitle").textContent=s.title; $("#heroText").textContent=s.text;
+  $("#statHandled").textContent=s.stats[0]; $("#statRisk").textContent=s.stats[2];
+  $("#presence").textContent="Technology Division · "+s.kicker.toLowerCase();
+  renderScenarios(); renderFeed(); updateBadges();
+  toast(`Scenario: ${s.name.replace(/^\S+\s/,"")} — feed re-prioritised around what matters now.`);
+}
+
+/* ---------------- ops ---------------- */
+function renderServices(){
+  $("#services").innerHTML=SERVICES.map(s=>`
+    <button class="service" data-service="${s[0]}">
+      <span class="health" style="background:${s[3]}"></span>
+      <div><b>${s[0]}</b><span>${s[1]}</span></div><strong>${s[2]}</strong>
+    </button>`).join("");
+  $$("#services .service").forEach(b=>b.onclick=()=>{
+    switchView("chat"); askMuse("How is "+b.dataset.service+" doing?");
+  });
+}
+
+/* ---------------- chat ---------------- */
+const SUGGESTIONS=[
+ "What needs my decision before market open?",
+ "Summarise the FIX gateway incident for the CIO",
+ "Are we ready for tonight’s release?",
+ "Where can Technology save money this quarter?",
+ "Draft the HKMA evidence status update"
+];
+function addMsg(text,who="ai",note=""){
+  const el=document.createElement("div"); el.className="msg "+who; el.innerHTML=text+(note?`<small>${note}</small>`:"");
+  $("#chatLog").appendChild(el); el.scrollIntoView({behavior:"smooth",block:"end"}); return el;
+}
+function replyFor(q){
+  const s=q.toLowerCase();
+  if(/fix|gateway|incident|latency/.test(s)) return {
+    t:`<b>INC-2026-1187 — contained.</b><ul><li>Root cause: config CHG-8841 at 05:30; p99 41ms → 212ms.</li><li>Mitigation: 80% of HK flow shifted to the secondary gateway at 06:41; p99 now 84ms.</li><li>Impact: no client rejects, no missed fills.</li><li>Next: rollback prepared and staging-verified — it just needs your approval in the feed.</li></ul>`,
+    n:"Sources: incident record, gateway telemetry, change log · confidence high"};
+  if(/release|cab|tonight|change/.test(s)) return {
+    t:`Tonight’s window has <b>14 changes; 13 are fully evidenced</b>. The FX pricing change (CHG-8856) lacks rollback rehearsal evidence. I’ve drafted a conditional approval: it ships only if evidence lands by 17:00, otherwise it auto-defers — so CAB doesn’t need to reconvene.`,
+    n:"Sources: change calendar, CI evidence, CAB pack draft"};
+  if(/decision|approve|waiting|market open|morning|need/.test(s)){
+    const p=pendingApprovals();
+    return {t:p.length?`You have <b>${p.length} decision${p.length>1?"s":""}</b> waiting, in priority order:<ul>${p.map(c=>`<li>${c.approval.action}</li>`).join("")}</ul>Each is prepared with evidence — tap Approvals and you’re done in under a minute.`
+      :`Nothing is waiting on you. Every prepared decision has been made, and production is stable into the open.`,
+      n:"Checked just now across incidents, change, risk and cost queues"};
+  }
+  if(/save|money|cost|cloud|vendor|licence|license/.test(s)) return {
+    t:`Two prepared savings, no service impact:<ul><li><b>HK$1.9m/yr</b> — idle non-prod cloud capacity and right-sizing (approval waiting).</li><li><b>≈HK$640k/yr</b> — market-data licences unused for 90+ days, ahead of the renewal in 45 days.</li></ul>I can put both into the cost-plan review pack if you’d like.`,
+    n:"Sources: cloud billing, entitlement usage (90 days)"};
+  if(/hkma|audit|evidence|regulat/.test(s)) return {
+    t:`Draft status update:<br><br>“Technology-risk evidence submission is <b>86% complete (31/36 artefacts)</b>. Remaining items are owned by three teams with a Friday 17:00 deadline; two require attestation only, reusing last quarter’s approved evidence where controls are unchanged. No extension is anticipated.”<br><br>Want me to send this to the regulatory liaison, or hold it for your review?`,
+    n:"Draft only — nothing sent. Sources: evidence index, owner tracker"};
+  if(/recon|settlement|break/.test(s)) return {
+    t:`Overnight reconciliation auto-matched <b>412 of 424 breaks</b>. Of the 12 remaining, 11 are timing or corporate-action items that clear today. One genuine break (HK$84,200) is assigned to the settlements lead with full context. No nostro impact.`,
+    n:"Source: overnight recon run, 02:00"};
+  if(/cve|vulnerab|patch|security|cyber/.test(s)) return {
+    t:`The critical CVE (CVSS 9.1) touches <b>6 payment services, none internet-facing</b>. Patch PRs for all six are drafted with green regression suites. The expedited path for the two highest-exposure services is waiting on your approval.`,
+    n:"Sources: vendor advisory, SBOM, CI results"};
+  if(/on.?call|rota|people|burnout|page/.test(s)) return {
+    t:`Page volume is normal, but <b>two engineers took 61% of pages</b> this month in equities platform. I drafted a rebalanced rota with shadowing pairs, and flagged two alert rules that page without any action being taken.`,
+    n:"Source: paging platform, trailing 30 days"};
+  if(/how is|doing|health|status/.test(s)) return {
+    t:`Overall production is <b>stable</b>: order-path success 99.94% in the last hour, zero P1s open, error budget 63% remaining. The one watch item is HK FIX gateway latency (84ms p99 vs 41ms baseline) until the rollback is approved and the open bell proves it.`,
+    n:"Simulated telemetry for this demo"};
+  return {t:`Here’s what I can see right now: production is stable into the open, <b>${pendingApprovals().length} decision(s)</b> are prepared for you, and the HK FIX rollback is the highest-value tap. Ask me about the incident, tonight’s release, cost savings, or the HKMA evidence pack — or tap a suggestion below.`,
+    n:"Demo assistant · answers are simulated from the synthetic feed"};
+}
+function askMuse(q){
+  addMsg(q.replace(/</g,"&lt;"),"me");
+  const typing=addMsg(`<span class="typing"><i></i><i></i><i></i></span>`,"ai");
+  setTimeout(()=>{const r=replyFor(q);typing.innerHTML=r.t+(r.n?`<small>${r.n}</small>`:"");typing.scrollIntoView({behavior:"smooth",block:"end"});},750+Math.random()*450);
+}
+function renderChat(){
+  $("#chatLog").innerHTML="";
+  addMsg(`Morning. I’ve been watching production, change and risk queues overnight — the feed has what matters, and <b>${pendingApprovals().length} decisions</b> are prepared for you. Ask me anything, or start here:`);
+  $("#suggestions").innerHTML=SUGGESTIONS.map(s=>`<button class="suggestion">${s}</button>`).join("");
+  $$("#suggestions .suggestion").forEach(b=>b.onclick=()=>askMuse(b.textContent));
+}
+$("#composer").onsubmit=e=>{
+  e.preventDefault(); const v=$("#composerInput").value.trim(); if(!v)return;
+  $("#composerInput").value=""; askMuse(v);
+};
+
+/* ---------------- navigation / misc ---------------- */
+function switchView(name){
+  ["today","chat","ops","approvals"].forEach(v=>$("#view-"+v).hidden=v!==name);
+  $$(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  $("#composer").hidden=name!=="chat";
+}
+$$(".navbtn").forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+$("#bell").onclick=()=>{
+  const n=pendingApprovals().length;
+  toast(n?`🔔 ${n} decision${n>1?"s":""} waiting — highest priority: ${pendingApprovals()[0].approval.action}.`:"🔔 All clear. Nothing needs you right now.");
+  if(n) switchView("approvals");
+};
+let toastTimer;
+function toast(text){
+  const t=$("#toast"); t.textContent=text; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),4200);
+}
+function tickClock(){$("#clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false});}
+tickClock(); setInterval(tickClock,30000);
+
+/* ---------------- init ---------------- */
+renderScenarios(); renderChips(); renderFeed(); renderServices(); renderApprovals(); renderChat(); updateBadges();
+</script>
+</body>
+</html>
