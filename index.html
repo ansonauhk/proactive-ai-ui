@@ -90,6 +90,16 @@ body[data-avatar="milestone"] .namepill .state-dot{display:block;background:var(
 .approval-card .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a7a2e}
 .approval-card h4{margin:8px 0 7px;font-size:17px;line-height:1.4}
 .approval-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.58}
+.email-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 8px 26px rgba(60,55,35,.07)}
+.email-card .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#315f9e}
+.email-meta{margin:12px 0;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.email-meta b{color:var(--ink)}
+.email-body{white-space:pre-line;color:#3d3f38;font-size:14.5px;line-height:1.62}
+.email-attach{display:inline-flex;gap:7px;align-items:center;margin-top:13px;background:var(--blue-soft);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700}
+.email-status{margin-top:13px;font-size:13px;font-weight:750}
+.email-status.sent{color:var(--green)}
+.email-status.back{color:#b3261e}
+.email-edit{width:100%;min-height:150px;border:1px solid var(--line);border-radius:16px;padding:13px 15px;font:inherit;font-size:14.5px;line-height:1.6;background:var(--paper);color:var(--ink);resize:vertical}
 .btnrow{display:flex;gap:9px;margin-top:15px}
 .btn{flex:1;padding:13px 10px;border-radius:999px;font-weight:750;font-size:14.5px;text-align:center}
 .btn.black{background:var(--ink);color:#fff}
@@ -638,6 +648,8 @@ function renderChat(){
   $("#chatLog").appendChild(vn);
   wireVoiceNote();
   approvalCardInChat("fix");
+  addMsg(`One more thing from Outlook: I drafted <b>3 replies</b> overnight. Here’s the first — read it, edit it if you like, and approve before anything sends. The other two are right below it.`);
+  draftEmailsInChat();
   const opts=document.createElement("div"); opts.className="options";
   opts.innerHTML=[["Review all "+pending().length+" decisions","What needs my decision before market open?"],
     ["Summarise the incident for the CIO","Summarise the FIX gateway incident for the CIO"],
@@ -696,6 +708,106 @@ function approvalCardInChat(id){
   el.querySelectorAll("[data-decide]").forEach(b=>b.onclick=()=>decide(id,b.dataset.decide));
   el.querySelector("[data-evidence]").onclick=()=>openItem(id);
 }
+/* ================= outlook draft emails in chat ================= */
+const DRAFT_EMAILS=[
+ {id:"cab",to:"Sarah Lim — CAB Chair",cc:"Release Management",subject:"Re: Tonight’s release — CHG-8856 conditional approval",
+  attachment:"CAB-pack-2026-12-17.docx",
+  body:`Hi Sarah,
+
+Tonight’s window is ready with one exception: CHG-8856 (FX pricing) still lacks rollback rehearsal evidence.
+
+I propose conditional approval — the change ships only if the evidence lands by 17:00, otherwise it auto-defers to Thursday. The other 13 changes are fully evidenced in the attached CAB pack.
+
+Happy to walk through it at the 16:00 CAB.
+
+Thanks,
+Anson`},
+ {id:"vendor",to:"Daniel Koh — Market Data Vendor",cc:"Procurement",subject:"Re: Renewal — let’s book 30 minutes this week",
+  attachment:"Renewal-brief-summary.pdf",
+  body:`Hi Daniel,
+
+Thanks for the note on Friday’s tier deadline. Before we lock anything in, I’d like 30 minutes this week to walk through our actual entitlement usage and the options for the next term.
+
+Thursday or Friday morning HKT both work for me — please send an invite for whichever suits you.
+
+Best,
+Anson`},
+ {id:"risk",to:"Mei Chan — Technology Risk",cc:"APAC Technology Risk",subject:"HKMA evidence request — timeline to Friday 17:00",
+  attachment:"HKMA-evidence-index.xlsx",
+  body:`Hi Mei,
+
+Quick update on the HKMA evidence request: 31 of 36 artefacts are assembled and indexed in the attached workbook. The remaining five have named owners and deadlines, and we expect to close by Friday 17:00.
+
+I’ll flag immediately if any item slips.
+
+Thanks,
+Anson`}
+];
+state.emailState=state.emailState||{};
+function renderDraftEmail(d){
+  const st=state.emailState[d.id]||{};
+  const el=document.createElement("div");
+  el.className="email-card"; el.id="draft-email-"+d.id;
+  const status=st.status==="sent"
+    ?`<div class="email-status sent">✓ Sent via Outlook · ${esc(st.time||"")} · logged in audit trail</div>`
+    :st.status==="back"
+    ?`<div class="email-status back">↩ Sent back — Ada will rework this draft. Nothing was sent.</div>
+      <div class="btnrow"><button class="btn white" data-email-reopen>Reopen draft</button></div>`
+    :`<div class="btnrow">
+        <button class="btn black" data-email-send style="flex:1.4">Approve &amp; send</button>
+        <button class="btn white" data-email-edit>Edit</button>
+        <button class="btn white" data-email-back>Send back</button>
+      </div>
+      <p style="font-size:12px;color:var(--faint);margin-top:12px">Draft only — nothing sends from Outlook before your tap.</p>`;
+  el.innerHTML=`<span class="k">📧 Outlook draft · approve before send</span>
+    <div class="email-meta"><b>To:</b> ${esc(d.to)}<br><b>Cc:</b> ${esc(d.cc)}<br><b>Subject:</b> ${esc(d.subject)}</div>
+    <div class="email-body">${esc(st.body||d.body)}</div>
+    <span class="email-attach">📎 ${esc(d.attachment)}</span>
+    ${status}`;
+  const refresh=()=>{const old=$("#draft-email-"+d.id); if(old) old.replaceWith(renderDraftEmail(d));};
+  const sendBtn=el.querySelector("[data-email-send]");
+  if(sendBtn) sendBtn.onclick=()=>{
+    sendBtn.disabled=true; sendBtn.textContent="Sending via Outlook…";
+    const done=avatarWorking("Sending via Outlook…");
+    setTimeout(()=>{
+      state.emailState[d.id]={status:"sent",body:st.body||d.body,
+        time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})};
+      state.audit.unshift({time:state.emailState[d.id].time,
+        text:"✓ Approved & sent Outlook draft — "+d.subject});
+      if(DRAFT_EMAILS.every(x=>(state.emailState[x.id]||{}).status==="sent")){
+        state.decided.inbox="approved"; renderDash(); renderGoals(); renderNav();
+      }
+      refresh(); done("Email sent!");
+      toast("Sent to "+d.to.split(" — ")[0]+" via Outlook, exactly as approved.");
+    },950);
+  };
+  const editBtn=el.querySelector("[data-email-edit]");
+  if(editBtn) editBtn.onclick=()=>{
+    const bodyEl=el.querySelector(".email-body");
+    bodyEl.innerHTML=`<textarea class="email-edit" aria-label="Edit draft email">${esc(st.body||d.body)}</textarea>
+      <div class="btnrow"><button class="btn black" data-email-save style="flex:1">Save draft</button>
+      <button class="btn white" data-email-cancel>Cancel</button></div>`;
+    el.querySelector("[data-email-save]").onclick=()=>{
+      state.emailState[d.id]={status:"draft",body:el.querySelector(".email-edit").value};
+      refresh(); toast("Draft updated — still not sent. Approve when you’re happy.");
+    };
+    el.querySelector("[data-email-cancel]").onclick=refresh;
+  };
+  const backBtn=el.querySelector("[data-email-back]");
+  if(backBtn) backBtn.onclick=()=>{
+    state.emailState[d.id]={status:"back",body:st.body||d.body};
+    refresh(); toast("Sent back. I’ll rework it — nothing was sent from Outlook.");
+  };
+  const reopen=el.querySelector("[data-email-reopen]");
+  if(reopen) reopen.onclick=()=>{
+    state.emailState[d.id]={status:"draft",body:st.body||d.body};
+    refresh();
+  };
+  return el;
+}
+function draftEmailsInChat(){
+  DRAFT_EMAILS.forEach(d=>$("#chatLog").appendChild(renderDraftEmail(d)));
+}
 function replyFor(q){
   const s=q.toLowerCase();
   if(/side chat/.test(s)) return {t:`Opened. This side chat has its own context and memory scope — the war-room detail stays here, and only decisions flow back to the main chat and your Goals. What do you want to dig into first?`};
@@ -718,7 +830,7 @@ function replyFor(q){
     t:`HKMA evidence is <b>86% assembled (31/36)</b>; three owners owe artefacts by Friday 17:00 and I’m chasing them daily. Draft status update is ready — say the word and I’ll show it for approval before anything is sent.`,
     n:"Sources: evidence index (Library), owner tracker"};
   if(/outlook|email|inbox|draft repl|mail/.test(s)) return {
-    t:`Your Outlook inbox is triaged: <b>47 overnight — 31 filed, 13 actioned, 3 need you</b>. Draft replies are ready for the CAB chair (conditional release, CAB pack attached), the market-data vendor (renewal call), and Technology Risk (HKMA timeline). They’re in the Technology Dash under <b>Inbox &amp; calendar</b> — approve there and I’ll send them exactly as drafted. Nothing has been sent yet.`,
+    t:`Your Outlook inbox is triaged: <b>47 overnight — 31 filed, 13 actioned, 3 need you</b>. Draft replies are ready for the CAB chair (conditional release, CAB pack attached), the market-data vendor (renewal call), and Technology Risk (HKMA timeline). The full drafts are in this chat above — read, edit, then <b>Approve &amp; send</b> on each card and I’ll send exactly what you approved. Nothing has been sent yet.`,
     n:"Source: Microsoft Outlook connector · drafts only, approval-gated"};
   if(/office|word|excel|powerpoint|onedrive|sharepoint|deck|slides/.test(s)) return {
     t:`Microsoft 365 is connected. I’ve drafted today’s <b>CIO 1:1 deck in PowerPoint</b> (6 slides, in OneDrive), the CAB pack in Word, and the HKMA evidence index in Excel — all from live Dash and Goals data, all waiting in your Library for review before anything is shared.`,
@@ -766,7 +878,10 @@ function askMuse(q){
   addMsg(esc(q),"me");
   const typing=addMsg(`<span class="typing"><i></i><i></i><i></i></span>`);
   const done=avatarWorking("Working…");
-  setTimeout(()=>{const r=replyFor(q);typing.innerHTML=r.t+(r.n?`<small>${r.n}</small>`:"");typing.scrollIntoView({behavior:"smooth",block:"end"});done();},1100+Math.random()*650);
+  setTimeout(()=>{const r=replyFor(q);typing.innerHTML=r.t+(r.n?`<small>${r.n}</small>`:"");typing.scrollIntoView({behavior:"smooth",block:"end"});done();
+    if(/outlook|draft repl/i.test(q)){const card=$("#draft-email-cab"); if(card)setTimeout(()=>card.scrollIntoView({behavior:"smooth",block:"center"}),650);}
+    if(/create a space/i.test(q)) setTimeout(openCreateSpace,700);
+  },1100+Math.random()*650);
 }
 $("#composer").onsubmit=e=>{
   e.preventDefault(); const v=$("#composerInput").value.trim(); if(!v)return;
