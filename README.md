@@ -13,7 +13,7 @@ in Muse's own light, cream-and-pastel visual language.
 
 | Muse surface | In this demo |
 | --- | --- |
-| **Chat** | Main chat with voice-note morning brief, approval cards, tappable options; side chats per incident / release / workstream |
+| **Chat** | Main chat with a real playable voice-note morning brief (`assets/morning-brief-voice.mp3`, play/pause, waveform progress, transcript), approval cards, tappable options; side chats per incident / release / workstream |
 | **Feed** | Editorial posts written for the user, steered by an editable brief — production risk, engineering effectiveness, vendor and regulatory watch; love / discuss / “why I created this” |
 | **Ideas** | Proactive suggestions (release command centre, on-call rebalance, handover watch) — “Let's do it” builds them |
 | **Goals** | Tracking (incidents, CAB, HKMA evidence, renewals) + durable goals with progress, briefings and an audit trail |

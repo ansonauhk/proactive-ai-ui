@@ -96,10 +96,17 @@ body[data-avatar="milestone"] .namepill .state-dot{display:block;background:var(
 .btn.white{background:var(--white);border:1px solid var(--line)}
 .btn.yellow{background:var(--yellow);color:var(--ink)}
 .btn:disabled{opacity:.5}
-.voicenote{display:flex;align-items:center;gap:12px;background:#efeee9;border-radius:999px;padding:10px 16px 10px 10px;width:fit-content}
-.voicenote .play{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.voicenote{display:flex;align-items:center;gap:12px;background:#efeee9;border-radius:999px;padding:10px 16px 10px 10px;width:fit-content;border:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.voicenote .play{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+.voicenote.playing{background:#f7ecc4}
 .wave{display:flex;gap:2.5px;align-items:center}
-.wave i{width:3px;border-radius:2px;background:#9a9b92}
+.wave i{width:3px;border-radius:2px;background:#9a9b92;transition:background .15s}
+.wave i.played{background:var(--ink)}
+.voicenote .vtime{font-size:13.5px;font-weight:700;min-width:34px}
+.transcript{max-width:92%;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:13px 16px;font-size:14px;line-height:1.55;color:var(--muted);margin-top:9px}
+.transcript[hidden]{display:none}
+body[data-avatar="speaking"] .avatar{animation:avatarPulse 1.15s ease-in-out infinite}
+body[data-avatar="speaking"] .namepill .state-dot{display:block;background:var(--green);animation:blink 1s infinite}
 .composer{position:absolute;left:16px;right:16px;bottom:96px;z-index:22;display:flex;align-items:center;gap:9px}
 .composer[hidden]{display:none}
 .composer .plus{width:48px;height:48px;border-radius:50%;background:var(--white);border:1px solid var(--line);font-size:24px;font-weight:300;flex:0 0 auto;box-shadow:0 4px 16px rgba(60,55,35,.08)}
@@ -454,7 +461,7 @@ const LIBRARY_MEDIA=[
  {icon:"🗺️",bg:"linear-gradient(140deg,#e2edd8,#f8e07c)",title:"APAC order-path architecture",type:"Diagram · updated Tue"},
  {icon:"🎬",bg:"linear-gradient(140deg,#dfeafe,#e8e2fb)",title:"Incident replay — gateway failover",type:"Video · 1:24"},
  {icon:"📈",bg:"linear-gradient(140deg,#fdf3c4,#fbe3e0)",title:"Latency step-change chart",type:"Image · INC-2026-1187"},
- {icon:"🎙️",bg:"linear-gradient(140deg,#fdeeda,#e2edd8)",title:"Morning brief voice note",type:"Audio · 0:48"}
+ {icon:"🎙️",bg:"linear-gradient(140deg,#fdeeda,#e2edd8)",title:"Morning brief voice note",type:"Audio · 0:35 · tap to play in Chat"}
 ];
 
 const CONNECTORS=[
@@ -533,9 +540,17 @@ function renderChat(){
   $("#view-chat").innerHTML=`<div class="chat-log" id="chatLog"></div>`;
   addMsg(`Morning. I watched production, change and risk overnight. Markets open in <b>58 minutes</b> — the HK gateway is stable on the secondary, and <b>${pending().length} decisions</b> are prepared for you. Everything else is handled or scheduled.`);
   const vn=document.createElement("div");
-  vn.innerHTML=`<div class="voicenote"><span class="play">▶</span><span class="wave">${waveHeights.map(h=>`<i style="height:${h}px"></i>`).join("")}</span><b style="font-size:13.5px">0:48</b></div>
-  <div style="color:var(--faint);font-size:12.5px;margin-top:7px">Voice note · morning brief, if you’re walking in</div>`;
+  vn.innerHTML=`<button class="voicenote" id="voiceNote" aria-label="Play morning brief voice note">
+      <span class="play" id="voicePlay">▶</span>
+      <span class="wave" id="voiceWave">${waveHeights.map(h=>`<i style="height:${h}px"></i>`).join("")}</span>
+      <span class="vtime" id="voiceTime">0:35</span>
+    </button>
+    <audio id="voiceAudio" src="assets/morning-brief-voice.mp3" preload="metadata"></audio>
+    <div style="color:var(--faint);font-size:12.5px;margin-top:7px">Voice note · morning brief, if you’re walking in ·
+      <button id="voiceTranscriptBtn" style="color:var(--muted);font-weight:700;text-decoration:underline">Transcript</button></div>
+    <div class="transcript" id="voiceTranscript" hidden>“Good morning. Here’s your Technology brief before the open. Production is stable, with one thing that needs you. Overnight, latency on the Hong Kong FIX gateway spiked after the 05:30 config push. I’ve correlated it, shifted traffic to the secondary gateway, and prepared the rollback. The evidence and timeline are attached to the approval card below, so your decision is one tap. Tonight’s release is on track. The CAB evidence pack is complete, and the one missing sign-off has been chased. The HKMA evidence pack is 86% assembled, with three owners due by Friday. Everything else is being watched. I’ll only interrupt if something moves.”</div>`;
   $("#chatLog").appendChild(vn);
+  wireVoiceNote();
   approvalCardInChat("fix");
   const opts=document.createElement("div"); opts.className="options";
   opts.innerHTML=[["Review all "+pending().length+" decisions","What needs my decision before market open?"],
@@ -546,6 +561,35 @@ function renderChat(){
   opts.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     if(b.dataset.q==="__dash__") switchView("dash"); else askMuse(b.dataset.q);
   });
+}
+function fmtTime(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function wireVoiceNote(){
+  const audio=$("#voiceAudio"), btn=$("#voiceNote"), play=$("#voicePlay"),
+        time=$("#voiceTime"), bars=$$("#voiceWave i");
+  if(!audio||!btn)return;
+  const paint=()=>{
+    const d=audio.duration||35, p=d?audio.currentTime/d:0;
+    bars.forEach((b,i)=>b.classList.toggle("played",i/bars.length<=p&&audio.currentTime>0));
+    time.textContent=audio.paused&&audio.currentTime===0?fmtTime(d):fmtTime(audio.currentTime)+" / "+fmtTime(d);
+    play.textContent=audio.paused?"▶":"❚❚";
+    btn.classList.toggle("playing",!audio.paused);
+    btn.setAttribute("aria-label",(audio.paused?"Play":"Pause")+" morning brief voice note");
+  };
+  btn.onclick=()=>{
+    if(audio.paused){
+      audio.play().then(()=>setAvatar("speaking","Speaking…")).catch(()=>toast("Audio could not play in this browser."));
+    }else{
+      audio.pause(); if(!avatarBusy)setAvatar("idle");
+    }
+    paint();
+  };
+  audio.addEventListener("timeupdate",paint);
+  audio.addEventListener("loadedmetadata",paint);
+  audio.addEventListener("ended",()=>{audio.currentTime=0;paint();if(!avatarBusy)setAvatar("idle");});
+  $("#voiceTranscriptBtn").onclick=()=>{
+    const t=$("#voiceTranscript"); t.hidden=!t.hidden;
+  };
+  paint();
 }
 function addMsg(html,who="ai",note=""){
   const el=document.createElement("div"); el.className="msg "+who;
@@ -595,8 +639,8 @@ function replyFor(q){
 /* ================= avatar states (like Muse) =================
    idle = waiting · working = typing on laptop (research, browsing,
    background tasks) · milestone = celebrating a finished job */
-const AVATAR_SRC={idle:"assets/avatar-idle-anim.webp",working:"assets/avatar-working-anim.webp",milestone:"assets/avatar-milestone-anim.webp"};
-const AVATAR_STILL={idle:"assets/avatar-idle.webp",working:"assets/avatar-working.webp",milestone:"assets/avatar-milestone.webp"};
+const AVATAR_SRC={idle:"assets/avatar-idle-anim.webp",working:"assets/avatar-working-anim.webp",milestone:"assets/avatar-milestone-anim.webp",speaking:"assets/avatar-idle-anim.webp"};
+const AVATAR_STILL={idle:"assets/avatar-idle.webp",working:"assets/avatar-working.webp",milestone:"assets/avatar-milestone.webp",speaking:"assets/avatar-idle.webp"};
 const REDUCED_MOTION=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let avatarTimer=null, avatarBusy=0;
 function setAvatar(mode,label,holdMs){
